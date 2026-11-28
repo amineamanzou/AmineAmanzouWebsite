@@ -41,14 +41,19 @@ test('qualification accepts legacy reviews and the explicit signed code scope', 
   assert.deepEqual(qualification.promotionPredicate(signed, verified, {
     releaseSha: sha(5), releaseRunId: '5678', releaseAttempt: 3,
   }).qualification, signed);
+  assert.throws(() => verify({
+    ...signed, payload: Buffer.from(JSON.stringify(legacy)).toString('base64'),
+  }), /signature/i);
 });
 test('qualification rejects unknown review scopes, fields and mismatched heads', () => {
   const q = payload();
   const signedWithReview = patch => envelope({ ...q, review: { ...q.review, ...patch } });
 
-  for (const scope of ['editorial', '', null, true]) {
+  for (const scope of ['editorial', '', null, true, 'Code', ' code', ['code']]) {
     assert.throws(() => verify(signedWithReview({ scope })), /review scope/i);
   }
+  const { model, ...incompleteReview } = q.review;
+  assert.throws(() => verify(envelope({ ...q, review: { ...incompleteReview, scope: 'code' } })), /review fields/i);
   assert.throws(() => verify(signedWithReview({ scope: 'code', unexpected: true })), /review fields/i);
   assert.throws(() => verify(signedWithReview({ scope: 'code', headSha: sha(9) })), /review proof/i);
   assert.throws(() => verify(signedWithReview({ scope: 'code', verdict: 'changes_requested' })), /review proof/i);
