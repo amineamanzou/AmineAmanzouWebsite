@@ -191,24 +191,34 @@ jobs:
             PUBLIC_PRODUCT_ANALYTICS_ENABLED=false
 
       - name: Exercise Caddy redirect contract
+        env:
+          WEBSITE_PINNED_SMOKE_REF: ghcr.io/amineamanzou/amineamanzou-website@sha256:0000000000000000000000000000000000000000000000000000000000000001
         run: |
           set -euo pipefail
-          docker run --detach --rm \
-            --name amineamanzou-redirect-smoke \
-            --publish 127.0.0.1:18080:8080 \
-            amineamanzou-website:ci
-          trap 'docker stop amineamanzou-redirect-smoke >/dev/null 2>&1 || true' EXIT
-          for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:18080/healthz >/dev/null; then
-              break
+          trap 'docker rm -f amineamanzou-redirect-smoke >/dev/null 2>&1 || true' EXIT
+          for release_ref in "$WEBSITE_PINNED_SMOKE_REF" 'ghcr.io/amineamanzou/amineamanzou-website:latest' ''; do
+            docker run --detach \
+              --name amineamanzou-redirect-smoke \
+              --publish 127.0.0.1:18080:8080 \
+              --env WEBSITE_RELEASE_IMAGE="$release_ref" \
+              amineamanzou-website:ci
+            for attempt in {1..30}; do
+              if curl --fail --silent http://127.0.0.1:18080/healthz >/dev/null; then
+                break
+              fi
+              if [ "$attempt" -eq 30 ]; then
+                docker logs amineamanzou-redirect-smoke
+                exit 1
+              fi
+              sleep 1
+            done
+            expected_ref=''
+            if [ "$release_ref" = "$WEBSITE_PINNED_SMOKE_REF" ]; then
+              expected_ref="$release_ref"
             fi
-            if [ "$attempt" -eq 30 ]; then
-              docker logs amineamanzou-redirect-smoke
-              exit 1
-            fi
-            sleep 1
+            WEBSITE_EXPECTED_IMAGE_REF="$expected_ref" npm run review:redirects -- --url=http://127.0.0.1:18080
+            docker rm -f amineamanzou-redirect-smoke
           done
-          npm run review:redirects -- --url=http://127.0.0.1:18080
 
       - name: Scan the final image with the production vulnerability policy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
