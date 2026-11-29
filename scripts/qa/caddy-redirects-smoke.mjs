@@ -10,25 +10,30 @@ if (!baseUrlArgument) {
 }
 
 const baseUrl = new URL(baseUrlArgument);
+const expectedReleaseImage = process.env.WEBSITE_EXPECTED_IMAGE_REF;
+const expectedReleaseHeaders = expectedReleaseImage ? [expectedReleaseImage] : [];
 if (baseUrl.protocol !== "http:") {
   throw new Error("The redirect smoke test requires an http:// base URL");
 }
 
-const fetchResponse = ({ path, host = "amineamanzou.fr" }) =>
+const fetchResponse = ({ path, method = "GET", host = "amineamanzou.fr" }) =>
   new Promise((resolve, reject) => {
     const req = request(
       {
         hostname: baseUrl.hostname,
         port: baseUrl.port,
-        method: "GET",
+        method,
         path,
         headers: { Host: host },
       },
       (response) => {
-        response.resume();
+        let bodyLength = 0;
+        response.on("data", (chunk) => { bodyLength += chunk.length; });
         response.on("end", () => {
           resolve({
+            bodyLength,
             location: response.headers.location,
+            releaseImage: response.headersDistinct["x-factory-release-image"] ?? [],
             status: response.statusCode,
           });
         });
@@ -62,16 +67,33 @@ for (const [path, host, location] of redirects) {
   const response = await fetchResponse({ path, host });
   assert.equal(response.status, 301, `${host}${path} must return 301`);
   assert.equal(response.location, location, `${host}${path} must redirect to ${location}`);
+  assert.deepEqual(response.releaseImage, expectedReleaseHeaders, `${host}${path} release marker`);
 }
 
 const homepage = await fetchResponse({ path: "/" });
 assert.equal(homepage.status, 200, "The main homepage must remain available");
 assert.equal(homepage.location, undefined, "The main homepage must not redirect");
+assert.deepEqual(
+  homepage.releaseImage,
+  expectedReleaseHeaders,
+  "The origin must emit one release marker only when configured",
+);
+
+const missing = await fetchResponse({ path: "/__website_release_marker_missing_fixture__" });
+assert.equal(missing.status, 404, "Missing content must retain the origin's 404");
+assert.equal(missing.bodyLength, 0, "The origin 404 must retain its empty body");
+assert.deepEqual(missing.releaseImage, expectedReleaseHeaders, "Origin 404 release marker");
+
+const unsupported = await fetchResponse({ path: "/", method: "POST" });
+assert.equal(unsupported.status, 405, "Unsupported methods must retain the origin's 405");
+assert.equal(unsupported.bodyLength, 0, "The origin 405 must retain its empty body");
+assert.deepEqual(unsupported.releaseImage, expectedReleaseHeaders, "Origin 405 release marker");
 
 for (const path of ["/articles", "/articles/"]) {
   const response = await fetchResponse({ path });
   assert.equal(response.status, 302, `${path} must retain its temporary redirect`);
   assert.equal(response.location, "/", `${path} must retain its homepage destination`);
+  assert.deepEqual(response.releaseImage, expectedReleaseHeaders, `${path} release marker`);
 }
 
 console.log("Caddy redirect smoke test passed");
