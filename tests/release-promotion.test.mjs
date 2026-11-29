@@ -30,6 +30,34 @@ test('qualification verifies signed exact bytes and rejects tampering, wrong key
   assert.throws(()=>verify(envelope(),{now:new Date('2026-11-15T13:00:00Z')}),/expir/i);
   assert.throws(()=>verify(envelope(),{now:new Date('2026-11-15T23:01:00Z')}),/date|expir/i);
 });
+test('qualification accepts legacy reviews and the explicit signed code scope', () => {
+  const legacy = payload();
+  assert.deepEqual(verify(envelope(legacy)).review, legacy.review);
+
+  const scoped = { ...legacy, review: { ...legacy.review, scope: 'code' } };
+  const signed = envelope(scoped);
+  const verified = verify(signed);
+  assert.deepEqual(verified.review, scoped.review);
+  assert.deepEqual(qualification.promotionPredicate(signed, verified, {
+    releaseSha: sha(5), releaseRunId: '5678', releaseAttempt: 3,
+  }).qualification, signed);
+  assert.throws(() => verify({
+    ...signed, payload: Buffer.from(JSON.stringify(legacy)).toString('base64'),
+  }), /signature/i);
+});
+test('qualification rejects unknown review scopes, fields and mismatched heads', () => {
+  const q = payload();
+  const signedWithReview = patch => envelope({ ...q, review: { ...q.review, ...patch } });
+
+  for (const scope of ['editorial', '', null, true, 'Code', ' code', ['code']]) {
+    assert.throws(() => verify(signedWithReview({ scope })), /review scope/i);
+  }
+  const { model, ...incompleteReview } = q.review;
+  assert.throws(() => verify(envelope({ ...q, review: { ...incompleteReview, scope: 'code' } })), /review fields/i);
+  assert.throws(() => verify(signedWithReview({ scope: 'code', unexpected: true })), /review fields/i);
+  assert.throws(() => verify(signedWithReview({ scope: 'code', headSha: sha(9) })), /review proof/i);
+  assert.throws(() => verify(signedWithReview({ scope: 'code', verdict: 'changes_requested' })), /review proof/i);
+});
 for (const [field,value] of [['sourceRef','refs/heads/dev'],['imageRef',`ghcr.io/other/site@sha256:${hash}`],['buildRunId',1],['buildAttempt',0],['configurationSha256','bad']]) {
   test(`qualification rejects invalid ${field}`,()=>{assert.equal(typeof qualification.verifyQualification,'function');assert.throws(()=>verify(envelope({...payload(),[field]:value})));});
 }
