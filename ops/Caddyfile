@@ -7,6 +7,10 @@
   root * /srv
   encode zstd gzip
 
+  # The production runtime passes the very same immutable reference it pulls.
+  @pinnedRelease expression `{env.WEBSITE_RELEASE_IMAGE}.matches("^ghcr[.]io/amineamanzou/amineamanzou-website@sha256:[0-9a-f]{64}$")`
+  header @pinnedRelease >X-Factory-Release-Image "{env.WEBSITE_RELEASE_IMAGE}"
+
   route {
     @retiredOtelDemo host otel.amineamanzou.fr
     redir @retiredOtelDemo https://amineamanzou.fr/consultant-opentelemetry/ 301
@@ -23,6 +27,11 @@
 
   respond /healthz 200
   file_server
+
+  handle_errors {
+    header @pinnedRelease X-Factory-Release-Image "{env.WEBSITE_RELEASE_IMAGE}"
+    respond "" {http.error.status_code}
+  }
 
   @static path_regexp static \.(?:avif|css|gif|ico|jpe?g|js|png|svg|webp|woff2?)$
   header @static Cache-Control "public, max-age=31536000, immutable"
