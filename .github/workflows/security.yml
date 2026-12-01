@@ -77,11 +77,77 @@ jobs:
           format: table
 
       - name: Upload Trivy SARIF
+        id: trivy_upload
         if: always()
         uses: github/codeql-action/upload-sarif@38112626f97ac1fd7acf3df7ebca51f4677c1b38
         continue-on-error: true
         with:
           sarif_file: trivy-fs.sarif
+      - name: Record Factory sarif proof
+        id: factory_record_proof
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.trivy_upload.outcome == 'success'
+        shell: bash
+        env:
+          FACTORY_KIND: sarif
+          FACTORY_WORKFLOW: .github/workflows/security.yml
+          FACTORY_CATEGORY: '.github/workflows/security.yml:trivy_filesystem'
+          FACTORY_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          FACTORY_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          FACTORY_SARIF_ID: ${{ steps.trivy_upload.outputs.sarif-id }}
+        run: |
+          /usr/bin/python3 -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+
+          env = os.environ
+          checkout = Path(env["GITHUB_WORKSPACE"])
+          def git(revision):
+              return subprocess.check_output(
+                  ["/usr/bin/git", "rev-parse", "--verify", revision], cwd=checkout,
+                  env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"}, text=True,
+              ).strip()
+          kind = env["FACTORY_KIND"]
+          if kind == "sarif":
+              sarif_id = env["FACTORY_SARIF_ID"]
+              if not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", sarif_id):
+                  raise SystemExit("Missing or invalid uploader sarif-id")
+              value = {"sarif_id": sarif_id}
+          elif kind == "scorecard":
+              outcome = env["FACTORY_OUTCOME"]
+              artifact = env["FACTORY_REPORT_ID"]
+              digest = env["FACTORY_REPORT_DIGEST"].removeprefix("sha256:")
+              if outcome not in ("success", "failure", "cancelled", "skipped"):
+                  raise SystemExit("Missing or invalid raw Scorecard outcome")
+              if not re.fullmatch(r"[1-9][0-9]*", artifact) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+                  raise SystemExit("Missing or invalid Scorecard report output")
+              value = {"outcome": outcome, "artifact_id": int(artifact), "artifact_digest": "sha256:" + digest}
+          else:
+              raise SystemExit("Unknown proof kind")
+          sha = git("HEAD")
+          if sha != env["GITHUB_SHA"]:
+              raise SystemExit("Checkout does not match the workflow commit")
+          body = {
+              "schema_version": 1, "kind": kind, "repository": env["GITHUB_REPOSITORY"],
+              "workflow": env["FACTORY_WORKFLOW"], "job": env["GITHUB_JOB"],
+              "run_id": int(env["GITHUB_RUN_ID"]), "run_attempt": int(env["GITHUB_RUN_ATTEMPT"]),
+              "head_sha": env["FACTORY_HEAD_SHA"], "base_sha": env["FACTORY_BASE_SHA"],
+              "ref": env["GITHUB_REF"], "checkout_sha": sha, "tree_sha": git("HEAD^{tree}"),
+              "category": env["FACTORY_CATEGORY"], "value": value,
+          }
+          with (Path(env["RUNNER_TEMP"]) / "factory-proof.json").open("x", encoding="utf-8") as file:
+              json.dump(body, file, sort_keys=True, separators=(",", ":"))
+          PY
+      - name: Upload Factory sarif proof
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.trivy_upload.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: factory-proof-sarif-trivy_filesystem-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/factory-proof.json
+          if-no-files-found: error
+          overwrite: false
 
   actionlint:
     name: Actionlint
@@ -112,6 +178,7 @@ jobs:
           persist-credentials: false
 
       - name: Analyze repository posture
+        id: scorecard
         uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
         continue-on-error: true
         with:
@@ -121,12 +188,80 @@ jobs:
           publish_results: false
 
       - name: Upload Scorecard report
+        id: factory_scorecard_report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: openssf-scorecard-results
           path: scorecard-results.json
           if-no-files-found: warn
+      - name: Record Factory scorecard proof
+        id: factory_record_proof
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.factory_scorecard_report.outcome == 'success' && steps.factory_scorecard_report.outputs.artifact-id != ''
+        shell: bash
+        env:
+          FACTORY_KIND: scorecard
+          FACTORY_WORKFLOW: .github/workflows/security.yml
+          FACTORY_CATEGORY: 'openssf-scorecard-results'
+          FACTORY_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          FACTORY_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          FACTORY_OUTCOME: ${{ steps.scorecard.outcome }}
+          FACTORY_REPORT_ID: ${{ steps.factory_scorecard_report.outputs.artifact-id }}
+          FACTORY_REPORT_DIGEST: ${{ steps.factory_scorecard_report.outputs.artifact-digest }}
+        run: |
+          /usr/bin/python3 -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+
+          env = os.environ
+          checkout = Path(env["GITHUB_WORKSPACE"])
+          def git(revision):
+              return subprocess.check_output(
+                  ["/usr/bin/git", "rev-parse", "--verify", revision], cwd=checkout,
+                  env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"}, text=True,
+              ).strip()
+          kind = env["FACTORY_KIND"]
+          if kind == "sarif":
+              sarif_id = env["FACTORY_SARIF_ID"]
+              if not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", sarif_id):
+                  raise SystemExit("Missing or invalid uploader sarif-id")
+              value = {"sarif_id": sarif_id}
+          elif kind == "scorecard":
+              outcome = env["FACTORY_OUTCOME"]
+              artifact = env["FACTORY_REPORT_ID"]
+              digest = env["FACTORY_REPORT_DIGEST"].removeprefix("sha256:")
+              if outcome not in ("success", "failure", "cancelled", "skipped"):
+                  raise SystemExit("Missing or invalid raw Scorecard outcome")
+              if not re.fullmatch(r"[1-9][0-9]*", artifact) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+                  raise SystemExit("Missing or invalid Scorecard report output")
+              value = {"outcome": outcome, "artifact_id": int(artifact), "artifact_digest": "sha256:" + digest}
+          else:
+              raise SystemExit("Unknown proof kind")
+          sha = git("HEAD")
+          if sha != env["GITHUB_SHA"]:
+              raise SystemExit("Checkout does not match the workflow commit")
+          body = {
+              "schema_version": 1, "kind": kind, "repository": env["GITHUB_REPOSITORY"],
+              "workflow": env["FACTORY_WORKFLOW"], "job": env["GITHUB_JOB"],
+              "run_id": int(env["GITHUB_RUN_ID"]), "run_attempt": int(env["GITHUB_RUN_ATTEMPT"]),
+              "head_sha": env["FACTORY_HEAD_SHA"], "base_sha": env["FACTORY_BASE_SHA"],
+              "ref": env["GITHUB_REF"], "checkout_sha": sha, "tree_sha": git("HEAD^{tree}"),
+              "category": env["FACTORY_CATEGORY"], "value": value,
+          }
+          with (Path(env["RUNNER_TEMP"]) / "factory-proof.json").open("x", encoding="utf-8") as file:
+              json.dump(body, file, sort_keys=True, separators=(",", ":"))
+          PY
+      - name: Upload Factory scorecard proof
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && steps.factory_scorecard_report.outcome == 'success' && steps.factory_scorecard_report.outputs.artifact-id != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: factory-proof-scorecard-openssf_scorecard-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/factory-proof.json
+          if-no-files-found: error
+          overwrite: false
 
   emit_cicd_event:
     name: Emit CI/CD security event
