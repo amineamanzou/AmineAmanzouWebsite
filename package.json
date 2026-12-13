@@ -34,6 +34,12 @@
   "overrides": {
     "@hyperdx/otel-web-session-recorder": {
       "fflate": "0.7.5"
+    },
+    "svgo": {
+      "css-what": "8.1.0"
+    },
+    "css-select": {
+      "css-what": "8.1.0"
     }
   },
   "devDependencies": {
