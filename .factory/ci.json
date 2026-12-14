@@ -9,7 +9,7 @@
   "local_validation": {
     "executor": "native_factory",
     "publish_or_deploy": false,
-    "qualification": "pending",
+    "qualification": "qualified",
     "validation_ref": "dev",
     "commands": [
       [
