@@ -38,3 +38,13 @@ updates:
     cooldown:
       default-days: 2
     open-pull-requests-limit: 3
+    groups:
+      docker-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - node
+          - golang
+          - alpine
+        update-types:
+          - minor
+          - patch
