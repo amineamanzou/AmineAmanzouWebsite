@@ -38,7 +38,7 @@ export function verifyQualification(envelope,{publicKey,now=new Date(),configura
   if (hasReviewScope) reviewKeys.push('scope');
   exactKeys(q.review, reviewKeys, 'review');
   requireValue(!hasReviewScope || q.review.scope === 'code', 'Invalid review scope');
-  requireValue(q.review.model==='gpt-6.1-sol'&&q.review.effort==='high'&&q.review.verdict==='approved'&&q.review.headSha===q.candidateSha,'Review proof failed');
+  requireValue((q.review.model==='gpt-6.1-sol'||q.review.model==='gpt-6.2-sol')&&q.review.effort==='high'&&q.review.verdict==='approved'&&q.review.headSha===q.candidateSha,'Review proof failed');
   return q;
 }
 export function verifyReleaseMapping(q,releaseSha,{cwd=process.cwd()}={}) {
