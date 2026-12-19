@@ -45,7 +45,7 @@ This demo removes the friction of first contact, and it makes you want to try th
 
 <div class="table-scroll" role="region" aria-label="CollectorCtrl: findings and consequences" tabindex="0">
 
-| | Announced (0.8.6-beta) | What it would change for the team running the fleet |
+| +/− | Announced (0.8.6-beta) | What it would change for the team running the fleet |
 |---|---|---|
 | + | Policies by label selectors, per-Collector overrides, diff and restore | One rule for a hundred Collectors, and the exception stays visible |
 | + | Drift reported or fixed automatically, rollback on crash loops | A Collector that breaks returns on its own to the last known good configuration |
@@ -54,9 +54,9 @@ This demo removes the friction of first contact, and it makes you want to try th
 | + | GitOps through pull requests on GitHub | The reviewed pull request becomes the path to production again |
 | + | Hash-chained audit, CSV export and OTLP forwarding | A PCI DSS auditor receives a usable, verifiable trail |
 | + | Notifications by email, Slack, Teams, PagerDuty and webhooks | On-call is alerted where it already works |
-| + | MCP with more than 60 tools, under human approval | An agent can prepare a change without applying it alone |
+| + | MCP with more than 60 tools, under human approval by default | An agent can prepare a change without applying it alone |
 | + | Public demo, with no account or form | The whole team can form an opinion before committing to a proof of concept |
-| − | Public beta, a single server instance | No high availability yet for the tool that runs the fleet |
+| − | Public beta, a single active server at a time | No multi-instance high availability: only an active/passive mode is documented |
 | − | Free but proprietary software, closed source, Enterprise offer with no public price | Cost and continuity must be clarified before committing |
 | − | GitOps limited to GitHub, one active repository at a time | An organisation on GitLab or with many repositories is left out |
 | − | Everything remains to be checked in real conditions | The announced breadth has to be confirmed in depth |
@@ -92,7 +92,7 @@ This demo removes the friction of first contact, and it makes you want to try th
 
 **Cost optimisation inside the fleet tool.** The Governor analyses a sample of logs and traces, 10% by default, ranks the noisiest patterns, simulates a reduction rule and proposes a pilot rollout. It is a strong idea: the tool that runs the Collectors is also best placed to tell you where the volume goes.
 
-**An agent under control.** The MCP server exposes more than 60 tools, and every change goes through human approval. Telflo lets its MCP server push a configuration, LinkMesh restricts it to reading and simulating. CollectorCtrl takes a third path: the agent does the work, the human signs. In my view, it is the most realistic model to bring AI into fleet operations, provided the approval clearly shows what is going to change.
+**An agent under control.** The MCP server exposes more than 60 tools, and, by default, every change goes through human approval. Telflo lets its MCP server push a configuration, LinkMesh restricts it to reading and simulating. CollectorCtrl takes a third path: the agent does the work, the human signs. In my view, it is the most realistic model to bring AI into fleet operations, provided the approval clearly shows what is going to change.
 
 ## What I would check before believing it
 
@@ -102,13 +102,13 @@ Documentation this complete for a beta calls for method. Here is what I would te
 
 **The audit, end to end.** Make three changes by three people, export the CSV, verify the hash chain, and find the same events in the SIEM over OTLP. That is what an auditor will ask for.
 
-**The Custom Builder on a missing component.** Add a component the current binary does not have, rebuild, deploy in waves, and check that the new binary still accepts the previous configuration. The Custom Builder has only been fit for production since 0.7.3, in early November: it is the youngest building block.
+**The Custom Builder on a missing component.** Add a component the current binary does not have, rebuild, deploy in waves, and check that the new binary still accepts the previous configuration. The Custom Builder has only been fit for production since 0.7.3, in early November: its rebuild is recent.
 
 **The Governor on your own data.** Check that a proposed reduction rule keeps the spans and logs the team really needs. A reduction rate computed on a sample says nothing about what you lose.
 
 **The GitOps loop in both directions.** A change proposed from the console must become a pull request, a direct edit must show up as drift, and a merged pull request must reach the Collectors. The documentation already states one limit: deleting a file from the repository does not delete the matching policy.
 
-Then there are the stated limits. The server runs as a single instance. GitOps only talks to GitHub, with one active repository at a time. Automatic application instrumentation is announced as alpha, and the Kubernetes pilot stays read-only on the Collectors it observes. Finally, the software is free today as a Community Edition, but its license is proprietary and its code closed. The [terms of use](https://collectorctrl.com/legal/terms) mention an Enterprise Edition under a commercial agreement, with no public price: an organisation that commits needs to know whether and how the offer will become paid.
+Then there are the stated limits. Only one server is active at a time, with a second on standby at best. GitOps only talks to GitHub, with one active repository at a time. Automatic application instrumentation is announced as alpha, and the Kubernetes pilot stays read-only on the Collectors it observes. Finally, the software is free today as a Community Edition, but its license is proprietary and its code closed. The [terms of use](https://collectorctrl.com/legal/terms) mention an Enterprise Edition under a commercial agreement, with no public price: an organisation that commits needs to know whether and how the offer will become paid.
 
 ## Where the product is heading
 
@@ -126,7 +126,7 @@ None of them is wrong. And it is the arrival of agents that makes the question u
 
 CollectorCtrl will interest a platform team that needs the whole lifecycle, from building the binary to the audit, and that works in a regulated environment where the trail of changes is an obligation. It is also the natural candidate if you build your own distribution or if Git must remain your source of truth.
 
-For now, it will suit you less if you need a highly available tool, a contractual commitment on cost, or GitOps on GitLab. And until I have tested it myself, I file it among the tools to evaluate in a proof of concept, not among those to recommend blindly.
+For now, it will suit you less if you need multi-instance high availability, a contractual commitment on cost, or GitOps on GitLab. And until I have tested it myself, I file it among the tools to evaluate in a proof of concept, not among those to recommend blindly.
 
 ## Try it, and tell me
 

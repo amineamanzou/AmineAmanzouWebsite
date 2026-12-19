@@ -46,7 +46,7 @@ The bet is the opposite of Telflo's. LinkMesh almost never asks you to write YAM
 - a checkout service receiving RFC 5424 syslog over TCP;
 - a storefront receiving StatsD metrics over UDP.
 
-All of them send to a local file destination. The data is synthetic. I provisioned everything through the LinkMesh API, with the administrator's session, from enrollment tokens to routes, to check that it can be automated, then I went through the console.
+All of them send to a local file destination. The data is synthetic. I provisioned everything through the LinkMesh API, with the administrator's session, from enrollment tokens to routes, to check that it can be automated, then I went through the console. To capture traffic, I also ran the LinkMesh agent next to the payments Collector.
 
 As with Telflo, load is not the point. What matters is what the operator understands and can do from the interface as the fleet grows.
 
@@ -54,7 +54,7 @@ As with Telflo, load is not the point. What matters is what the operator underst
 
 <div class="table-scroll" role="region" aria-label="LinkMesh: findings and consequences" tabindex="0">
 
-| | Finding (1.501.1) | What it changes for the team running the fleet |
+| +/− | Finding (1.501.1) | What it changes for the team running the fleet |
 |---|---|---|
 | + | Live throughput on a topology, and alerts on throughput, errors and queues | On-call sees where things get stuck without opening a second tool |
 | + | Sources, processors and destinations in libraries, linked by routes | A destination is declared once and reused across the whole fleet |
@@ -83,7 +83,7 @@ The console also flags Collectors running a version affected by a known vulnerab
 
 <figure>
   <img src="/blog/linkmesh-fleet-management-opentelemetry/collectors-faille.webp" alt="LinkMesh Collectors page: a red banner flags two Collectors affected by a security advisory, and each row carries the Security and Unvalidated labels" width="1032" height="604" loading="lazy" />
-  <figcaption>LinkMesh 1.501.1 in my lab, seen by an account scoped to one group: it only sees its two Collectors, and knows at once which ones are exposed and which version fixes the flaw.</figcaption>
+  <figcaption>LinkMesh 1.501.1 in my lab, on two of the Collectors: you see at once which ones are exposed and which version fixes the flaw.</figcaption>
 </figure>
 
 **The building blocks are reusable.** A destination, a source or a chain of processors is declared once, in its library, then plugged into Collectors through routes. A route filters records with an OTTL expression and attaches to one Collector or to a Collector group. In my lab, I created one route per Collector to a single destination; with a group, one route would have been enough. For a platform team, that is the right granularity: you manage flows, not files.
@@ -142,7 +142,7 @@ I closed that feedback with two ideas that show where I see the category going.
 
 LinkMesh moves fast: [1.533.1](https://linkmesh.io/docs/changelog/server-1.533.1/) came out on 8 December, two weeks after the 1.501.1 I tested. I have not retested it, but the list of new features says where the product is going.
 
-**Operating the fleet itself.** Collector upgrades now run in waves, with a health check between each wave, and the agent can update itself, provided the LinkMesh agent runs on the host. In the version I tested, the Collector version stayed pinned on the host. It is a real step towards what a platform team expects: replacing the binary of three hundred Collectors without spending the night on it.
+**Operating the fleet itself.** Collector upgrades now run in waves, with a health check between each wave, and the server can also update the LinkMesh agent, provided it is installed on the host. In the version I tested, the Collector version stayed pinned on the host. It is a real step towards what a platform team expects: replacing the binary of three hundred Collectors without spending the night on it.
 
 **The basics of an enterprise product.** 1.533.1 brings two-factor authentication, along with server backup and restore. For a self-hosted tool, these are prerequisites. High availability on MongoDB was already there in the version I tested.
 

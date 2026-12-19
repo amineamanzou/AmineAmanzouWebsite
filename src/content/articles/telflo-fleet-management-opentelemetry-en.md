@@ -35,7 +35,7 @@ Behind it sits a bet I share. OpAMP is the same for everyone: any tool can push 
 
 ## What I tested
 
-[Telflo OSS 0.2.5](https://github.com/telflo/telflo/releases/tag/v0.2.5), released on 28 November 2026, installed with Docker Compose on my Mac on 30 November, with two Collectors online under the OpAMP Supervisor and no real data. The same day, I tried the AI assistant of the hosted version with a temporary account. Note that, according to the README, telflo.com still runs the original closed codebase, not the open source repository. In October, I had also gone through its playground. I completed this by reading the 0.2.5 code to check what the interface did not show. I have not retested the later versions.
+[Telflo OSS 0.2.5](https://github.com/telflo/telflo/releases/tag/v0.2.5), released on 28 November 2026, installed with Docker Compose on my Mac on 30 November, with two Collectors online under the OpAMP Supervisor and no real data. The Fleet view screenshot comes from a second fleet of five Collectors, created on 6 December on the same version. The same day, I tried the AI assistant of the hosted version with a temporary account. Note that, according to the README, telflo.com still runs the original closed codebase, not the open source repository. In October, I had also gone through its playground. I completed this by reading the 0.2.5 code to check what the interface did not show. I have not retested the later versions.
 
 Usually, my labs come with data and load tests. Here, it is about features and UI/UX. That is the big challenge in managing Collectors at scale: the day you have three hundred Collectors, the protocol is not what costs you a night, the tool that does not tell you what to do is.
 
@@ -43,9 +43,9 @@ Usually, my labs come with data and load tests. Here, it is about features and U
 
 <div class="table-scroll" role="region" aria-label="Telflo: findings and consequences" tabindex="0">
 
-| | Finding (0.2.5) | What it changes for the team running the fleet |
+| +/− | Finding (0.2.5) | What it changes for the team running the fleet |
 |---|---|---|
-| + | The best configuration editor in its category: visual canvas, per-component forms, assisted YAML | Someone who does not know every component by heart can write a correct configuration |
+| + | The best configuration editor I have seen: visual canvas, per-component forms, assisted YAML | Someone who does not know every component by heart can write a correct configuration |
 | + | Validation by the binary of the targeted Collector version | You know this Collector accepts the configuration, not just that the YAML is well formed |
 | + | Tests on sample data in a sandbox, kept as suites | Security can prove a mask works before production |
 | + | Frozen versions, rollback by redeploying | During an incident, on-call has one simple, known move |
@@ -118,7 +118,7 @@ If you start with Telflo today, start from the latest release: 0.2.9 at the time
 
 ## Who it is for
 
-Telflo suits a platform team that wants an open source, self-hosted tool to write, test and deploy its `otelcol-contrib` configurations, from the interface as well as from CI. If your incidents mostly come from broken configurations, overly verbose ones or ones that let personal data through, that is exactly the problem it addresses, and it addresses it better than the others.
+Telflo suits a platform team that wants an open source, self-hosted tool to write, test and deploy its `otelcol-contrib` configurations, from the interface as well as from CI. If your incidents mostly come from broken configurations, overly verbose ones or ones that let personal data through, that is exactly the problem it addresses, and it addresses it better than the other tools I have tested.
 
 As it stands, it will suit you less if you build your own distribution, if Git must remain your source of truth, if a PCI DSS auditor needs to read your audit log, or if you expect the same tool to tell you where to look in the fleet. The product is pre-1.0: a minor release can still change a setting or the installation.
 
@@ -128,4 +128,4 @@ My advice: try it. Spin up the latest release with Compose, take one of your rea
 
 And if a gap blocks you, now is the time to contribute. The code is under Apache 2.0, the team listens, and the building blocks are already there: the audit log only needs a screen and an export, the CLI a GitOps loop, the Fleet view a filter by state. Few projects in this niche start from foundations this clean. There is real potential, and it is now, before 1.0, that feedback from teams running in production weighs the most.
 
-The series continues in the coming days: LinkMesh, then CollectorCtrl, with the same reading. My 2026 review will follow right after.
+The series continues in the coming days: LinkMesh, then CollectorCtrl, with the same reading. My 2026 review will follow at the end of the month.

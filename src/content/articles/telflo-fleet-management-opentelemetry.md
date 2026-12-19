@@ -35,7 +35,7 @@ Derrière, il y a un pari que je partage. OpAMP est le même pour tout le monde 
 
 ## Ce que j’ai testé
 
-[Telflo OSS 0.2.5](https://github.com/telflo/telflo/releases/tag/v0.2.5), publiée le 28 novembre 2026, installée avec Docker Compose sur mon Mac le 30 novembre, avec deux Collectors en ligne sous le superviseur OpAMP et aucune donnée réelle. Le même jour, j’ai essayé l’assistant IA de la version hébergée avec un compte temporaire. Attention : d’après le README, telflo.com tourne encore sur la base de code fermée d’origine, pas sur le dépôt open source. En octobre, j’avais aussi parcouru son playground. J’ai complété par une lecture du code de la 0.2.5 pour vérifier ce que l’interface ne montrait pas. Je n’ai pas retesté les versions suivantes.
+[Telflo OSS 0.2.5](https://github.com/telflo/telflo/releases/tag/v0.2.5), publiée le 28 novembre 2026, installée avec Docker Compose sur mon Mac le 30 novembre, avec deux Collectors en ligne sous le superviseur OpAMP et aucune donnée réelle. La capture de la vue Fleet vient d’une seconde flotte de cinq Collectors, créée le 6 décembre sur la même version. Le même jour, j’ai essayé l’assistant IA de la version hébergée avec un compte temporaire. Attention : d’après le README, telflo.com tourne encore sur la base de code fermée d’origine, pas sur le dépôt open source. En octobre, j’avais aussi parcouru son playground. J’ai complété par une lecture du code de la 0.2.5 pour vérifier ce que l’interface ne montrait pas. Je n’ai pas retesté les versions suivantes.
 
 D’habitude, dans mes labs, vous avez de la donnée et des tests de charge. Ici, on parle plutôt de fonctionnalités et d’UI/UX. C’est le grand enjeu pour régler la gestion des Collectors à l’échelle : le jour où vous avez trois cents Collectors, ce n’est pas le protocole qui vous fait perdre une nuit, c’est l’outil qui ne vous dit pas quoi faire.
 
@@ -43,9 +43,9 @@ D’habitude, dans mes labs, vous avez de la donnée et des tests de charge. Ici
 
 <div class="table-scroll" role="region" aria-label="Telflo : constats et conséquences" tabindex="0">
 
-| | Constat (0.2.5) | Ce que ça change pour l’équipe qui opère |
+| +/− | Constat (0.2.5) | Ce que ça change pour l’équipe qui opère |
 |---|---|---|
-| + | Le meilleur éditeur de configuration de sa catégorie : canevas visuel, formulaires par composant, YAML assisté | Une personne qui ne connaît pas chaque composant par cœur peut écrire une configuration juste |
+| + | Le meilleur éditeur de configuration que j’aie vu : canevas visuel, formulaires par composant, YAML assisté | Une personne qui ne connaît pas chaque composant par cœur peut écrire une configuration juste |
 | + | Validation par le binaire de la version de Collector ciblée | On sait que ce Collector accepte la configuration, pas seulement que le YAML est bien formé |
 | + | Tests sur échantillon dans un bac à sable, gardés en suites | La sécurité peut prouver qu’un masquage fonctionne avant la production |
 | + | Versions figées, retour arrière par redéploiement | En incident, l’astreinte a un geste simple et connu |
@@ -118,7 +118,7 @@ Si vous partez sur Telflo aujourd’hui, partez de la dernière version : la 0.2
 
 ## Pour qui
 
-Telflo convient à une équipe plateforme qui veut un outil open source, à héberger elle-même, pour écrire, tester et déployer ses configurations `otelcol-contrib`, depuis l’interface comme depuis la CI. Si vos incidents viennent surtout de configurations cassées, trop bavardes ou qui laissent passer des données personnelles, c’est exactement le problème qu’il traite, et il le traite mieux que les autres.
+Telflo convient à une équipe plateforme qui veut un outil open source, à héberger elle-même, pour écrire, tester et déployer ses configurations `otelcol-contrib`, depuis l’interface comme depuis la CI. Si vos incidents viennent surtout de configurations cassées, trop bavardes ou qui laissent passer des données personnelles, c’est exactement le problème qu’il traite, et il le traite mieux que les autres outils que j’ai testés.
 
 Il conviendra moins, en l’état, si vous construisez votre propre distribution, si Git doit rester votre source de vérité, si un auditeur PCI DSS doit pouvoir lire votre journal d’audit, ou si vous attendez du même outil qu’il vous dise où regarder dans la flotte. Le produit est avant la 1.0 : une version mineure peut encore changer un réglage ou l’installation.
 
@@ -128,4 +128,4 @@ Mon conseil : testez-le. Montez la dernière version avec Compose, prenez une de
 
 Et si un manque vous bloque, c’est le moment d’y contribuer. Le code est sous Apache 2.0, l’équipe écoute, et les briques sont déjà là : le journal d’audit n’attend qu’un écran et un export, le CLI qu’une boucle GitOps, la vue Fleet qu’un filtre par état. Peu de projets de cette niche partent avec des fondations aussi propres. Il y a un vrai potentiel, et c’est maintenant, avant la 1.0, que les retours des équipes qui opèrent en production pèsent le plus.
 
-La suite de la série arrive dans les prochains jours : LinkMesh, puis CollectorCtrl, avec la même lecture. Mon bilan de 2026 viendra juste après.
+La suite de la série arrive dans les prochains jours : LinkMesh, puis CollectorCtrl, avec la même lecture. Mon bilan de 2026 suivra à la fin du mois.

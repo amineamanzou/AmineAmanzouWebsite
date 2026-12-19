@@ -46,7 +46,7 @@ Le pari est l’inverse de celui de Telflo. LinkMesh ne vous demande presque jam
 - un service de checkout qui reçoit du syslog RFC 5424 en TCP ;
 - une vitrine qui reçoit des métriques StatsD en UDP.
 
-Tout ce petit monde envoie vers une destination fichier locale. Les données sont synthétiques. J’ai tout provisionné par l’API de LinkMesh, avec la session de l’administrateur, des jetons d’enrôlement jusqu’aux routes, pour vérifier qu’on peut l’automatiser, puis j’ai parcouru la console.
+Tout ce petit monde envoie vers une destination fichier locale. Les données sont synthétiques. J’ai tout provisionné par l’API de LinkMesh, avec la session de l’administrateur, des jetons d’enrôlement jusqu’aux routes, pour vérifier qu’on peut l’automatiser, puis j’ai parcouru la console. Pour la capture du trafic, j’ai aussi fait tourner l’agent LinkMesh à côté du Collector de paiement.
 
 Comme pour Telflo, l’enjeu n’est pas la charge. C’est ce que l’opérateur comprend et peut faire depuis l’interface quand la flotte grandit.
 
@@ -54,7 +54,7 @@ Comme pour Telflo, l’enjeu n’est pas la charge. C’est ce que l’opérateu
 
 <div class="table-scroll" role="region" aria-label="LinkMesh : constats et conséquences" tabindex="0">
 
-| | Constat (1.501.1) | Ce que ça change pour l’équipe qui opère |
+| +/− | Constat (1.501.1) | Ce que ça change pour l’équipe qui opère |
 |---|---|---|
 | + | Débit en direct sur une topologie, et alertes sur débit, erreurs et files | L’astreinte voit où ça coince sans ouvrir un second outil |
 | + | Sources, processeurs et destinations en bibliothèques, reliés par des routes | Une destination se déclare une fois et se réutilise sur toute la flotte |
@@ -83,7 +83,7 @@ La console signale aussi les Collectors qui tournent sur une version touchée pa
 
 <figure>
   <img src="/blog/linkmesh-fleet-management-opentelemetry/collectors-faille.webp" alt="Page Collectors de LinkMesh : un bandeau rouge signale deux Collectors touchés par un avis de sécurité, et chaque ligne porte les étiquettes Security et Unvalidated" width="1032" height="604" loading="lazy" />
-  <figcaption>LinkMesh 1.501.1 dans mon lab, vu par un compte limité à un groupe : il ne voit que ses deux Collectors, et sait tout de suite lesquels sont exposés et quelle version corrige la faille.</figcaption>
+  <figcaption>LinkMesh 1.501.1 dans mon lab, sur deux des Collectors : on voit tout de suite lesquels sont exposés et quelle version corrige la faille.</figcaption>
 </figure>
 
 **Les briques se réutilisent.** Une destination, une source ou une chaîne de processeurs se déclare une fois, dans sa bibliothèque, puis se branche sur les Collectors par des routes. Une route filtre les enregistrements par une expression OTTL et s’attache à un Collector ou à un groupe de Collectors. Dans mon lab, j’ai créé une route par Collector vers une seule destination ; avec un groupe, une seule route aurait suffi. Pour une équipe plateforme, c’est la bonne granularité : on gère des flux, pas des fichiers.
@@ -142,7 +142,7 @@ J’ai terminé ce retour par deux idées, qui disent où je vois aller la caté
 
 LinkMesh avance vite : la [1.533.1](https://linkmesh.io/docs/changelog/server-1.533.1/) est sortie le 8 décembre, deux semaines après la 1.501.1 que j’ai testée. Je ne l’ai pas retestée, mais la liste des nouveautés dit où va le produit.
 
-**L’exploitation de la flotte elle-même.** Les mises à niveau de Collectors se font désormais par vagues, avec un contrôle de santé entre chaque vague, et l’agent sait se mettre à jour seul, à condition d’installer l’agent LinkMesh sur l’hôte. Dans la version que j’ai testée, la version du Collector restait fixée sur l’hôte. C’est un vrai pas vers ce qu’attend une équipe plateforme : changer le binaire de trois cents Collectors sans y passer la nuit.
+**L’exploitation de la flotte elle-même.** Les mises à niveau de Collectors se font désormais par vagues, avec un contrôle de santé entre chaque vague, et le serveur sait aussi mettre à jour l’agent LinkMesh, à condition qu’il soit installé sur l’hôte. Dans la version que j’ai testée, la version du Collector restait fixée sur l’hôte. C’est un vrai pas vers ce qu’attend une équipe plateforme : changer le binaire de trois cents Collectors sans y passer la nuit.
 
 **Les bases d’un produit d’entreprise.** La 1.533.1 apporte la double authentification, ainsi que la sauvegarde et la restauration du serveur. Pour un outil hébergé chez soi, ce sont des prérequis. La haute disponibilité sur MongoDB, elle, existait déjà dans la version testée.
 

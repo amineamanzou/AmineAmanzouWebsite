@@ -31,6 +31,8 @@ test("article tables scroll inside a labelled, focusable region", () => {
       assert.equal(attribute(wrapper, "tabindex"), "0", `${file}:${index + 1} wrapper must be focusable`);
       assert.equal(attribute(wrapper, "role"), "region", `${file}:${index + 1} wrapper needs a role`);
       assert.ok(attribute(wrapper, "aria-label"), `${file}:${index + 1} wrapper needs a label`);
+      const headers = lines[index - 1].split("|").slice(1, -1);
+      assert.ok(headers.every((header) => header.trim()), `${file}:${index} has an empty column header`);
     });
   }
 });
