@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "@hyperdx/browser": "0.26.0",
-    "posthog-js": "1.458.9"
+    "posthog-js": "1.465.2"
   },
   "overrides": {
     "@hyperdx/otel-web-session-recorder": {
@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "playwright-core": "^1.66.0",
     "typescript": "^6.0.3"
   }
