@@ -1142,6 +1142,7 @@ h3 {
 
 .article-content figure img {
   width: 100%;
+  height: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface-muted);
@@ -1229,16 +1230,18 @@ h3 {
   font-size: 0.9em;
 }
 
-.article-content table {
-  display: block;
-  max-width: 100%;
+.article-content .table-scroll {
   margin: 32px 0;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  border-collapse: collapse;
   background: var(--surface);
   box-shadow: var(--card-shadow);
+}
+
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 0.95rem;
   overflow-wrap: normal;
 }
