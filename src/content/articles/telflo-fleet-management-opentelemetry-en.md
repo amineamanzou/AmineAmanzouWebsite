@@ -102,7 +102,7 @@ This is where you feel the tool is centred on configuration rather than producti
 
 **"The customer will need to fill the gaps."** No built-in TLS, you need a proxy in front. No SSO beyond Google: no SAML, no other OIDC provider. No offline package for an isolated environment. No automatic backups. With Compose, everything runs on a single machine; to spread it out, you move to the Helm chart.
 
-I put this limit in quotes, because it depends on the business model. According to the latest news, even the differentiated SaaS may be on its way out, with every feature moving to open source. It would be a way to make a mark, as the first to fully open source a fleet management tool. The likely business model: support and custom development for large accounts, or a BYOC offer for startups and cloud-first companies. What a demanding customer lacks today could therefore come from there, or from the community.
+I put this limit in quotes, because it depends on the business model. Telflo exists as open source and as a hosted version, and the balance between the two may still change. The business model I imagine: support and custom development for large accounts, or a BYOC offer for startups and cloud-first companies. What a demanding customer lacks today could therefore come from there, or from the community.
 
 ## Where the product is heading
 
