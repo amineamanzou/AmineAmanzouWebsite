@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="960" height="510" viewBox="0 0 960 510" role="img" aria-labelledby="title desc">
+  <title id="title">From configuration to production</title>
+  <desc id="desc">OSS 0.2.5 covers editing, validation, testing and redeployment. Production gaps include prioritizing Collectors, supporting custom distributions, syncing with Git and making audit logs readable and exportable.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#2a2a2a"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="958" height="508" rx="22" fill="#111"/>
+  <rect x="12" y="12" width="936" height="486" rx="15" fill="url(#grid)" stroke="#f4efe5" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="44" y="76" fill="#f4efe5" font-size="38" font-weight="800">From configuration to production</text>
+    <rect x="778" y="44" width="138" height="39" rx="7" fill="#ffd447"/>
+    <text x="847" y="70" fill="#111" font-family="monospace" font-size="21" font-weight="700" text-anchor="middle">OSS 0.2.5</text>
+
+    <rect x="44" y="106" width="408" height="352" rx="16" fill="#f4efe5"/>
+    <path d="M60 106h376a16 16 0 0 1 16 16v70H44v-70a16 16 0 0 1 16-16Z" fill="#a5242d"/>
+    <text x="66" y="145" fill="#fff9ee" font-size="33" font-weight="800">Configuration</text>
+    <text x="66" y="174" fill="#fff9ee" font-size="25">What’s covered</text>
+
+    <rect x="508" y="106" width="408" height="352" rx="16" fill="#2b2321" stroke="#806c60" stroke-width="2"/>
+    <path d="M509 192h406" stroke="#806c60" stroke-width="2"/>
+    <text x="530" y="145" fill="#f4efe5" font-size="33" font-weight="800">Production</text>
+    <text x="530" y="174" fill="#ffd447" font-size="25">What’s missing</text>
+
+    <path d="M466 282h27m-10-10 10 10-10 10" fill="none" stroke="#ffd447" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 236v192" fill="none" stroke="#a5242d" stroke-width="2"/>
+    <path d="M532 236v192" fill="none" stroke="#ffd447" stroke-opacity=".65" stroke-width="2" stroke-dasharray="3 7"/>
+    <g fill="#211918" font-size="29" font-weight="700">
+    <circle cx="68" cy="236" r="12" fill="#a5242d"/><path d="m62 236 4 4 8-8" fill="none" stroke="#fff9ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="93" y="244">Build the pipeline</text>
+    <circle cx="68" cy="300" r="12" fill="#a5242d"/><path d="m62 300 4 4 8-8" fill="none" stroke="#fff9ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="93" y="308">Run Collector validation</text>
+    <circle cx="68" cy="364" r="12" fill="#a5242d"/><path d="m62 364 4 4 8-8" fill="none" stroke="#fff9ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="93" y="372">Test on sample data</text>
+    <circle cx="68" cy="428" r="12" fill="#a5242d"/><path d="m62 428 4 4 8-8" fill="none" stroke="#fff9ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="93" y="436">Redeploy a version</text>
+    </g>
+    <g fill="#f4efe5" font-size="29" font-weight="700">
+    <circle cx="532" cy="236" r="10.5" fill="#2b2321" stroke="#ffd447" stroke-width="2.5"/>
+    <text x="557" y="244">Prioritize Collectors</text>
+    <circle cx="532" cy="300" r="10.5" fill="#2b2321" stroke="#ffd447" stroke-width="2.5"/>
+    <text x="557" y="308">Use a custom build</text>
+    <circle cx="532" cy="364" r="10.5" fill="#2b2321" stroke="#ffd447" stroke-width="2.5"/>
+    <text x="557" y="372">Sync with Git</text>
+    <circle cx="532" cy="428" r="10.5" fill="#2b2321" stroke="#ffd447" stroke-width="2.5"/>
+    <text x="557" y="436">Read / export audit logs</text>
+    </g>
+  </g>
+</svg>
