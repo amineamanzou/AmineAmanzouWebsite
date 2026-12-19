@@ -68,7 +68,7 @@ Comme pour Telflo, l’enjeu n’est pas la charge. C’est ce que l’opérateu
 
 ## Ce qui marche : la production au centre
 
-**On voit ce qui circule.** C’est la différence la plus nette avec Telflo. LinkMesh affiche le débit en enregistrements par seconde sur une topologie de la flotte, et ses alertes portent sur ce qui casse vraiment en production : le débit, le taux d’erreur, la profondeur de file et le volume en octets. Chaque alerte a un historique, de « Firing » à « Resolved » en passant par « Acknowledged ». Pour l’astreinte, c’est la question « est-ce qu’un Collector perd des données ? » qui trouve enfin une réponse dans l’outil de flotte.
+**On voit ce qui circule.** C’est la différence la plus nette avec Telflo. LinkMesh affiche le débit en enregistrements par seconde sur une topologie de la flotte, et ses alertes portent sur ce qui casse vraiment en production : le débit, le taux d’erreur, la profondeur de file et le volume en octets. Chaque alerte a un historique, de « Firing » à « Resolved » en passant par « Acknowledged ». Pour l’astreinte, c’est un vrai point de départ : la console aide à repérer où les données se bloquent ou se perdent. Elle ne prouve pas qu’elles sont arrivées : seule une vérification côté destination le confirme.
 
 <figure>
   <img src="/blog/linkmesh-fleet-management-opentelemetry/topologie-debit.webp" alt="Topologie LinkMesh : quatre Collectors à gauche, deux destinations à droite, et le débit en enregistrements par seconde sur chaque route" loading="lazy" />
@@ -156,4 +156,4 @@ Il conviendra moins si vous exigez du code ouvert, si Git doit rester votre sour
 
 L’édition Community suffit pour se faire un avis : montez le serveur avec Docker, branchez trois ou quatre Collectors, et regardez la topologie s’animer. Vous saurez vite si cette approche centrée sur le flux vous parle davantage que celle de Telflo, centrée sur la configuration.
 
-Les deux outils dessinent déjà les deux moitiés du problème. La semaine prochaine, je termine la série avec CollectorCtrl, qui essaie de couvrir les deux.
+Les deux outils dessinent déjà les deux moitiés du problème. Dans la prochaine fiche, je termine la série avec CollectorCtrl, qui essaie de couvrir les deux.

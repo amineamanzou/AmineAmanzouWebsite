@@ -124,4 +124,4 @@ My advice: try it. Spin up the latest release with Compose, take one of your rea
 
 And if a gap blocks you, now is the time to contribute. The code is under Apache 2.0, the team listens, and the building blocks are already there: the audit log only needs a screen and an export, the CLI a GitOps loop, the Fleet view a filter by state. Few projects in this niche start from foundations this clean. There is real potential, and it is now, before 1.0, that feedback from teams running in production weighs the most.
 
-Next week, I will publish my 2026 review. I will pick the series back up with LinkMesh, then CollectorCtrl, with the same reading.
+The series continues in the coming days: LinkMesh, then CollectorCtrl, with the same reading. My 2026 review will follow right after.

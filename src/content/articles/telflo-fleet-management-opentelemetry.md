@@ -124,4 +124,4 @@ Mon conseil : testez-le. Montez la dernière version avec Compose, prenez une de
 
 Et si un manque vous bloque, c’est le moment d’y contribuer. Le code est sous Apache 2.0, l’équipe écoute, et les briques sont déjà là : le journal d’audit n’attend qu’un écran et un export, le CLI qu’une boucle GitOps, la vue Fleet qu’un filtre par état. Peu de projets de cette niche partent avec des fondations aussi propres. Il y a un vrai potentiel, et c’est maintenant, avant la 1.0, que les retours des équipes qui opèrent en production pèsent le plus.
 
-La semaine prochaine, je fais mon bilan de 2026. Je reprendrai la série avec LinkMesh, puis CollectorCtrl, avec la même lecture.
+La suite de la série arrive dans les prochains jours : LinkMesh, puis CollectorCtrl, avec la même lecture. Mon bilan de 2026 viendra juste après.

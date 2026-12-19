@@ -68,7 +68,7 @@ As with Telflo, load is not the point. What matters is what the operator underst
 
 ## What works: production at the centre
 
-**You see what flows through.** This is the clearest difference from Telflo. LinkMesh shows throughput in records per second on a topology of the fleet, and its alerts cover what really breaks in production: throughput, error rate, queue depth and volume in bytes. Each alert has a history, from "Firing" to "Resolved" via "Acknowledged". For on-call, the question "is a Collector losing data?" finally gets an answer in the fleet tool.
+**You see what flows through.** This is the clearest difference from Telflo. LinkMesh shows throughput in records per second on a topology of the fleet, and its alerts cover what really breaks in production: throughput, error rate, queue depth and volume in bytes. Each alert has a history, from "Firing" to "Resolved" via "Acknowledged". For on-call, it is a real starting point: the console helps locate where data gets stuck or lost. It does not prove that the data arrived: only a check on the destination side confirms that.
 
 <figure>
   <img src="/blog/linkmesh-fleet-management-opentelemetry/topologie-debit.webp" alt="LinkMesh topology: four Collectors on the left, two destinations on the right, and throughput in records per second on each route" loading="lazy" />
@@ -156,4 +156,4 @@ It will suit you less if you require open code, if Git must remain your source o
 
 The Community edition is enough to form an opinion: run the server with Docker, connect three or four Collectors, and watch the topology come alive. You will quickly know whether this flow-centric approach speaks to you more than Telflo's configuration-centric one.
 
-The two tools already outline the two halves of the problem. Next week, I will close the series with CollectorCtrl, which tries to cover both.
+The two tools already outline the two halves of the problem. In the next review, I will close the series with CollectorCtrl, which tries to cover both.
