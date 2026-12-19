@@ -1142,6 +1142,7 @@ h3 {
 
 .article-content figure img {
   width: 100%;
+  height: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface-muted);
@@ -1227,6 +1228,49 @@ h3 {
   background: var(--surface-muted);
   color: var(--ink);
   font-size: 0.9em;
+}
+
+.article-content .table-scroll {
+  margin: 32px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  overflow-wrap: normal;
+}
+
+.article-content th,
+.article-content td {
+  min-width: 140px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-content th {
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.article-content tr:last-child td {
+  border-bottom: 0;
+}
+
+.article-content td:first-child,
+.article-content th:first-child {
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 800;
+  text-align: center;
 }
 
 .site-footer {
