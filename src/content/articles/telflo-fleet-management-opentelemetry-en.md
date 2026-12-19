@@ -3,7 +3,7 @@ title: "Telflo: write and test your OpenTelemetry configurations before you depl
 locale: "en"
 articleSlug: "telflo-fleet-management-opentelemetry"
 translationKey: "telflo-fleet-management-opentelemetry"
-publishedAt: "2026-12-24"
+publishedAt: "2026-12-19"
 label: "OpAMP / Telflo"
 readTime: "9 min"
 excerpt: "I ran Telflo OSS 0.2.5 in my lab. It is the best Collector configuration editor I have seen, with a real focus on testing. What it still lacks to go from configuration to production, and why it deserves to be tried and contributed to."

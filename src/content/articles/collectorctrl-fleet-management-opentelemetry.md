@@ -3,7 +3,7 @@ title: "CollectorCtrl : l’outil de fleet management OpenTelemetry qui veut tou
 locale: "fr"
 articleSlug: "collectorctrl-fleet-management-opentelemetry"
 translationKey: "collectorctrl-fleet-management-opentelemetry"
-publishedAt: "2027-01-14"
+publishedAt: "2026-12-21"
 label: "OpAMP / CollectorCtrl"
 readTime: "9 min"
 excerpt: "CollectorCtrl annonce presque tout ce qui manquait à Telflo et LinkMesh : GitOps, distribution maison, audit exportable, canaris et MCP avec approbation. Je ne l’ai pas encore installé : voici ce que promettent sa documentation et sa démo, et ce que je vérifierais en premier."

@@ -3,7 +3,7 @@ title: "Telflo : écrire et tester ses configurations OpenTelemetry avant de les
 locale: "fr"
 articleSlug: "telflo-fleet-management-opentelemetry"
 translationKey: "telflo-fleet-management-opentelemetry"
-publishedAt: "2026-12-24"
+publishedAt: "2026-12-19"
 label: "OpAMP / Telflo"
 readTime: "9 min"
 excerpt: "J’ai monté Telflo OSS 0.2.5 dans mon lab. C’est le meilleur éditeur de configuration du Collector que j’aie vu, avec un vrai souci du test. Ce qui lui manque pour passer de la configuration à la production, et pourquoi il mérite qu’on le teste et qu’on y contribue."

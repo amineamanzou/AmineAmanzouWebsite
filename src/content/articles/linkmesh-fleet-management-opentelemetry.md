@@ -3,7 +3,7 @@ title: "LinkMesh : piloter une flotte OpenTelemetry depuis ce qui se passe en pr
 locale: "fr"
 articleSlug: "linkmesh-fleet-management-opentelemetry"
 translationKey: "linkmesh-fleet-management-opentelemetry"
-publishedAt: "2027-01-07"
+publishedAt: "2026-12-20"
 label: "OpAMP / LinkMesh"
 readTime: "11 min"
 excerpt: "J’ai monté LinkMesh 1.501.1 dans mon lab avec quatre Collectors. Là où Telflo part de la configuration, LinkMesh part du flux : débit, alertes, capture et routage. Ce qui marche, ce qui manque, et ce que dit sa trajectoire."
