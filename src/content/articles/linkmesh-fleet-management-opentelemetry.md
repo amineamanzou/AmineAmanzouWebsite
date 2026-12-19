@@ -46,13 +46,15 @@ Le pari est l’inverse de celui de Telflo. LinkMesh ne vous demande presque jam
 - un service de checkout qui reçoit du syslog RFC 5424 en TCP ;
 - une vitrine qui reçoit des métriques StatsD en UDP.
 
-Tout ce petit monde envoie vers une destination fichier locale. Les données sont synthétiques. J’ai tout provisionné par l’API de LinkMesh, avec la session de l’administrateur, des jetons d’enrôlement jusqu’aux routes, pour vérifier qu’on peut l’automatiser, puis j’ai parcouru la console.
+Tout ce petit monde envoie vers une destination fichier locale. Les données sont synthétiques. J’ai tout provisionné par l’API de LinkMesh, avec la session de l’administrateur, des jetons d’enrôlement jusqu’aux routes, pour vérifier qu’on peut l’automatiser, puis j’ai parcouru la console. Pour la capture du trafic, j’ai aussi fait tourner l’agent LinkMesh à côté du Collector de paiement.
 
 Comme pour Telflo, l’enjeu n’est pas la charge. C’est ce que l’opérateur comprend et peut faire depuis l’interface quand la flotte grandit.
 
 ## LinkMesh en un tableau
 
-| | Constat (1.501.1) | Ce que ça change pour l’équipe qui opère |
+<div class="table-scroll" role="region" aria-label="LinkMesh : constats et conséquences" tabindex="0">
+
+| +/− | Constat (1.501.1) | Ce que ça change pour l’équipe qui opère |
 |---|---|---|
 | + | Débit en direct sur une topologie, et alertes sur débit, erreurs et files | L’astreinte voit où ça coince sans ouvrir un second outil |
 | + | Sources, processeurs et destinations en bibliothèques, reliés par des routes | Une destination se déclare une fois et se réutilise sur toute la flotte |
@@ -63,29 +65,31 @@ Comme pour Telflo, l’enjeu n’est pas la charge. C’est ce que l’opérateu
 | − | Pas de suite de tests avec assertions rejouée à chaque changement | Un échantillon validé une fois ne protège pas de la modification suivante |
 | − | Git en miroir, pas en source de vérité | Une merge request ne déploie rien : la console reste la référence |
 | − | Logiciel propriétaire d’un petit éditeur | Un sujet de continuité et d’achat à instruire dans une grande organisation |
-| − | OIDC, comptes de service pour l’API et MCP réservés à l’édition Enterprise | Le SSO, la CI et l’agent ont un prix au-delà de l’essai |
+| − | OIDC et comptes de service pour l’API réservés à l’édition Enterprise | Le SSO et la CI ont un prix au-delà de l’essai, tout comme le MCP arrivé en 1.533.1 |
 | − | Une seule version de Collector validée par release | Les montées de version de Contrib suivent le rythme de l’éditeur |
+
+</div>
 
 ## Ce qui marche : la production au centre
 
 **On voit ce qui circule.** C’est la différence la plus nette avec Telflo. LinkMesh affiche le débit en enregistrements par seconde sur une topologie de la flotte, et ses alertes portent sur ce qui casse vraiment en production : le débit, le taux d’erreur, la profondeur de file et le volume en octets. Chaque alerte a un historique, de « Firing » à « Resolved » en passant par « Acknowledged ». Pour l’astreinte, c’est un vrai point de départ : la console aide à repérer où les données se bloquent ou se perdent. Elle ne prouve pas qu’elles sont arrivées : seule une vérification côté destination le confirme.
 
 <figure>
-  <img src="/blog/linkmesh-fleet-management-opentelemetry/topologie-debit.webp" alt="Topologie LinkMesh : quatre Collectors à gauche, deux destinations à droite, et le débit en enregistrements par seconde sur chaque route" loading="lazy" />
+  <img src="/blog/linkmesh-fleet-management-opentelemetry/topologie-debit.webp" alt="Topologie LinkMesh : quatre Collectors à gauche, deux destinations à droite, et le débit en enregistrements par seconde sur chaque route" width="948" height="624" loading="lazy" />
   <figcaption>LinkMesh 1.501.1, mon lab relancé avec une seconde destination : chaque route affiche son débit réel, sur du trafic synthétique.</figcaption>
 </figure>
 
 La console signale aussi les Collectors qui tournent sur une version touchée par une faille connue, comme la faille de déni de service traitée dans la 1.501.1. L’équipe sécurité sait par où commencer.
 
 <figure>
-  <img src="/blog/linkmesh-fleet-management-opentelemetry/collectors-faille.webp" alt="Page Collectors de LinkMesh : un bandeau rouge signale deux Collectors touchés par un avis de sécurité, et chaque ligne porte les étiquettes Security et Unvalidated" loading="lazy" />
-  <figcaption>LinkMesh 1.501.1 dans mon lab, vu par un compte limité à un groupe : il ne voit que ses deux Collectors, et sait tout de suite lesquels sont exposés et quelle version corrige la faille.</figcaption>
+  <img src="/blog/linkmesh-fleet-management-opentelemetry/collectors-faille.webp" alt="Page Collectors de LinkMesh : un bandeau rouge signale deux Collectors touchés par un avis de sécurité, et chaque ligne porte les étiquettes Security et Unvalidated" width="1032" height="604" loading="lazy" />
+  <figcaption>LinkMesh 1.501.1 dans mon lab, sur deux des Collectors : on voit tout de suite lesquels sont exposés et quelle version corrige la faille.</figcaption>
 </figure>
 
 **Les briques se réutilisent.** Une destination, une source ou une chaîne de processeurs se déclare une fois, dans sa bibliothèque, puis se branche sur les Collectors par des routes. Une route filtre les enregistrements par une expression OTTL et s’attache à un Collector ou à un groupe de Collectors. Dans mon lab, j’ai créé une route par Collector vers une seule destination ; avec un groupe, une seule route aurait suffi. Pour une équipe plateforme, c’est la bonne granularité : on gère des flux, pas des fichiers.
 
 <figure>
-  <img src="/blog/linkmesh-fleet-management-opentelemetry/routes-priorite.webp" alt="Onglet Routing d’un Collector dans LinkMesh : deux routes classées par priorité, la seconde signalée « never reached »" loading="lazy" />
+  <img src="/blog/linkmesh-fleet-management-opentelemetry/routes-priorite.webp" alt="Onglet Routing d’un Collector dans LinkMesh : deux routes classées par priorité, la seconde signalée « never reached »" width="1009" height="266" loading="lazy" />
   <figcaption>Les routes du Collector de paiement, évaluées de haut en bas. LinkMesh signale de lui-même que la seconde n’est jamais atteinte : la première prend déjà tout.</figcaption>
 </figure>
 
@@ -96,7 +100,7 @@ La console signale aussi les Collectors qui tournent sur une version touchée pa
 **La gouvernance est déjà là.** Chaque sauvegarde de configuration entre dans un historique Git interne, qui peut être poussé vers GitHub, GitLab ou Gitea. Le journal d’audit est global. Les rôles vont d’Admin à Viewer, en passant par Operator et Pipeline Engineer, et on peut créer ses propres rôles, limités à un groupe de Collectors. Une équipe applicative peut gérer ses flux sans toucher à ceux des autres.
 
 <figure>
-  <img src="/blog/linkmesh-fleet-management-opentelemetry/journal-audit.webp" alt="Journal d’audit de LinkMesh : date, auteur, action et ressource pour une connexion et la rotation de jetons d’enrôlement" loading="lazy" />
+  <img src="/blog/linkmesh-fleet-management-opentelemetry/journal-audit.webp" alt="Journal d’audit de LinkMesh : date, auteur, action et ressource pour une connexion et la rotation de jetons d’enrôlement" width="688" height="536" loading="lazy" />
   <figcaption>Le journal d’audit de LinkMesh après une rotation de jetons d’enrôlement : qui, quoi, quand, sur quelle ressource.</figcaption>
 </figure>
 
@@ -138,7 +142,7 @@ J’ai terminé ce retour par deux idées, qui disent où je vois aller la caté
 
 LinkMesh avance vite : la [1.533.1](https://linkmesh.io/docs/changelog/server-1.533.1/) est sortie le 8 décembre, deux semaines après la 1.501.1 que j’ai testée. Je ne l’ai pas retestée, mais la liste des nouveautés dit où va le produit.
 
-**L’exploitation de la flotte elle-même.** Les mises à niveau de Collectors se font désormais par vagues, avec un contrôle de santé entre chaque vague, et l’agent sait se mettre à jour seul, à condition d’installer l’agent LinkMesh sur l’hôte. Dans la version que j’ai testée, la version du Collector restait fixée sur l’hôte. C’est un vrai pas vers ce qu’attend une équipe plateforme : changer le binaire de trois cents Collectors sans y passer la nuit.
+**L’exploitation de la flotte elle-même.** Les mises à niveau de Collectors se font désormais par vagues, avec un contrôle de santé entre chaque vague, et le serveur sait aussi mettre à jour l’agent LinkMesh, à condition qu’il soit installé sur l’hôte. Dans la version que j’ai testée, la version du Collector restait fixée sur l’hôte. C’est un vrai pas vers ce qu’attend une équipe plateforme : changer le binaire de trois cents Collectors sans y passer la nuit.
 
 **Les bases d’un produit d’entreprise.** La 1.533.1 apporte la double authentification, ainsi que la sauvegarde et la restauration du serveur. Pour un outil hébergé chez soi, ce sont des prérequis. La haute disponibilité sur MongoDB, elle, existait déjà dans la version testée.
 

@@ -43,7 +43,9 @@ Cette démo supprime la friction du premier contact, et elle donne envie d’ess
 
 ## CollectorCtrl en un tableau
 
-| | Annoncé (0.8.6-beta) | Ce que ça changerait pour l’équipe qui opère |
+<div class="table-scroll" role="region" aria-label="CollectorCtrl : constats et conséquences" tabindex="0">
+
+| +/− | Annoncé (0.8.6-beta) | Ce que ça changerait pour l’équipe qui opère |
 |---|---|---|
 | + | Politiques par sélecteurs de labels, surcharges par Collector, diff et restauration | Une règle pour cent Collectors, et l’exception reste visible |
 | + | Dérive signalée ou corrigée automatiquement, retour arrière en cas de crash en boucle | Un Collector qui casse revient seul à la dernière configuration saine |
@@ -52,21 +54,23 @@ Cette démo supprime la friction du premier contact, et elle donne envie d’ess
 | + | GitOps par pull requests sur GitHub | La pull request relue redevient le chemin vers la production |
 | + | Audit chaîné par hachage, export CSV et envoi en OTLP | Un auditeur PCI DSS reçoit une trace exploitable et vérifiable |
 | + | Notifications e-mail, Slack, Teams, PagerDuty et webhooks | L’astreinte est prévenue là où elle travaille déjà |
-| + | MCP avec plus de 60 outils, sous approbation humaine | Un agent peut préparer un changement sans l’appliquer seul |
+| + | MCP avec plus de 60 outils, sous approbation humaine par défaut | Un agent peut préparer un changement sans l’appliquer seul |
 | + | Démo publique, sans compte ni formulaire | Toute l’équipe peut se faire un avis avant d’engager un POC |
-| − | Bêta publique, une seule instance du serveur | Pas encore de haute disponibilité pour l’outil qui pilote la flotte |
+| − | Bêta publique, un seul serveur actif à la fois | Pas de haute disponibilité multi-instance : seul un mode actif/passif est documenté |
 | − | Logiciel gratuit mais propriétaire, code fermé, offre Enterprise sans prix public | Le coût et la continuité restent à clarifier avant de s’engager |
 | − | GitOps limité à GitHub, un dépôt actif à la fois | Une organisation sur GitLab ou multi-dépôts reste à la porte |
 | − | Tout reste à vérifier en conditions réelles | La largeur annoncée doit se confirmer en profondeur |
+
+</div>
 
 ## Ce qui est promis : les manques des autres, comblés
 
 **La gouvernance d’abord.** C’est là que CollectorCtrl se distingue le plus. Le journal d’audit est chaîné par hachage, donc une modification après coup se détecte. Il s’exporte en CSV et part en OTLP vers votre plateforme, donc vers votre SIEM. La 0.8.6 ajoute une vérification d’intégrité quotidienne et porte la rétention par défaut à 365 jours. Seul bémol : l’envoi OTLP se configure encore par variable d’environnement, sans écran. Les rôles Admin, Editor et Viewer se complètent de rôles personnalisés. Pour un environnement réglementé, c’est exactement ce qui manquait à Telflo : non pas un journal, mais un journal qu’on peut montrer.
 
-**Une vue Fleet qui dit où regarder.** Dans la démo, la page Fleet s’ouvre sur ce qui demande de l’attention : Collectors en mauvaise santé, déconnectés, en erreur de configuration. La liste se filtre par état et par politique. Pour l’astreinte, la première question a sa réponse avant le premier clic. Reste à voir ce que ça donne sur une vraie flotte.
+**Une vue Fleet qui dit où regarder.** Dans la démo, la page Fleet s’ouvre sur ce qui demande de l’attention : Collectors en mauvaise santé, déconnectés, en erreur de configuration ou de sidecar. La liste se filtre par état et par politique. Pour l’astreinte, la première question a sa réponse avant le premier clic. Reste à voir ce que ça donne sur une vraie flotte.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-fleet.webp" alt="Vue Fleet de la démo CollectorCtrl : 214 Collectors, dont 22 à traiter, répartis entre Collectors en mauvaise santé, déconnectés et en erreur de configuration" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-fleet.webp" alt="Vue Fleet de la démo CollectorCtrl : 214 Collectors, dont 22 à traiter, répartis entre 10 en mauvaise santé, 3 déconnectés, 7 en erreur de configuration et 2 en erreur de sidecar" width="1197" height="828" loading="lazy" />
   <figcaption>La démo publique de CollectorCtrl, avec des données d’exemple : la vue Fleet s’ouvre sur ce qui demande de l’attention. C’est ce que je cherchais dans Telflo.</figcaption>
 </figure>
 
@@ -75,20 +79,20 @@ Cette démo supprime la friction du premier contact, et elle donne envie d’ess
 **Un déploiement qui se protège tout seul.** Les politiques s’appliquent par sélecteurs de labels, avec des surcharges par Collector. Un canari teste une nouvelle configuration sur une partie de la flotte. Si un Collector entre en crash en boucle, il revient à la dernière configuration saine, celle qui a tenu cinq minutes. La dérive est signalée, ou corrigée automatiquement si on le choisit. Pour l’astreinte, c’est moins de décisions à prendre à 3 heures du matin.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-rollouts.webp" alt="Page Rollouts de la démo CollectorCtrl : un canari à 20 % sur 16 Collectors, avec les boutons Promote Canary et Abort Canary" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-rollouts.webp" alt="Page Rollouts de la démo CollectorCtrl : un canari à 20 % sur 16 Collectors, avec les boutons Promote Canary et Abort Canary" width="1197" height="610" loading="lazy" />
   <figcaption>Un canari à 20 % dans la démo publique, sur des données d’exemple : l’état des 16 premiers Collectors, puis le choix de promouvoir ou d’arrêter.</figcaption>
 </figure>
 
 **Git peut redevenir la source de vérité.** CollectorCtrl ouvre des pull requests et synchronise les politiques et les surcharges depuis un dépôt GitHub ou GitHub Enterprise. C’est l’inverse de LinkMesh, où Git n’est qu’un miroir.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-gitops.webp" alt="Page Git Integration de la démo CollectorCtrl : un dépôt GitHub synchronisé, le dernier commit appliqué, l’état de la dérive et la liste des fichiers de politique" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-gitops.webp" alt="Page Git Integration de la démo CollectorCtrl : un dépôt GitHub synchronisé, le dernier commit appliqué, le réglage de la dérive et la liste des fichiers de politique" width="1064" height="557" loading="lazy" />
   <figcaption>Le GitOps dans la démo publique, sur des données d’exemple : le dépôt, le commit appliqué et les politiques mises à jour.</figcaption>
 </figure>
 
 **L’optimisation des coûts dans l’outil de flotte.** Le Governor analyse un échantillon des logs et des traces, 10 % par défaut, classe les motifs les plus bavards, simule une règle de réduction et propose un déploiement pilote. C’est une idée forte : l’outil qui pilote les Collectors est aussi le mieux placé pour dire où part le volume.
 
-**Un agent sous contrôle.** Le serveur MCP expose plus de 60 outils, et chaque modification passe par une approbation humaine. Telflo laisse son MCP pousser une configuration, LinkMesh le cantonne à la lecture et à la simulation. CollectorCtrl prend un troisième chemin : l’agent fait le travail, l’humain signe. C’est, à mes yeux, le modèle le plus réaliste pour faire entrer l’IA dans l’exploitation d’une flotte, à condition que l’approbation montre clairement ce qui va changer.
+**Un agent sous contrôle.** Le serveur MCP expose plus de 60 outils, et, par défaut, chaque modification passe par une approbation humaine. Telflo laisse son MCP pousser une configuration, LinkMesh le cantonne à la lecture et à la simulation. CollectorCtrl prend un troisième chemin : l’agent fait le travail, l’humain signe. C’est, à mes yeux, le modèle le plus réaliste pour faire entrer l’IA dans l’exploitation d’une flotte, à condition que l’approbation montre clairement ce qui va changer.
 
 ## Ce que je vérifierais avant d’y croire
 
@@ -98,13 +102,13 @@ Une documentation aussi complète pour une bêta appelle de la méthode. Voici c
 
 **L’audit, de bout en bout.** Faire trois changements par trois personnes, exporter le CSV, vérifier la chaîne de hachage, et retrouver les mêmes événements dans le SIEM par OTLP. C’est ce qu’un auditeur demandera.
 
-**Le Custom Builder sur un composant absent.** Ajouter un composant que le binaire actuel n’a pas, reconstruire, déployer par vagues, et vérifier que le nouveau binaire accepte toujours l’ancienne configuration. Le Custom Builder n’est utilisable en production que depuis la 0.7.3, début novembre : c’est la brique la plus jeune.
+**Le Custom Builder sur un composant absent.** Ajouter un composant que le binaire actuel n’a pas, reconstruire, déployer par vagues, et vérifier que le nouveau binaire accepte toujours l’ancienne configuration. Le Custom Builder n’est utilisable en production que depuis la 0.7.3, début novembre : sa refonte est récente.
 
 **Le Governor sur ses propres données.** Vérifier qu’une règle de réduction proposée garde les spans et les logs dont l’équipe a vraiment besoin. Un taux de réduction calculé sur un échantillon ne dit rien de ce qu’on perd.
 
 **La boucle GitOps dans les deux sens.** Une proposition faite depuis la console doit devenir une pull request, une édition directe doit apparaître comme une dérive, et une pull request fusionnée doit arriver sur les Collectors. La documentation précise déjà une limite : supprimer un fichier du dépôt ne supprime pas la politique correspondante.
 
-Et il y a les limites assumées. Le serveur tourne en une seule instance. Le GitOps ne parle qu’à GitHub, avec un dépôt actif à la fois. L’instrumentation automatique des applications est annoncée en alpha, et le pilote Kubernetes reste en lecture seule sur les Collectors qu’il observe. Enfin, le logiciel est gratuit aujourd’hui en Community Edition, mais sa licence est propriétaire et son code fermé. Les [conditions d’utilisation](https://collectorctrl.com/legal/terms) mentionnent une Enterprise Edition sous contrat commercial, sans prix public : une organisation qui s’engage doit savoir si et comment l’offre deviendra payante.
+Et il y a les limites assumées. Un seul serveur est actif à la fois, avec au mieux un second en attente. Le GitOps ne parle qu’à GitHub, avec un dépôt actif à la fois. L’instrumentation automatique des applications est annoncée en alpha, et le pilote Kubernetes reste en lecture seule sur les Collectors qu’il observe. Enfin, le logiciel est gratuit aujourd’hui en Community Edition, mais sa licence est propriétaire et son code fermé. Les [conditions d’utilisation](https://collectorctrl.com/legal/terms) mentionnent une Enterprise Edition sous contrat commercial, sans prix public : une organisation qui s’engage doit savoir si et comment l’offre deviendra payante.
 
 ## Où va le produit
 
@@ -122,7 +126,7 @@ Aucune n’est fausse. Et c’est l’arrivée des agents qui rend la question u
 
 CollectorCtrl intéressera une équipe plateforme qui a besoin de tout le cycle de vie, de la construction du binaire à l’audit, et qui travaille dans un environnement réglementé où la trace des changements est une obligation. C’est aussi le candidat naturel si vous construisez votre propre distribution ou si Git doit rester votre source de vérité.
 
-Il conviendra moins, pour l’instant, si vous avez besoin d’un outil en haute disponibilité, d’un engagement contractuel sur le coût, ou d’un GitOps sur GitLab. Et tant que je ne l’ai pas testé moi-même, je le classe dans les outils à évaluer en POC, pas dans ceux à recommander les yeux fermés.
+Il conviendra moins, pour l’instant, si vous avez besoin d’une haute disponibilité multi-instance, d’un engagement contractuel sur le coût, ou d’un GitOps sur GitLab. Et tant que je ne l’ai pas testé moi-même, je le classe dans les outils à évaluer en POC, pas dans ceux à recommander les yeux fermés.
 
 ## Testez-le, et dites-moi
 
