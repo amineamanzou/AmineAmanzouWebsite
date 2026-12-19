@@ -43,6 +43,8 @@ Cette démo supprime la friction du premier contact, et elle donne envie d’ess
 
 ## CollectorCtrl en un tableau
 
+<div class="table-scroll" role="region" aria-label="CollectorCtrl : constats et conséquences" tabindex="0">
+
 | | Annoncé (0.8.6-beta) | Ce que ça changerait pour l’équipe qui opère |
 |---|---|---|
 | + | Politiques par sélecteurs de labels, surcharges par Collector, diff et restauration | Une règle pour cent Collectors, et l’exception reste visible |
@@ -59,14 +61,16 @@ Cette démo supprime la friction du premier contact, et elle donne envie d’ess
 | − | GitOps limité à GitHub, un dépôt actif à la fois | Une organisation sur GitLab ou multi-dépôts reste à la porte |
 | − | Tout reste à vérifier en conditions réelles | La largeur annoncée doit se confirmer en profondeur |
 
+</div>
+
 ## Ce qui est promis : les manques des autres, comblés
 
 **La gouvernance d’abord.** C’est là que CollectorCtrl se distingue le plus. Le journal d’audit est chaîné par hachage, donc une modification après coup se détecte. Il s’exporte en CSV et part en OTLP vers votre plateforme, donc vers votre SIEM. La 0.8.6 ajoute une vérification d’intégrité quotidienne et porte la rétention par défaut à 365 jours. Seul bémol : l’envoi OTLP se configure encore par variable d’environnement, sans écran. Les rôles Admin, Editor et Viewer se complètent de rôles personnalisés. Pour un environnement réglementé, c’est exactement ce qui manquait à Telflo : non pas un journal, mais un journal qu’on peut montrer.
 
-**Une vue Fleet qui dit où regarder.** Dans la démo, la page Fleet s’ouvre sur ce qui demande de l’attention : Collectors en mauvaise santé, déconnectés, en erreur de configuration. La liste se filtre par état et par politique. Pour l’astreinte, la première question a sa réponse avant le premier clic. Reste à voir ce que ça donne sur une vraie flotte.
+**Une vue Fleet qui dit où regarder.** Dans la démo, la page Fleet s’ouvre sur ce qui demande de l’attention : Collectors en mauvaise santé, déconnectés, en erreur de configuration ou de sidecar. La liste se filtre par état et par politique. Pour l’astreinte, la première question a sa réponse avant le premier clic. Reste à voir ce que ça donne sur une vraie flotte.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-fleet.webp" alt="Vue Fleet de la démo CollectorCtrl : 214 Collectors, dont 22 à traiter, répartis entre Collectors en mauvaise santé, déconnectés et en erreur de configuration" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-fleet.webp" alt="Vue Fleet de la démo CollectorCtrl : 214 Collectors, dont 22 à traiter, répartis entre 10 en mauvaise santé, 3 déconnectés, 7 en erreur de configuration et 2 en erreur de sidecar" width="1197" height="828" loading="lazy" />
   <figcaption>La démo publique de CollectorCtrl, avec des données d’exemple : la vue Fleet s’ouvre sur ce qui demande de l’attention. C’est ce que je cherchais dans Telflo.</figcaption>
 </figure>
 
@@ -75,14 +79,14 @@ Cette démo supprime la friction du premier contact, et elle donne envie d’ess
 **Un déploiement qui se protège tout seul.** Les politiques s’appliquent par sélecteurs de labels, avec des surcharges par Collector. Un canari teste une nouvelle configuration sur une partie de la flotte. Si un Collector entre en crash en boucle, il revient à la dernière configuration saine, celle qui a tenu cinq minutes. La dérive est signalée, ou corrigée automatiquement si on le choisit. Pour l’astreinte, c’est moins de décisions à prendre à 3 heures du matin.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-rollouts.webp" alt="Page Rollouts de la démo CollectorCtrl : un canari à 20 % sur 16 Collectors, avec les boutons Promote Canary et Abort Canary" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-rollouts.webp" alt="Page Rollouts de la démo CollectorCtrl : un canari à 20 % sur 16 Collectors, avec les boutons Promote Canary et Abort Canary" width="1197" height="610" loading="lazy" />
   <figcaption>Un canari à 20 % dans la démo publique, sur des données d’exemple : l’état des 16 premiers Collectors, puis le choix de promouvoir ou d’arrêter.</figcaption>
 </figure>
 
 **Git peut redevenir la source de vérité.** CollectorCtrl ouvre des pull requests et synchronise les politiques et les surcharges depuis un dépôt GitHub ou GitHub Enterprise. C’est l’inverse de LinkMesh, où Git n’est qu’un miroir.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-gitops.webp" alt="Page Git Integration de la démo CollectorCtrl : un dépôt GitHub synchronisé, le dernier commit appliqué, l’état de la dérive et la liste des fichiers de politique" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-gitops.webp" alt="Page Git Integration de la démo CollectorCtrl : un dépôt GitHub synchronisé, le dernier commit appliqué, l’état de la dérive et la liste des fichiers de politique" width="1064" height="557" loading="lazy" />
   <figcaption>Le GitOps dans la démo publique, sur des données d’exemple : le dépôt, le commit appliqué et les politiques mises à jour.</figcaption>
 </figure>
 

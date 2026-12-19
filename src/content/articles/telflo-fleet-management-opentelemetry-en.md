@@ -41,6 +41,8 @@ Usually, my labs come with data and load tests. Here, it is about features and U
 
 ## Telflo in one table
 
+<div class="table-scroll" role="region" aria-label="Telflo: findings and consequences" tabindex="0">
+
 | | Finding (0.2.5) | What it changes for the team running the fleet |
 |---|---|---|
 | + | The best configuration editor in its category: visual canvas, per-component forms, assisted YAML | Someone who does not know every component by heart can write a correct configuration |
@@ -54,21 +56,23 @@ Usually, my labs come with data and load tests. Here, it is about features and U
 | − | An audit log in the database, but no screen or export | A regulated environment, PCI DSS for example, cannot hand it to an auditor as is |
 | − | No built-in TLS, Google-only SSO, no offline mode or automatic backups | Integration work to plan for in a large organisation |
 
+</div>
+
 ## What works: configuration taken seriously
 
 **The best configuration editor in its category.** That is my opinion, and I stand by it. You build the pipeline on a canvas, from a palette of components. Almost every component opens a dedicated form, with advanced settings folded away: 0.2.5 ships 83 forms, 57 for components and 26 for log parsing and transformation operators. And when you prefer text, the YAML tab loads the schema of the chosen Collector version: completion, hover help and errors placed on their line. For the team, this changes who can write a configuration. You no longer need to be the person who knows every processor's documentation by heart.
 
 <figure>
-  <img src="/blog/telflo-fleet-management-opentelemetry/editeur-formulaire.webp" alt="Telflo 0.2.5 editor: component palette on the left, a logs and a traces pipeline on the canvas, the Redaction processor form on the right" loading="lazy" />
+  <img src="/blog/telflo-fleet-management-opentelemetry/editeur-formulaire.webp" alt="Telflo 0.2.5 editor: component palette on the left, a logs and a traces pipeline on the canvas, the Redaction processor form on the right" width="1280" height="677" loading="lazy" />
   <figcaption>Telflo 0.2.5, with the product’s sample configuration: the palette, the canvas and the Redaction processor form. Masking passwords no longer means writing YAML.</figcaption>
 </figure>
 
-**Validation goes through the real Collector.** Each configuration is checked by the binary of the Collector version it is tied to. In my lab, that was indeed `otelcol-contrib` 0.162.0. According to the documentation, an exporter missing from that binary fails validation, even if the YAML is well formed. That is the difference between "the file is valid" and "this Collector accepts the configuration". The validator even lists what the host will need to provide, such as environment variables or TLS files. It is exactly the question on-call asks before deploying on a Friday.
+**Validation goes through the real Collector.** In the editor, each configuration is checked by the binary of the Collector version it is tied to. In 0.2.5, that guarantee does not cover the API: a CI pipeline has to request validation itself, as I explain below. In my lab, that was indeed `otelcol-contrib` 0.162.0. According to the documentation, an exporter missing from that binary fails validation, even if the YAML is well formed. That is the difference between "the file is valid" and "this Collector accepts the configuration". The validator even lists what the host will need to provide, such as environment variables or TLS files. It is exactly the question on-call asks before deploying on a Friday.
 
 **Testing is taken seriously.** This is what I liked most: the importance they give to testing. You provide a sample of telemetry, Telflo runs the configuration on it in a sandbox with no network access, and you read what comes out. You can set rules on the output, as text, regex or OTTL, and keep them as test suites. Administrators even manage a library of test templates and regular expressions. In practice, the security team can check that a mask really removes a card number or an email, and the platform team that a filter does not drop error logs, before anything reaches production. Few tools treat telemetry configuration as code you test.
 
 <figure>
-  <img src="/blog/telflo-fleet-management-opentelemetry/test-regles.webp" alt="Telflo 0.2.5 pipeline on the left and its test result on the right: three out of three rules pass, including no raw email address and no US social security number reaching the backend" loading="lazy" />
+  <img src="/blog/telflo-fleet-management-opentelemetry/test-regles.webp" alt="Telflo 0.2.5 pipeline on the left and its test result on the right: three out of three rules pass, including no raw email address and no US social security number reaching the backend" width="1007" height="490" loading="lazy" />
   <figcaption>A test result shipped with Telflo 0.2.5’s sample workspace: “no raw email addresses reach the backend” becomes a rule that passes or fails.</figcaption>
 </figure>
 
@@ -79,14 +83,14 @@ The rest follows the same logic. A published version is frozen, and rolling back
 This is where you feel the tool is centred on configuration rather than production.
 
 <figure>
-  <img src="/blog/telflo-fleet-management-opentelemetry/configuration-production-en.svg" alt="In 0.2.5, Telflo covers editing, validation, testing and redeployment. On the production side, prioritising Collectors, custom distributions, Git sync and a readable, exportable audit log remain to be done." loading="lazy" />
+  <img src="/blog/telflo-fleet-management-opentelemetry/configuration-production-en.svg" alt="In 0.2.5, Telflo covers editing, validation, testing and redeployment. On the production side, prioritising Collectors, custom distributions, Git sync and a readable, exportable audit log remain to be done." width="960" height="510" loading="lazy" />
   <figcaption>Telflo covers the configuration lifecycle very well; the move to production still has gaps.</figcaption>
 </figure>
 
 **A Fleet view that does not tell you where to look.** The basics are there: an enrollment token, groups that each receive their version, the online and sync state of each Collector, and installation from the browser. But as a user, I want a Fleet view that tells me straight away where to focus my attention. In 0.2.5, the list cannot be filtered by state, on a fleet's page, the "Version drift" counter adds up pending, failed and drifted Collectors, and errors are read by opening each Collector. Above all, nothing talks about the data flow: no throughput, no queue, no resources, no alerts. To know whether a Collector is losing data in production, you currently have to [look elsewhere](/en/blog/opamp-fleet-management-visibility-operation/). Other tools, which I will cover in the next articles, made that their starting point.
 
 <figure>
-  <img src="/blog/telflo-fleet-management-opentelemetry/vue-fleet.webp" alt="A fleet page in Telflo: four counters (Collectors, Online, Version drift, Token expires), a search by name or IP and a filter by group" loading="lazy" />
+  <img src="/blog/telflo-fleet-management-opentelemetry/vue-fleet.webp" alt="A fleet page in Telflo: four counters (Collectors, Online, Version drift, Token expires), a search by name or IP and a filter by group" width="1048" height="275" loading="lazy" />
   <figcaption>Telflo OSS 0.2.5, on a demo fleet of five Collectors: counters, a search, a filter by group, but nothing on throughput or on what to handle first.</figcaption>
 </figure>
 

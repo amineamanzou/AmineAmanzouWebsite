@@ -52,6 +52,8 @@ As with Telflo, load is not the point. What matters is what the operator underst
 
 ## LinkMesh in one table
 
+<div class="table-scroll" role="region" aria-label="LinkMesh: findings and consequences" tabindex="0">
+
 | | Finding (1.501.1) | What it changes for the team running the fleet |
 |---|---|---|
 | + | Live throughput on a topology, and alerts on throughput, errors and queues | On-call sees where things get stuck without opening a second tool |
@@ -63,29 +65,31 @@ As with Telflo, load is not the point. What matters is what the operator underst
 | − | No assertion suite replayed on every change | A sample validated once does not protect against the next edit |
 | − | Git as a mirror, not the source of truth | A merge request deploys nothing: the console remains the reference |
 | − | Proprietary software from a small vendor | A continuity and procurement topic to clear in a large organisation |
-| − | OIDC, API service accounts and MCP reserved for the Enterprise edition | SSO, CI and agents come at a price beyond the trial |
+| − | OIDC and API service accounts reserved for the Enterprise edition | SSO and CI come at a price beyond the trial, as does the MCP server added in 1.533.1 |
 | − | Only one pinned Collector version validated per release | Contrib upgrades follow the vendor's pace |
+
+</div>
 
 ## What works: production at the centre
 
 **You see what flows through.** This is the clearest difference from Telflo. LinkMesh shows throughput in records per second on a topology of the fleet, and its alerts cover what really breaks in production: throughput, error rate, queue depth and volume in bytes. Each alert has a history, from "Firing" to "Resolved" via "Acknowledged". For on-call, it is a real starting point: the console helps locate where data gets stuck or lost. It does not prove that the data arrived: only a check on the destination side confirms that.
 
 <figure>
-  <img src="/blog/linkmesh-fleet-management-opentelemetry/topologie-debit.webp" alt="LinkMesh topology: four Collectors on the left, two destinations on the right, and throughput in records per second on each route" loading="lazy" />
+  <img src="/blog/linkmesh-fleet-management-opentelemetry/topologie-debit.webp" alt="LinkMesh topology: four Collectors on the left, two destinations on the right, and throughput in records per second on each route" width="948" height="624" loading="lazy" />
   <figcaption>LinkMesh 1.501.1, my lab restarted with a second destination: each route shows its real throughput, on synthetic traffic.</figcaption>
 </figure>
 
 The console also flags Collectors running a version affected by a known vulnerability, such as the denial-of-service flaw addressed in 1.501.1. The security team knows where to start.
 
 <figure>
-  <img src="/blog/linkmesh-fleet-management-opentelemetry/collectors-faille.webp" alt="LinkMesh Collectors page: a red banner flags two Collectors affected by a security advisory, and each row carries the Security and Unvalidated labels" loading="lazy" />
+  <img src="/blog/linkmesh-fleet-management-opentelemetry/collectors-faille.webp" alt="LinkMesh Collectors page: a red banner flags two Collectors affected by a security advisory, and each row carries the Security and Unvalidated labels" width="1032" height="604" loading="lazy" />
   <figcaption>LinkMesh 1.501.1 in my lab, seen by an account scoped to one group: it only sees its two Collectors, and knows at once which ones are exposed and which version fixes the flaw.</figcaption>
 </figure>
 
 **The building blocks are reusable.** A destination, a source or a chain of processors is declared once, in its library, then plugged into Collectors through routes. A route filters records with an OTTL expression and attaches to one Collector or to a Collector group. In my lab, I created one route per Collector to a single destination; with a group, one route would have been enough. For a platform team, that is the right granularity: you manage flows, not files.
 
 <figure>
-  <img src="/blog/linkmesh-fleet-management-opentelemetry/routes-priorite.webp" alt="Routing tab of a Collector in LinkMesh: two routes in priority order, the second flagged “never reached”" loading="lazy" />
+  <img src="/blog/linkmesh-fleet-management-opentelemetry/routes-priorite.webp" alt="Routing tab of a Collector in LinkMesh: two routes in priority order, the second flagged “never reached”" width="1009" height="266" loading="lazy" />
   <figcaption>The payments Collector’s routes, evaluated top to bottom. LinkMesh points out by itself that the second is never reached: the first already takes everything.</figcaption>
 </figure>
 
@@ -96,7 +100,7 @@ The console also flags Collectors running a version affected by a known vulnerab
 **Governance is already there.** Every configuration save goes into an internal Git history, which can be pushed to GitHub, GitLab or Gitea. The audit log is global. Roles range from Admin to Viewer, via Operator and Pipeline Engineer, and you can create your own roles, scoped to a group of Collectors. An application team can manage its flows without touching anyone else's.
 
 <figure>
-  <img src="/blog/linkmesh-fleet-management-opentelemetry/journal-audit.webp" alt="LinkMesh audit log: date, actor, action and resource for a sign-in and the rotation of enrollment tokens" loading="lazy" />
+  <img src="/blog/linkmesh-fleet-management-opentelemetry/journal-audit.webp" alt="LinkMesh audit log: date, actor, action and resource for a sign-in and the rotation of enrollment tokens" width="688" height="536" loading="lazy" />
   <figcaption>The LinkMesh audit log after an enrollment token rotation: who, what, when, on which resource.</figcaption>
 </figure>
 

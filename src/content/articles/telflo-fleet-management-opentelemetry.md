@@ -41,6 +41,8 @@ D’habitude, dans mes labs, vous avez de la donnée et des tests de charge. Ici
 
 ## Telflo en un tableau
 
+<div class="table-scroll" role="region" aria-label="Telflo : constats et conséquences" tabindex="0">
+
 | | Constat (0.2.5) | Ce que ça change pour l’équipe qui opère |
 |---|---|---|
 | + | Le meilleur éditeur de configuration de sa catégorie : canevas visuel, formulaires par composant, YAML assisté | Une personne qui ne connaît pas chaque composant par cœur peut écrire une configuration juste |
@@ -54,21 +56,23 @@ D’habitude, dans mes labs, vous avez de la donnée et des tests de charge. Ici
 | − | Un journal d’audit en base, mais ni écran ni export | Un environnement régulé, PCI DSS par exemple, ne peut pas le présenter tel quel à un auditeur |
 | − | Pas de TLS intégré, SSO Google seul, pas de mode hors ligne ni de sauvegarde automatique | Du travail d’intégration à prévoir dans une grande organisation |
 
+</div>
+
 ## Ce qui marche : la configuration prise au sérieux
 
 **Le meilleur éditeur de configuration de sa catégorie.** C’est mon avis, et je l’assume. On construit le pipeline sur un canevas, à partir d’une palette de composants. Presque chaque composant s’ouvre sur un formulaire dédié, avec les réglages avancés repliés : la 0.2.5 embarque 83 formulaires, 57 pour les composants et 26 pour les opérateurs de parsing et de transformation des logs. Et quand on préfère le texte, l’onglet YAML charge le schéma de la version de Collector choisie : complétion, aide au survol et erreurs placées à la ligne. Pour l’équipe, ça change qui peut écrire une configuration. On n’a plus besoin d’être la personne qui connaît par cœur la documentation de chaque processor.
 
 <figure>
-  <img src="/blog/telflo-fleet-management-opentelemetry/editeur-formulaire.webp" alt="Éditeur Telflo 0.2.5 : palette de composants à gauche, deux pipelines logs et traces sur le canevas, formulaire du processor Redaction à droite" loading="lazy" />
+  <img src="/blog/telflo-fleet-management-opentelemetry/editeur-formulaire.webp" alt="Éditeur Telflo 0.2.5 : palette de composants à gauche, deux pipelines logs et traces sur le canevas, formulaire du processor Redaction à droite" width="1280" height="677" loading="lazy" />
   <figcaption>Telflo 0.2.5, configuration d’exemple du produit : la palette, le canevas et le formulaire du processor Redaction. Masquer des mots de passe ne demande plus d’écrire du YAML.</figcaption>
 </figure>
 
-**La validation passe par le vrai Collector.** Chaque configuration est vérifiée par le binaire de la version de Collector à laquelle elle est rattachée. Dans mon lab, c’était bien `otelcol-contrib` 0.162.0. D’après la documentation, un exporter absent de ce binaire fait échouer la validation, même si le YAML est bien formé. C’est la différence entre « le fichier est valide » et « ce Collector accepte la configuration ». Le validateur liste même ce que l’hôte devra fournir, comme des variables d’environnement ou des fichiers TLS. C’est exactement la question que se pose l’astreinte avant de déployer un vendredi.
+**La validation passe par le vrai Collector.** Dans l’éditeur, chaque configuration est vérifiée par le binaire de la version de Collector à laquelle elle est rattachée. En 0.2.5, cette garantie ne couvre pas l’API : une CI doit demander la validation elle-même, j’y reviens plus bas. Dans mon lab, c’était bien `otelcol-contrib` 0.162.0. D’après la documentation, un exporter absent de ce binaire fait échouer la validation, même si le YAML est bien formé. C’est la différence entre « le fichier est valide » et « ce Collector accepte la configuration ». Le validateur liste même ce que l’hôte devra fournir, comme des variables d’environnement ou des fichiers TLS. C’est exactement la question que se pose l’astreinte avant de déployer un vendredi.
 
 **Le testing est pris au sérieux.** C’est ce que j’ai le plus aimé : l’importance qu’ils accordent au test. On fournit un échantillon de télémétrie, Telflo fait tourner la configuration dessus dans un bac à sable sans accès réseau, et on lit ce qui sort. On peut poser des règles sur la sortie, en texte, en regex ou en OTTL, et les garder comme suites de tests. Les administrateurs gèrent même une bibliothèque de modèles de tests et d’expressions régulières. Concrètement, l’équipe sécurité peut vérifier qu’un masque retire bien un numéro de carte ou un email, et l’équipe plateforme qu’un filtre ne jette pas les logs d’erreur, avant que ça parte en production. Peu d’outils traitent la configuration de télémétrie comme du code qu’on teste.
 
 <figure>
-  <img src="/blog/telflo-fleet-management-opentelemetry/test-regles.webp" alt="Pipeline Telflo 0.2.5 à gauche et résultat de son test à droite : trois règles sur trois passent, dont aucune adresse email en clair et aucun numéro de sécurité sociale américain n’atteint le backend" loading="lazy" />
+  <img src="/blog/telflo-fleet-management-opentelemetry/test-regles.webp" alt="Pipeline Telflo 0.2.5 à gauche et résultat de son test à droite : trois règles sur trois passent, dont aucune adresse email en clair et aucun numéro de sécurité sociale américain n’atteint le backend" width="1007" height="490" loading="lazy" />
   <figcaption>Un résultat de test fourni avec l’espace d’exemple de Telflo 0.2.5 : « aucun email en clair n’atteint le backend » devient une règle qui passe ou qui échoue.</figcaption>
 </figure>
 
@@ -79,14 +83,14 @@ Le reste suit la même logique. Une version publiée est figée, et revenir en a
 C’est là qu’on sent que l’outil est centré sur la configuration plutôt que sur la production.
 
 <figure>
-  <img src="/blog/telflo-fleet-management-opentelemetry/configuration-production-fr.svg" alt="En 0.2.5, Telflo couvre la composition, la validation, les tests et le redéploiement. Côté production, il reste à prioriser les Collectors, gérer une distribution maison, synchroniser avec Git et rendre l’audit consultable et exportable." loading="lazy" />
+  <img src="/blog/telflo-fleet-management-opentelemetry/configuration-production-fr.svg" alt="En 0.2.5, Telflo couvre la composition, la validation, les tests et le redéploiement. Côté production, il reste à prioriser les Collectors, gérer une distribution maison, synchroniser avec Git et rendre l’audit consultable et exportable." width="960" height="510" loading="lazy" />
   <figcaption>Telflo couvre très bien le cycle de la configuration ; le passage à la production reste à compléter.</figcaption>
 </figure>
 
 **Une vue Fleet qui ne dit pas où regarder.** Les bases sont là : un jeton d’enrôlement, des groupes qui reçoivent chacun leur version, l’état en ligne et la synchronisation de chaque Collector, et l’installation depuis le navigateur. Mais en tant qu’utilisateur, je veux une vue Fleet qui me dit directement sur quoi porter mon attention. En 0.2.5, la liste ne se filtre pas par état, dans la page d’une flotte, le compteur « Version drift » additionne les Collectors en attente, en échec et en dérive, et les erreurs se lisent en ouvrant chaque Collector. Surtout, rien ne parle du flux : ni débit, ni file d’attente, ni ressources, ni alertes. Pour savoir si un Collector perd des données en production, il faut aujourd’hui [regarder ailleurs](/blog/opamp-fleet-management-visibility-operation/). D’autres outils, que je présenterai dans les prochains articles, en ont fait leur point de départ.
 
 <figure>
-  <img src="/blog/telflo-fleet-management-opentelemetry/vue-fleet.webp" alt="Page d’une flotte dans Telflo : quatre compteurs (Collectors, Online, Version drift, Token expires), une recherche par nom ou par IP et un filtre par groupe" loading="lazy" />
+  <img src="/blog/telflo-fleet-management-opentelemetry/vue-fleet.webp" alt="Page d’une flotte dans Telflo : quatre compteurs (Collectors, Online, Version drift, Token expires), une recherche par nom ou par IP et un filtre par groupe" width="1048" height="275" loading="lazy" />
   <figcaption>Telflo OSS 0.2.5, sur une flotte de démonstration de cinq Collectors : des compteurs, une recherche, un filtre par groupe, mais rien sur le débit ni sur ce qu’il faut traiter en premier.</figcaption>
 </figure>
 

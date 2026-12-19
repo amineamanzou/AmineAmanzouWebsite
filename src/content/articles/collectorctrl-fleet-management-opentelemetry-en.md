@@ -43,6 +43,8 @@ This demo removes the friction of first contact, and it makes you want to try th
 
 ## CollectorCtrl in one table
 
+<div class="table-scroll" role="region" aria-label="CollectorCtrl: findings and consequences" tabindex="0">
+
 | | Announced (0.8.6-beta) | What it would change for the team running the fleet |
 |---|---|---|
 | + | Policies by label selectors, per-Collector overrides, diff and restore | One rule for a hundred Collectors, and the exception stays visible |
@@ -59,14 +61,16 @@ This demo removes the friction of first contact, and it makes you want to try th
 | − | GitOps limited to GitHub, one active repository at a time | An organisation on GitLab or with many repositories is left out |
 | − | Everything remains to be checked in real conditions | The announced breadth has to be confirmed in depth |
 
+</div>
+
 ## What is promised: the others' gaps, filled
 
 **Governance first.** This is where CollectorCtrl stands out most. The audit log is hash-chained, so a change after the fact can be detected. It exports to CSV and is forwarded over OTLP to your platform, and so to your SIEM. 0.8.6 adds a daily integrity check and raises default retention to 365 days. One caveat: OTLP forwarding is still configured through an environment variable, with no screen. The Admin, Editor and Viewer roles are complemented by custom roles. For a regulated environment, this is exactly what Telflo lacked: not a log, but a log you can show.
 
-**A Fleet view that tells you where to look.** In the demo, the Fleet page opens on what needs attention: Collectors that are unhealthy, disconnected or in configuration error. The list filters by status and by policy. For on-call, the first question is answered before the first click. How it holds up on a real fleet remains to be seen.
+**A Fleet view that tells you where to look.** In the demo, the Fleet page opens on what needs attention: Collectors that are unhealthy, disconnected, or have configuration or sidecar errors. The list filters by status and by policy. For on-call, the first question is answered before the first click. How it holds up on a real fleet remains to be seen.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-fleet.webp" alt="Fleet view of the CollectorCtrl demo: 214 Collectors, 22 of which need attention, split between unhealthy, disconnected and in configuration error" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-fleet.webp" alt="Fleet view of the CollectorCtrl demo: 214 Collectors, 22 of which need attention, split between 10 unhealthy, 3 disconnected, 7 with configuration errors and 2 with sidecar errors" width="1197" height="828" loading="lazy" />
   <figcaption>CollectorCtrl’s public demo, with sample data: the Fleet view opens on what needs attention. That is what I was looking for in Telflo.</figcaption>
 </figure>
 
@@ -75,14 +79,14 @@ This demo removes the friction of first contact, and it makes you want to try th
 **A rollout that protects itself.** Policies apply through label selectors, with per-Collector overrides. A canary tests a new configuration on part of the fleet. If a Collector enters a crash loop, it returns to the last known good configuration, the one that stayed healthy for five minutes. Drift is reported, or fixed automatically if you choose so. For on-call, that is fewer decisions to make at 3 a.m.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-rollouts.webp" alt="Rollouts page of the CollectorCtrl demo: a 20% canary on 16 Collectors, with the Promote Canary and Abort Canary buttons" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-rollouts.webp" alt="Rollouts page of the CollectorCtrl demo: a 20% canary on 16 Collectors, with the Promote Canary and Abort Canary buttons" width="1197" height="610" loading="lazy" />
   <figcaption>A 20% canary in the public demo, on sample data: the state of the first 16 Collectors, then the choice to promote or abort.</figcaption>
 </figure>
 
 **Git can become the source of truth again.** CollectorCtrl opens pull requests and syncs policies and overrides from a GitHub or GitHub Enterprise repository. It is the opposite of LinkMesh, where Git is only a mirror.
 
 <figure>
-  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-gitops.webp" alt="Git Integration page of the CollectorCtrl demo: a synced GitHub repository, the last applied commit, the drift setting and the list of policy files" loading="lazy" />
+  <img src="/blog/collectorctrl-fleet-management-opentelemetry/demo-gitops.webp" alt="Git Integration page of the CollectorCtrl demo: a synced GitHub repository, the last applied commit, the drift setting and the list of policy files" width="1064" height="557" loading="lazy" />
   <figcaption>GitOps in the public demo, on sample data: the repository, the applied commit and the updated policies.</figcaption>
 </figure>
 
