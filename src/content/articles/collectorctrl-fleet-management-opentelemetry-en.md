@@ -37,7 +37,9 @@ The bet is coverage. Where Telflo and LinkMesh each picked a centre, CollectorCt
 
 [Version 0.8.6-beta](https://github.com/CollectorCtrl/CollectorCtrl/releases/tag/v0.8.6-beta), published on 7 December 2026 as a pre-release, its public documentation and its [online demo](https://collectorctrl.com/demo). No installation, no connected Collector, no measurement. Apart from the demo itself, every row in the table below is therefore an announced feature, not an observed one.
 
-A word about that demo, because it deserves congratulations. One click and you are in the console: no account to create, no form, no sales call to schedule. You find a sample fleet of 214 Collectors, failures to deal with and a canary in progress, so enough to judge the product rather than a video. That is rare, and it is a real product decision: the team accepts being judged on the evidence. It is also what made me want to write this review before even installing it.
+A word about that demo, because it deserves congratulations. One click and you are in the console: no account to create, no form, no sales call to schedule. You find a sample fleet of 214 Collectors, failures to deal with and a canary in progress, so enough to judge the product rather than a video. That is rare, and it is a real product decision: the team accepts being judged on the evidence.
+
+This demo removes the friction of first contact, and it makes you want to try the tool on your own Collectors. You can picture yourself using it straight away. Elsewhere, there is work to do before you see a live fleet: LinkMesh asks you to install its server, then to register beyond 5 Collectors; Telflo OSS, to get the project and bring up the stack. And in both cases, to set up your Collectors.
 
 ## CollectorCtrl in one table
 

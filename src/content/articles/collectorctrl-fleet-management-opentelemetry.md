@@ -37,7 +37,9 @@ Le pari est celui de la couverture. Là où Telflo et LinkMesh ont choisi un cen
 
 La [version 0.8.6-beta](https://github.com/CollectorCtrl/CollectorCtrl/releases/tag/v0.8.6-beta), publiée le 7 décembre 2026 comme préversion, sa documentation publique et sa [démo en ligne](https://collectorctrl.com/demo). Pas d’installation, pas de Collector branché, pas de mesure. À part la démo elle-même, chaque ligne du tableau ci-dessous est donc une fonction annoncée, pas une fonction constatée.
 
-Un mot sur cette démo, parce qu’elle mérite des félicitations. Un clic, et on est dans la console : pas de compte à créer, pas de formulaire, pas d’appel commercial à planifier. On y trouve une flotte d’exemple de 214 Collectors, des pannes à traiter et un canari en cours, donc de quoi se faire un avis sur le produit et pas sur une vidéo. C’est rare, et c’est une vraie décision produit : l’équipe accepte d’être jugée sur pièces. C’est aussi ce qui m’a donné envie d’écrire cette fiche avant même de l’installer.
+Un mot sur cette démo, parce qu’elle mérite des félicitations. Un clic, et on est dans la console : pas de compte à créer, pas de formulaire, pas d’appel commercial à planifier. On y trouve une flotte d’exemple de 214 Collectors, des pannes à traiter et un canari en cours, donc de quoi se faire un avis sur le produit et pas sur une vidéo. C’est rare, et c’est une vraie décision produit : l’équipe accepte d’être jugée sur pièces.
+
+Cette démo supprime la friction du premier contact, et elle donne envie d’essayer l’outil sur ses propres Collectors. On se projette tout de suite. Ailleurs, il faut travailler avant de voir vivre une flotte : LinkMesh demande d’installer son serveur, puis de s’inscrire au-delà de 5 Collectors ; Telflo OSS, de récupérer le projet et de monter la stack. Et dans les deux cas, de mettre en place ses Collectors.
 
 ## CollectorCtrl en un tableau
 
