@@ -27,6 +27,8 @@ Et trois lignes marquées « not evaluable » : le bon périmètre, la qualité 
 
 L’agent, c’est [OpenSRE](https://github.com/Tracer-Cloud/opensre), branché sur mon infrastructure avec des outils en lecture seule. J’ai raconté [le montage ici](https://theunreliable.engineer/blog/timestral-opensre-observability/). Après chaque enquête, un script relit les reçus et les traces. Aucun modèle n’intervient dans cette note.
 
+<div class="table-scroll" role="region" aria-label="Contrôles mécaniques de l’agent" tabindex="0">
+
 | Contrôle | Ce qu’il vérifie |
 |---|---|
 | Exécution | L’enquête est allée au bout |
@@ -35,6 +37,8 @@ L’agent, c’est [OpenSRE](https://github.com/Tracer-Cloud/opensre), branché 
 | Citations | Chaque référence pointe vers un résultat qui existe |
 | Trace | Ce qui est enregistré correspond à ce qui a été capturé |
 | Modèle | Les réponses viennent bien du modèle prévu |
+
+</div>
 
 Ces contrôles sont bêtes, et ils me servent. Ils attrapent un agent qui s’arrête en route, qui invente une référence ou qui brûle son budget.
 

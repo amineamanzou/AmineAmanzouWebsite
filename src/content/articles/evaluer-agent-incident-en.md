@@ -27,6 +27,8 @@ And three lines marked "not evaluable": the right scope, the quality of the diag
 
 The agent is [OpenSRE](https://github.com/Tracer-Cloud/opensre), connected to my infrastructure with read-only tools. I described [the setup here](https://theunreliable.engineer/en/blog/timestral-opensre-observability/). After each investigation, a script goes back over the receipts and the traces. No model takes part in this score.
 
+<div class="table-scroll" role="region" aria-label="Mechanical checks on the agent" tabindex="0">
+
 | Check | What it verifies |
 |---|---|
 | Execution | The investigation ran to the end |
@@ -35,6 +37,8 @@ The agent is [OpenSRE](https://github.com/Tracer-Cloud/opensre), connected to my
 | Citations | Every reference points to a result that exists |
 | Trace | What was stored matches what was captured |
 | Model | The answers do come from the intended model |
+
+</div>
 
 These checks are dumb, and they are useful. They catch an agent that stops halfway, invents a reference or burns through its budget.
 
