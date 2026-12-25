@@ -5,8 +5,8 @@ articleSlug: "agent-sre-ecriture-production"
 translationKey: "sre-agent-write-access"
 publishedAt: "2027-01-28"
 label: "Agentic SRE"
-readTime: "4 min"
-excerpt: "Les agents SRE ne se contentent plus d’enquêter : ils commencent à agir. Ce que Resolve AI vient d’ouvrir, ce que j’autorise dans mes propres projets, et les garde-fous qui n’en sont pas."
+readTime: "5 min"
+excerpt: "Les agents SRE ne se contentent plus d’enquêter : ils commencent à agir. Ce que Resolve AI vient d’ouvrir, ce que j’autorise dans mes propres projets, et le garde-fou en carton que j’ai trouvé chez moi."
 heroImage: "/blog/agent-sre-ecriture-production/cover.webp"
 heroImageAlt: "L’Ingénieur Peu Fiable ajuste ses lunettes à côté d’un terminal, sous trois cases : un œil et « READ », un crayon arrêté par une barrière et « WRITE », une main qui tient une clé"
 pillar: "agentic-sre"
@@ -19,64 +19,53 @@ keywords: ["agent SRE", "agentic SRE", "human in the loop", "remédiation"]
 proofLevel: "experience"
 ---
 
-Le 14 décembre, Resolve AI a annoncé que son agent pouvait [agir en production](https://resolve.ai/blog/building-agents-you-can-trust-to-act-in-production) : AWS, GitHub, Temporal, LaunchDarkly, et tout serveur MCP que l’équipe branche. Jusque-là, on demandait surtout à ces agents d’enquêter et de rédiger une hypothèse.
+Est-ce que tu laisserais un agent IA redémarrer un service en production pendant que tu dors ? Jusqu’ici la question restait assez confortable, puisqu’on demandait surtout aux agents SRE de jouer les détectives et de nous rédiger une hypothèse. Et puis le 14 décembre, Resolve AI a annoncé que le sien pouvait [agir en production](https://resolve.ai/blog/building-agents-you-can-trust-to-act-in-production) : AWS, GitHub, Temporal, LaunchDarkly, et tout serveur MCP que l’équipe veut bien brancher.
 
-J’ai deux agents dans ce cas de figure. Sur mon infrastructure, un agent d’investigation qui n’a que des outils de lecture. Et dans mon projet personnel de gestion de flotte, des agents qui peuvent modifier une configuration, la publier et la déployer. Je n’ai pas mis la limite au même endroit pour les deux.
+J’ai les deux cas chez moi. Sur mon infrastructure, un agent d’investigation qui touche avec les yeux. Et dans mon projet personnel de gestion de flotte, des agents qui peuvent modifier une configuration, la publier et la déployer. Pourquoi l’un et pas l’autre ? C’est ce que je vais essayer d’expliquer ici, avec la question qui compte pour moi à la fin : qu’est-ce que j’ouvrirais en premier chez un client ?
 
-## Ce que Resolve AI a mis autour
+## Ce que Resolve AI a mis autour de son agent
 
-Je n’ai pas testé le produit, je m’appuie sur leur article. Le modèle propose une action, et c’est du code déterministe qui décide si elle part, si elle attend un accord ou si elle est bloquée. Un nouvel outil démarre en attente d’accord. Un outil inconnu est bloqué.
+Je me base uniquement sur leur article. Le modèle propose une action, et c’est du code déterministe, donc du code bête et prévisible, qui décide si elle part, si elle attend un accord ou si elle est bloquée. Un nouvel outil démarre en attente d’accord, un outil inconnu est bloqué. Jusque-là, c’est sain.
 
-Deux détails me parlent. Les permissions sont vérifiées au moment de l’accord, puis encore une fois juste avant l’exécution. Et quand une action dépasse son délai, le journal la marque « Unknown » et demande à quelqu’un d’aller voir. C’est honnête : après un timeout, on ne sait pas si la machine a redémarré.
+Ce qui me plaît surtout, ce sont deux détails. Les permissions sont vérifiées quand quelqu’un donne son accord, puis encore une fois juste avant l’exécution, au cas où les droits auraient changé entre les deux. Et quand une action dépasse son délai, le journal la marque « Unknown » et demande à un humain d’aller voir. Je trouve ça honnête, un outil qui reconnaît qu’il ne sait pas. Après un timeout, la machine a peut-être redémarré, ou peut-être pas, et le pire serait de choisir à pile ou face.
 
-Ils écrivent aussi que ces garde-fous ne rendent pas la décision juste. Je préfère lire ça plutôt qu’une promesse de remédiation autonome.
+Et props à eux, ils écrivent noir sur blanc que tous ces garde-fous ne rendent pas la décision juste. Je préfère lire ça plutôt qu’une promesse de remédiation autonome avec des paillettes.
 
-## Sur mon infrastructure : lecture seule
+## Sur mon infrastructure, il regarde et il explique
 
-Mon agent d’investigation lit ClickHouse, l’état des machines, les healthchecks et la documentation. Il a droit à 24 appels d’outils et quinze minutes. J’ai raconté [ce montage sur The Unreliable Engineer](https://theunreliable.engineer/blog/timestral-opensre-observability/).
+Mon agent d’investigation lit ClickHouse, l’état des machines, les healthchecks et la documentation. Il a droit à 24 appels d’outils et quinze minutes, un peu comme un candidat d’émission de cuisine, et à la fin il rend un diagnostic. J’ai raconté [ce montage sur The Unreliable Engineer](https://theunreliable.engineer/blog/timestral-opensre-observability/).
 
-Je ne lui ai pas donné d’accès en écriture, pour une raison simple : je ne sais pas encore mesurer si son diagnostic est juste. Tant que je n’ai pas cette mesure, une correction automatique revient à parier sur une hypothèse bien rédigée.
+Pourquoi il reste en lecture ? Parce que je ne sais pas encore mesurer si son diagnostic est juste. Or un modèle écrit bien, et il écrit bien même quand il raconte n’importe quoi. Si je lui donne les clés aujourd’hui, je parie ma prod sur la qualité de sa plume.
 
-Quand le diagnostic est incertain, la suite prévue est une demande de preuve supplémentaire. L’étape d’après, une correction proposée dans une PR relue, je ne l’ai essayée que sur un défaut de code reproduit exprès.
+Donc quand il doute, la suite prévue, c’est qu’il aille chercher une preuve de plus. L’étape d’après, ce serait une correction proposée dans une PR, relue par quelqu’un. Pour l’instant, je ne l’ai essayée que sur un défaut de code reproduit exprès, histoire de monter un barreau après l’autre.
 
-## Dans mon projet : l’agent agit avec les droits de quelqu’un
+## Dans mon projet, il emprunte le badge de quelqu’un
 
-Pour la gestion de flotte, j’ai ouvert davantage. Un agent peut modifier un brouillon, l’essayer, le publier et l’envoyer à un vrai Collector. J’ai fait valider ce parcours sur une installation neuve le 24 décembre.
+Pour la gestion de flotte, j’ai ouvert beaucoup plus. Un agent peut modifier un brouillon, l’essayer, le publier et l’envoyer à un vrai Collector, et j’ai fait valider ce parcours sur une installation neuve le 24 décembre.
 
-Les règles que j’ai retenues :
+Ce qui rend ça acceptable à mes yeux, c’est que l’agent n’a pas de super-pouvoirs à lui. Il travaille avec le badge de la personne qui l’a connecté, et si ce badge n’ouvre pas une porte, l’agent reste devant comme tout le monde. Essayer, publier et déployer sont trois autorisations séparées, donc tu peux très bien garder un agent qui prépare tout et qui s’arrête juste avant d’appuyer sur le bouton. Et si l’équipe exige une approbation, elle reste due, et un agent n’en donne jamais. Sinon, autant lui confier aussi le tampon.
 
-- L’agent agit avec les droits de la personne qui l’a connecté, jamais plus.
-- Essayer, publier et déployer sont trois autorisations séparées.
-- Si l’équipe exige une approbation, elle reste due, et un agent n’en donne jamais.
-- Pour les membres, les rôles, les clés et les commandes à distance, il prépare et une personne confirme.
-- Il ne voit pas les secrets. Il lit `[redacted-1]`, et la valeur reste en place.
-- Répéter une demande dont la réponse s’est perdue n’envoie rien de plus.
+Il y a aussi des choses que je ne veux pas voir partir toutes seules. Typiquement, dès qu’on touche aux membres, aux rôles, aux clés ou aux commandes à distance, l’agent prépare le terrain et une personne confirme. Côté secrets, il lit `[redacted-1]`, et la vraie valeur reste où elle est.
 
-Ce dernier point vient du même problème que le « Unknown » de tout à l’heure. Un agent qui n’a pas reçu de réponse va réessayer, c’est dans sa nature. Il faut que ce soit sans conséquence.
+Et puis il y a le coup du message perdu. Un agent qui n’a pas reçu de réponse va réessayer, c’est dans sa nature, il est têtu. J’ai donc fait en sorte que répéter une demande dont la réponse s’est perdue n’envoie rien de plus. Au fond, c’est le même souci que le « Unknown » de Resolve AI, vu depuis l’autre bout du tuyau.
 
 <figure>
   <img src="/blog/agent-sre-ecriture-production/who-decides-fr.svg" alt="Schéma en trois niveaux : l’agent lit et essaie si la personne l’a autorisé, il publie et déploie avec les droits d’une personne et les approbations de l’équipe, il prépare seulement les changements d’accès qu’une personne confirme" loading="lazy" />
-  <figcaption>Trois niveaux d’action, trois façons de décider.</figcaption>
+  <figcaption>Plus l’action engage l’équipe, plus une personne intervient.</figcaption>
 </figure>
 
-## Le garde-fou qui n’en est pas un
+## Le garde-fou en carton
 
-Avant un déploiement, je demande à l’agent de déclarer que son utilisateur a approuvé ce changement, après lui en avoir expliqué la portée. C’est utile. Ça l’oblige à poser la question.
+Il faut que je te parle d’un de mes propres garde-fous, parce qu’il a l’air plus solide qu’il ne l’est. Avant un déploiement, je demande à l’agent de déclarer que son utilisateur a approuvé le changement, après lui en avoir expliqué la portée. C’est utile, ça l’oblige à poser la question. Mais mon serveur, lui, n’a aucun moyen de savoir si la conversation a eu lieu. L’agent a pu entendre « oui » là où la personne disait « oui, attends ».
 
-Mais mon serveur n’a aucun moyen de vérifier que la conversation a eu lieu. L’agent peut se tromper, ou avoir compris « oui » un peu vite. J’ai donc noté noir sur blanc que cette déclaration ne garantit rien.
+Au final, ce sur quoi je m’appuie, ce sont les contrôles que l’agent ne peut pas remplir à notre place : l’approbation d’une autre personne, et un canary imposé par l’équipe au-delà d’un certain nombre de machines. Par contre, les deux sont éteints par défaut, c’est à l’équipe de les allumer. Une ceinture de sécurité, il faut quand même la boucler.
 
-Ce qui garantit quelque chose, ce sont les contrôles que l’agent ne peut pas remplir lui-même : l’approbation d’une autre personne, et un canary imposé par l’équipe au-delà d’un certain nombre de machines. Les deux sont éteints par défaut : c’est à l’équipe de les activer.
-
-Quand un éditeur te présente ses garde-fous, fais ce tri. Lesquels sont dans le prompt, et lesquels sont dans le code ?
+Du coup, quand un éditeur te déroule sa liste de garde-fous, pose-lui une question toute simple : lesquels sont dans le prompt, et lesquels sont dans le code ? Un règlement intérieur affiché à l’entrée, c’est bien, mais je dors mieux quand il y a aussi une serrure.
 
 ## Par quoi je commencerais chez un client
 
-Je laisserais l’agent en lecture seule le temps de comparer ses diagnostics à ce que l’équipe a réellement trouvé. Ensuite, j’ouvrirais une action à la fois, en commençant par celles qui se défont facilement, avec un accord humain à chaque fois.
+Je laisserais l’agent en lecture seule, le temps de comparer ses diagnostics avec ce que l’équipe a réellement trouvé. C’est un peu une période d’essai. Ensuite, j’ouvrirais une action à la fois, en commençant par celles qui se défont facilement, avec un accord humain à chaque fois.
 
-Pour choisir cette première action, je poserais trois questions :
+Et pour choisir la toute première, je me poserais les questions qu’on se pose après un incident, mais avant. Est-ce qu’on sait revenir en arrière, et est-ce que quelqu’un l’a déjà fait en vrai, ou est-ce que c’est juste écrit dans un wiki ? Si l’agent se trompe de cible, est-ce qu’il touche une machine ou tout le parc ? Et qui voit passer l’action, au moment où elle passe ?
 
-1. Est-ce qu’on sait revenir en arrière, et est-ce qu’on l’a déjà fait ?
-2. Combien de machines sont touchées si l’agent se trompe de cible ?
-3. Qui voit l’action passer, et où ?
-
-S’il manque une réponse, l’agent rédige la commande et quelqu’un la lance. C’est moins impressionnant en démo. À trois heures du matin, je préfère une commande prête à relire à un redémarrage que je découvre dans le journal.
+S’il manque une réponse, l’agent rédige la commande et quelqu’un la lance. En démo, ça fait moins rêver, je te l’accorde. Mais à trois heures du matin, je préfère une commande prête à relire à un redémarrage que je découvre dans le journal.
