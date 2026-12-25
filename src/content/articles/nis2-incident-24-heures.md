@@ -54,6 +54,11 @@ En premier, la durée de conservation. Si tes logs applicatifs vivent sept jours
 
 Je regarderais aussi les horloges. C’est bête, et ça se vérifie en dix minutes. Avec des machines mal synchronisées ou des fuseaux horaires mélangés, tu te retrouves avec une chronologie où le voleur sort de la maison avant d’y être entré. Bon courage pour expliquer ça dans un rapport.
 
+<figure>
+  <img src="/blog/nis2-incident-24-heures/scene.webp" alt="Deux cases montrent la même maison de nuit. À gauche, une flèche rouge suit les empreintes qui s’éloignent de la porte et le réveil indique 02:10. À droite, une flèche verte suit celles qui se dirigent vers la porte et le réveil indique 02:40." width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>Bon, tu l’écris dans quel ordre, ton rapport ?</figcaption>
+</figure>
+
 Après, il y a la question des identités. Un compte de service partagé par quatre équipes supprime une ressource : ton journal est parfaitement exact, il te donne le nom du coupable, et le coupable s’appelle « service-prod ». Tu n’es pas beaucoup plus avancé.
 
 Un sujet auquel on pense moins, c’est l’échantillonnage. On garde souvent 100 % des erreurs et une petite part du reste, histoire de maîtriser la facture, et ça se défend. Par contre, un compte détourné fait surtout des requêtes qui réussissent, donc il a toutes les chances de tomber dans la part que tu n’as pas gardée. À [France Travail](/blog/france-travail-traces-compte-detourne/), les attaquants avaient usurpé des comptes de conseillers, et la CNIL a jugé la journalisation insuffisante pour détecter les comportements anormaux.

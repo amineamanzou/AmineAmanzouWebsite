@@ -54,6 +54,11 @@ First, retention. If your application logs live for seven days and you discover 
 
 I would look at the clocks too. It is basic, and it takes ten minutes to check. With badly synchronised machines or mixed time zones, you end up with a timeline where the burglar leaves the house before entering it. Good luck explaining that in a report.
 
+<figure>
+  <img src="/blog/nis2-incident-24-heures/scene.webp" alt="Two panels show the same house at night. On the left, a red arrow follows boot prints away from the door and the clock reads 02:10. On the right, a green arrow follows prints toward the door and the clock reads 02:40." width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>So what order do you put that in the report?</figcaption>
+</figure>
+
 Then there is the question of identities. A service account shared by four teams deletes a resource: your log is perfectly accurate, it gives you the culprit’s name, and the culprit is called "service-prod". You are not much further along.
 
 A topic people think of less is sampling. We often keep 100% of errors and a small share of the rest, to keep the bill under control, and that is defensible. But a hijacked account mostly makes requests that succeed, so it is very likely to fall into the share you did not keep. At [France Travail](/en/blog/france-travail-traces-compte-detourne/), the attackers had taken over advisers’ accounts, and the CNIL found the logging insufficient to detect abnormal behaviour.
