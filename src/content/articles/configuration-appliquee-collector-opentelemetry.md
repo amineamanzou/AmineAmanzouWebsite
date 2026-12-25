@@ -68,12 +68,16 @@ Prenons un exemple. Tu demandes un changement à 14 h 05. L’inventaire affiche
 
 Si l’écran ne montre pas cette heure, tu risques de relancer un déploiement sur une machine qui a déjà fait le travail. Il faut donc la lire à côté de la version :
 
+<div class="table-scroll" role="region" aria-label="État observé et action" tabindex="0">
+
 | Ce que je vois | Ce que je fais |
 |---|---|
 | Appliquée, réponse postérieure à ma demande | Je passe à la machine suivante |
 | Ancienne version, réponse antérieure à ma demande | J’attends, ou je regarde la connexion |
 | Échec, version précédente revenue | Je cherche la cause avant de renvoyer |
 | Appliquée, puis document modifié | Je cherche qui a touché à la machine |
+
+</div>
 
 ## Ce que ça ne prouve pas
 

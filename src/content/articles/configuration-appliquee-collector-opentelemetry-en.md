@@ -68,12 +68,16 @@ Take an example. You request a change at 14:05. The inventory shows the old vers
 
 If the screen does not show that time, you may well redeploy to a machine that has already done the work. So read it next to the version:
 
+<div class="table-scroll" role="region" aria-label="Observed state and action" tabindex="0">
+
 | What I see | What I do |
 |---|---|
 | Applied, answer later than my request | I move on to the next machine |
 | Old version, answer earlier than my request | I wait, or I check the connection |
 | Failed, previous version restored | I look for the cause before sending again |
 | Applied, then the document changed | I find out who touched the machine |
+
+</div>
 
 ## What this does not prove
 
