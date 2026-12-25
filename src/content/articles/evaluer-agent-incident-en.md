@@ -19,68 +19,49 @@ keywords: ["SRE agent", "evaluation", "incident response", "OpenSRE"]
 proofLevel: "lab"
 ---
 
-On 21 October, my investigation agent finished its daily review. 21 tool calls, within budget, with references to its observations. I ran the evaluation: six checks, six times "pass".
+On 21 October, my investigation agent finished its daily report. 21 tool calls, within budget, with references to its observations, in short, a model student. I run the evaluation, and it scores six checks out of six. I could have taken a screenshot and gone to show off on LinkedIn.
 
-And three lines marked "not evaluable": the right scope, the quality of the diagnosis, the application’s return to normal. The three I care about most.
+But just below, there are three lines marked "not evaluable": whether it looked in the right place, whether its diagnosis is right, and whether the application went back to normal. In other words, everything I care about. So today we are going to talk about evaluating SRE agents: what you can measure with a simple script, and how to get closer to the awkward question, whether the agent is right.
 
-## What I can check with code
+## What a script can do
 
-The agent is [OpenSRE](https://github.com/Tracer-Cloud/opensre), connected to my infrastructure with read-only tools. I described [the setup here](https://theunreliable.engineer/en/blog/timestral-opensre-observability/). After each investigation, a script goes back over the receipts and the traces. No model takes part in this score.
+The agent is [OpenSRE](https://github.com/Tracer-Cloud/opensre), plugged into my infrastructure with read-only tools, and I described [the setup here](https://theunreliable.engineer/en/blog/timestral-opensre-observability/). After each investigation, a script goes over the receipts and the traces. There is no model in there, just good old code that always gives the same answer to the same question.
 
-<div class="table-scroll" role="region" aria-label="Mechanical checks on the agent" tabindex="0">
+It starts with very down-to-earth things. Did the investigation reach the end, and did it fit within its 24 calls and fifteen minutes? Then it checks that the agent read at least one piece of context and came back with an observation, to be sure that it at least got out of its armchair. Next it takes each reference cited and checks that it points to a result that exists. And finally, it makes sure that the recorded trace matches what was captured, and that the answers really come from the intended model.
 
-| Check | What it verifies |
-|---|---|
-| Execution | The investigation ran to the end |
-| Budget | At most 24 calls and 15 minutes |
-| Context and evidence | At least one context read and one available observation |
-| Citations | Every reference points to a result that exists |
-| Trace | What was stored matches what was captured |
-| Model | The answers do come from the intended model |
+It is as basic as it gets, and it earns its keep. An agent that stops halfway, pulls a reference out of a hat or burns through its budget gets caught.
 
-</div>
+## The citation that looks serious
 
-These checks are dumb, and they are useful. They catch an agent that stops halfway, invents a reference or burns through its budget.
+Where you need to be careful is with citations. Say the agent writes that the job queue is stuck, and cites call number 8. My script looks up call number 8, it exists, it returned something, and there you go, green stamp.
 
-## The citation trap
+But was call number 8 about the job queue? Do the numbers agree with the sentence? The script has no idea. It is like a student essay with fifteen footnotes: it is impressive, and someone still has to open the books.
 
-Take the citation check. The agent writes that the job queue is stuck and cites call number 8. My script verifies that call number 8 exists and returned something.
+So I wrote that limit straight into the score. It states that the references exist, and that this is not enough to say they support the claim. That way, whoever reads the score also reads the instructions.
 
-It does not verify that call number 8 is about the job queue. Nor that the figures support the sentence. A report with fifteen valid references looks serious, and it can say anything at all.
+## Resisting the lure of the number
 
-So I wrote the limit into the score itself: the references exist, which does not prove that they support the claim. Whoever reads the score reads that sentence too.
+I could have asked another model to grade the diagnosis. It would have come up with an 8 out of 10 with incredible poise, and I would have ended up putting it on a chart.
 
-## Why "not evaluable" rather than zero
+But to know whether a diagnosis is right, you need to know the real cause, and it has to have been established by someone other than the agent. On these investigations, I did not have it. So the script simply says so, and gives the reason.
 
-I could have asked a model to grade the diagnosis. It would have given me a number, and I would have ended up putting it in a chart.
-
-To know whether a diagnosis is right, I need the true cause, established by someone other than the agent. For these investigations, I did not have it. So the script says so, with the reason: execution is not enough.
-
-I have no overall score either. An average of six greens and three unknowns would give a nice number, and would hide the three unknowns.
+Same thing for the overall score, I chose to do without. If you average six greens and three question marks, you get a very pretty score, and the three question marks get swept under the carpet. And that is exactly where I want people to look.
 
 <figure>
   <img src="/blog/evaluer-agent-incident/what-is-proven-en.svg" alt="Two-column diagram: on the left six mechanical checks that passed, on the right three dimensions that cannot be evaluated, the scope, the quality of the diagnosis and the application’s recovery" loading="lazy" />
-  <figcaption>What the evaluation proves, and what it leaves open.</figcaption>
+  <figcaption>Six checks validated by code, and three questions still waiting for their answer.</figcaption>
 </figure>
 
-## Missing data stays missing
+## A gap stays a gap
 
-Another detail changes how you read this. If the trace is incomplete, the check does not fail and does not pass. It says that evidence is missing.
+I tried to keep that logic everywhere. When the trace is incomplete, the check answers that it is missing evidence, and leaves it there. When the number of tokens is not reported, the cost box stays empty, because if you put a zero instead, your agent becomes free in the dashboard. It is the best FinOps optimisation in the world, until the bill arrives.
 
-The same goes for cost: when the number of tokens is not reported, it stays empty. Put a zero there instead, and your agent becomes free in the dashboard.
+And when my script records the scores in Langfuse, it reads them back before announcing that they are published. A correct HTTP response is the server telling you "got it". I prefer to go and look in the letterbox.
 
-Storing the scores follows the same idea. My script reads back what it has just written to Langfuse before announcing that it is published. A successful HTTP response is not enough for me.
+For as long as we are at this stage, no diagnosis triggers a code fix on its own in my workflow, even with every light on green. That is also why this agent keeps read-only tools, and I explained [where I draw the line](/en/blog/agent-sre-ecriture-production/) when you want to let it act.
 
-## What it forbids
+## Next: a real exam
 
-In my workflow, no diagnosis triggers a code change by itself, even when every mechanical check passes.
+To be able to grade the diagnosis, I need incidents whose answer I already know. I have planned 32 cases, 24 to tune the agent and 8 that I keep under lock and key, each with a cause validated without it. The trickiest part will be to leave nothing dated after the incident lying around in what it is given to read. Otherwise we are slipping it the answer sheet along with the questions, and it will get full marks without having understood a thing.
 
-That is also why this agent keeps read-only tools. I explained [where I draw the line](/en/blog/agent-sre-ecriture-production/) when you want to let it act.
-
-## Next: cases whose answer I know
-
-To grade the diagnosis, I need a corpus. I have planned 32 cases, 24 for tuning and 8 set aside, with a cause validated independently of the agent. And one rule: nothing learned after the incident may be left lying around in what we give it, or it reads the answer.
-
-That corpus has not been built yet. Until it exists, I announce no success rate.
-
-If a vendor shows you a percentage of correct diagnoses, ask three things: how many cases, who established the true cause, and what happens to the score when the agent says it does not know. You can put the same questions to your own agent. As for me, I do not have a good answer to the second one yet.
+That set still has to be built, and I will talk about a success rate the day it exists. In the meantime, if a vendor proudly shows you its percentage of correct diagnoses, ask how many cases it was run on, who established the real cause, and what happens to the score when the agent answers "I do not know". Ask yourself the same questions about your own agent. For me, it is the second one that makes me sweat.
