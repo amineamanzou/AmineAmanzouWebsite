@@ -5,8 +5,8 @@ articleSlug: "configuration-appliquee-collector-opentelemetry"
 translationKey: "collector-applied-configuration"
 publishedAt: "2027-01-21"
 label: "OpenTelemetry / Fleet management"
-readTime: "4 min"
-excerpt: "La PR est mergée, le pipeline est vert, et quelqu’un demande quelle version tourne sur les machines. Ce que mon lab m’a appris sur les fausses dérives, les retours arrière et les causes d’échec qui disparaissent."
+readTime: "6 min"
+excerpt: "La PR est mergée, le pipeline est vert, et quelqu’un demande quelle version tourne sur les machines. Fausses dérives, retours arrière et erreurs introuvables : comment je lis une flotte de Collectors avec OpAMP."
 heroImage: "/blog/configuration-appliquee-collector-opentelemetry/cover.webp"
 heroImageAlt: "L’Ingénieur Peu Fiable examine un rouleau à la loupe, à côté de deux fiches différentes, v12 à 14:05 et v11 à 14:02, et de trois machines marquées d’une coche, d’une croix et d’un point d’interrogation"
 pillar: "fleet-management"
@@ -14,75 +14,64 @@ intent: "case-study"
 primaryQuery: "OpenTelemetry Collector effective configuration"
 relatedOffer: "otel_sprint"
 seoTitle: "Quelle configuration tourne sur tes Collectors OpenTelemetry ?"
-seoDescription: "Configuration demandée, appliquée ou en échec : ce que mon lab OpAMP montre sur les fausses dérives, le retour arrière et l’âge de la dernière réponse."
+seoDescription: "Configuration demandée, appliquée ou en échec : comment repérer un vrai drift avec OpAMP, sans se faire avoir par les fausses alertes."
 keywords: ["OpenTelemetry Collector", "OpAMP", "configuration effective", "fleet management"]
 proofLevel: "lab"
 ---
 
-Tu modifies la configuration de tes Collectors OpenTelemetry. La PR est mergée, le pipeline est vert, l’outil affiche que c’est envoyé. Et quelqu’un te demande quelle version tourne sur les machines.
+Tu modifies la configuration de tes Collectors OpenTelemetry, la PR est mergée, le pipeline est tout vert, et là quelqu’un te demande quelle version tourne vraiment sur les machines. Petit silence dans la salle. C’est le sujet du jour : la détection de drift, c’est-à-dire savoir si un Collector fait encore ce qu’on lui a demandé, ou s’il vit sa vie de son côté.
 
-Sur le papier, il suffit de comparer deux empreintes. En décembre, sur mon projet personnel de gestion de flotte, cette comparaison classait en dérive tout Collector qui me renvoyait exactement ce que je lui avais demandé.
+En théorie, un outil de fleet management avec une bonne interface répond à cette question en deux secondes. En pratique, il y a un protocole pour faire remonter l’information, OpAMP, et ensuite il faut une méthode pour interpréter ce qui remonte. Je m’y suis cogné en décembre sur mon projet personnel de gestion de flotte : mon écran criait à la dérive sur des Collectors qui me renvoyaient exactement ce que je leur avais envoyé.
 
-## Ce que le Collector te renvoie
+## Ce que le Collector veut bien te dire
 
-Avec [OpAMP](https://github.com/open-telemetry/opamp-spec/blob/main/specification.md), un agent peut remonter deux informations différentes. La première est un statut : voici l’empreinte de la dernière configuration reçue, et je l’ai appliquée, ou j’ai échoué. La seconde est la configuration effective, le document que l’agent dit utiliser.
+Quand je suis en prod et que je dois intervenir, j’aime que ce soit clair. Devoir deviner un drift, franchement, c’est pas ce dont on a besoin à ce moment-là. Et ça tombe bien, les contributeurs du projet [OpAMP](https://github.com/open-telemetry/opamp-spec/blob/main/specification.md) ont tout prévu, ou presque.
 
-J’ai besoin des deux. Le statut répond à ma demande. La configuration effective me dit si quelqu’un, ou quelque chose, a changé le résultat depuis.
+En gros, un agent peut remonter deux choses. D’abord un accusé de réception : voici l’empreinte de la dernière configuration que j’ai reçue, et soit je l’ai appliquée, soit je me suis cassé les dents dessus. Ensuite sa configuration effective, donc le document qu’il dit utiliser à l’instant T. Le premier répond à ma demande, et le second me permet de voir si quelqu’un est passé derrière moi entre-temps.
 
-## Ma première fausse dérive
+Du coup, on se dit que c’est plié. On compare ce qu’on a envoyé avec ce qui revient, si c’est pareil on affiche du vert, et on passe à autre chose. Bon, j’ai essayé, et c’est un peu plus compliqué que ça.
 
-Mon serveur calculait deux empreintes du même contenu, avec deux recettes légèrement différentes. L’une écrivait toujours la longueur du type de fichier, même vide. L’autre non. Les deux ne pouvaient donc jamais correspondre.
+## La fausse alerte qui use tout le monde
 
-Résultat : un agent qui renvoyait à l’octet près la configuration reçue passait en dérive. Une autre partie du même produit, qui faisait le bon calcul, le disait synchronisé.
+Mon serveur calculait deux empreintes du même contenu, avec deux recettes légèrement différentes. L’une écrivait toujours la longueur du type de fichier, même quand il était vide, et l’autre non. Autant demander à deux personnes de peser le même gâteau, l’une avec le plat et l’autre sans : elles ne tomberont jamais d’accord. Résultat, un agent qui me rendait ma configuration à l’octet près passait en dérive, pendant qu’une autre partie du même produit, qui calculait correctement, le trouvait parfaitement synchronisé.
 
-Un bug bête, facile à corriger. Mais imagine l’astreinte devant une flotte entière en alerte, alors que tout est en place. Au bout de deux fois, plus personne ne regarde cette colonne.
+Le bug est bête et il se corrige vite. Ce qui me gêne, c’est l’effet sur la personne d’astreinte. Imagine-la qui ouvre l’interface : toute la flotte est en alerte, elle vérifie, et il n’y a rien. Au bout de deux fois, elle ne regarde plus cette colonne, et le jour où un Collector dérive pour de bon, il peut toujours agiter les bras.
 
-## La deuxième est plus vicieuse
+## Comparer les octets, une fausse bonne idée
 
-Avec le Supervisor OpenTelemetry officiel, comparer les octets ne marche pas du tout. Le Supervisor ajoute son extension `opamp`, et le Collector complète ses valeurs par défaut. Le document qui revient est différent du mien, et le Collector va très bien.
+Après, même avec le bon calcul, il reste un cas où cette comparaison ne peut pas marcher. Quand tu passes par le Supervisor OpenTelemetry officiel, il ajoute sa propre extension `opamp` au document, puis le Collector complète avec ses valeurs par défaut. Au final, ce qui revient ne ressemble plus vraiment à ce que tu as envoyé, et pourtant le Collector se porte comme un charme.
 
-J’ai donc changé la règle. Quand le Collector annonce avoir appliqué ma configuration, je vérifie que chaque composant demandé est présent, et que chaque pipeline a ses receivers, ses processors dans le bon ordre et ses exporters. Si c’est bon, ce document devient ma référence. Ensuite, tout changement est une dérive, sauf après une mise à jour du Collector, où je reprends une référence.
+Il a donc fallu raisonner autrement. Quand on relit une configuration à la main, on ne compte pas les octets, on regarde si tout ce qu’on a demandé est bien là. C’est ce que je fais maintenant : une fois que le Collector annonce avoir appliqué ma version, je vérifie que je retrouve chaque composant, et que chaque pipeline a ses receivers, ses exporters et ses processors, dans le bon ordre pour ces derniers. Si le compte est bon, je prends ce document comme photo de référence, et tout ce qui bouge ensuite par rapport à la photo, c’est du drift.
 
-Il reste des valeurs réécrites à chaque démarrage, comme un numéro de processus ou un port local. Celles-là, je les ignore, sauf si je les ai fixées moi-même.
+Il y a quand même deux subtilités. Quand le Collector change de version, je refais la photo, puisque ses valeurs par défaut ont pu bouger avec. Et certaines valeurs sont réécrites à chaque démarrage, typiquement un numéro de processus ou un port local, donc je les ignore, sauf si c’est moi qui les ai fixées.
 
-Et quand je n’ai pas de preuve, l’état reste en attente. Ni vert, ni rouge.
+Et quand je n’ai pas de preuve, je laisse l’état en attente. Un écran qui avoue qu’il ne sait pas, à la rigueur, ça me va. Un écran qui affiche du vert pour être poli, beaucoup moins.
 
 <figure>
   <img src="/blog/configuration-appliquee-collector-opentelemetry/asked-or-applied-fr.svg" alt="Schéma : la configuration demandée part vers le Collector, qui renvoie un statut et sa configuration effective ; selon la réponse, l’état est appliqué, en dérive, en échec ou en attente" loading="lazy" />
   <figcaption>Quatre états possibles, selon ce que le Collector a répondu.</figcaption>
 </figure>
 
-## Une configuration valide peut casser au démarrage
+## Le jour où le Collector te dit non
 
-Le 23 décembre, j’ai rejoué le parcours sur une installation neuve avec Docker Compose, deux vrais Collectors et le Supervisor 0.165.0.
+Le 23 décembre, j’ai rejoué tout le parcours sur une installation neuve, avec deux vrais Collectors et le Supervisor 0.165.0. J’ai envoyé une configuration impeccable sur le papier, mais qui explose au démarrage, histoire de voir comment tout ce petit monde réagit. Et là, chapeau au retour arrière : la nouvelle version est refusée, la précédente reprend sa place, et elle tournait encore après un redémarrage.
 
-J’ai envoyé une configuration valide sur le papier, mais qui échoue au lancement. Le Collector l’a refusée, la précédente est revenue, et elle tournait encore après un redémarrage. De ce côté-là, rien à redire.
+Ensuite j’ai voulu savoir pourquoi ça avait échoué, et c’est une autre histoire. Le Supervisor répond « Agent exited unexpectedly with exit code 1 while applying configuration ». En gros, ça n’a pas marché parce que ça n’a pas marché. L’adresse d’écoute fautive n’est pas dans ce message, et une fois le retour arrière passé, je l’ai cherchée dans l’état du Collector, dans son fichier de log et dans les journaux du conteneur, sans jamais la retrouver.
 
-Ensuite j’ai cherché pourquoi ça avait échoué. Le Supervisor répond : « Agent exited unexpectedly with exit code 1 while applying configuration ». L’adresse d’écoute fautive n’apparaît pas dans ce message. Après le retour arrière, je ne l’ai retrouvée ni dans l’état du Collector, ni dans son fichier de log, ni dans les journaux du conteneur.
+Donc le service est debout, mais l’enquête repart avec un code de sortie pour seul indice. Si le retour arrière est ton filet de sécurité, demande-toi dès maintenant où tu iras lire l’erreur le jour où tu tomberas dedans. Dans mon cas, ça veut dire faire un essai sur un Collector de test avant d’envoyer la configuration aux autres.
 
-Le service est sauvé, mais la cause de l’échec est perdue. Si tu comptes sur le retour arrière comme filet, prévois où tu iras lire l’erreur. Dans mon cas, ça veut dire essayer la configuration sur un Collector de test avant de l’envoyer.
+## Regarde l’heure avant de paniquer
 
-## L’heure de la réponse compte aussi
+Imagine que tu demandes un changement à 14 h 05 et que l’inventaire affiche encore l’ancienne version. La tentation, c’est de relancer le déploiement. Mais de quand date cette information ? Si le Collector a donné de ses nouvelles à 14 h 02, il parlait du monde d’avant ta demande. Il a peut-être déjà fait le travail depuis, il n’a juste pas encore eu l’occasion de te le dire.
 
-Prenons un exemple. Tu demandes un changement à 14 h 05. L’inventaire affiche l’ancienne version, remontée à 14 h 02. Tu ne sais toujours pas ce que le Collector a fait de ta demande.
+C’est pour ça que je veux voir l’heure de la réponse juste à côté de la version, et que je commence toujours par elle. Si la réponse est plus récente que ma demande et qu’elle dit que c’est appliqué, je passe à la machine suivante. Si elle est plus ancienne, j’attends un peu, et si ça dure, je vais regarder du côté de la connexion.
 
-Si l’écran ne montre pas cette heure, tu risques de relancer un déploiement sur une machine qui a déjà fait le travail. Il faut donc la lire à côté de la version :
+Quand le Collector a échoué et qu’il est revenu à sa version précédente, je me retiens de renvoyer la même chose en espérant un miracle, et je cherche d’abord la cause. Et il y a le cas le plus agaçant, celui où la configuration a bien été appliquée, puis a changé toute seule. Enfin, toute seule... En général, il y a quelqu’un ou quelque chose derrière, et là je pars à sa recherche.
 
-<div class="table-scroll" role="region" aria-label="État observé et action" tabindex="0">
+À mon avis, c’est à ça que sert une interface de fleet management. OpAMP apporte le courrier, et l’écran doit t’éviter d’ouvrir toutes les enveloppes en pleine nuit pour trouver celle qui te concerne.
 
-| Ce que je vois | Ce que je fais |
-|---|---|
-| Appliquée, réponse postérieure à ma demande | Je passe à la machine suivante |
-| Ancienne version, réponse antérieure à ma demande | J’attends, ou je regarde la connexion |
-| Échec, version précédente revenue | Je cherche la cause avant de renvoyer |
-| Appliquée, puis document modifié | Je cherche qui a touché à la machine |
+## Avant de fermer le ticket
 
-</div>
+Il reste une vérification, et on l’oublie facilement quand tout est vert : est-ce que les données arrivent ? Un Collector peut tourner avec exactement la bonne configuration, pendant que la destination refuse tout ce qu’il envoie et que sa file d’attente gonfle tranquillement. Donc je termine toujours côté backend, pour voir si les signaux sont bien là.
 
-## Ce que ça ne prouve pas
-
-Un Collector peut tourner avec la bonne configuration et ne plus rien livrer. La destination refuse les données, la file se remplit, et ma colonne reste verte. La configuration appliquée répond à une seule question. L’arrivée des signaux se vérifie côté backend.
-
-Mes essais portent sur la version 0.165.0, sur une petite installation de lab. Je n’ai pas mesuré ce que ça donne sur des centaines de machines.
-
-Si tu veux tester ton propre outil, commence par lui envoyer une configuration valide dont le receiver écoute sur une adresse que la machine n’a pas. Regarde ce qu’il affiche, puis demande-lui pourquoi ça a échoué.
+Si tu veux tester ton propre outil, j’ai un petit exercice pour toi. Envoie-lui une configuration valide, avec un receiver qui écoute sur une adresse que la machine n’a pas, et regarde ce qu’il affiche. Ensuite, demande-lui pourquoi ça a échoué. S’il te sort l’adresse en cause, garde-le précieusement.

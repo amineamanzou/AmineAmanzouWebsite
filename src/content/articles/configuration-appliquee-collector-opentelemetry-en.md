@@ -5,8 +5,8 @@ articleSlug: "configuration-appliquee-collector-opentelemetry"
 translationKey: "collector-applied-configuration"
 publishedAt: "2027-01-21"
 label: "OpenTelemetry / Fleet management"
-readTime: "4 min"
-excerpt: "The PR is merged, the pipeline is green, and someone asks which version is running on the machines. What my lab taught me about false drift, rollbacks and failure causes that vanish."
+readTime: "6 min"
+excerpt: "The PR is merged, the pipeline is green, and someone asks which version is running on the machines. False drift, rollbacks and errors nobody can find: how I read a fleet of Collectors with OpAMP."
 heroImage: "/blog/configuration-appliquee-collector-opentelemetry/cover.webp"
 heroImageAlt: "The Unreliable Engineer examines a scroll with a magnifying glass, beside two different documents, v12 at 14:05 and v11 at 14:02, and three machines marked with a tick, a cross and a question mark"
 pillar: "fleet-management"
@@ -14,75 +14,64 @@ intent: "case-study"
 primaryQuery: "OpenTelemetry Collector effective configuration"
 relatedOffer: "otel_sprint"
 seoTitle: "Which configuration runs on your OpenTelemetry Collectors?"
-seoDescription: "Requested, applied or failed: what my OpAMP lab shows about false drift, rollback and the age of a Collector’s last answer."
+seoDescription: "Requested, applied or failed: how to spot real drift with OpAMP, without being fooled by false alarms."
 keywords: ["OpenTelemetry Collector", "OpAMP", "effective configuration", "fleet management"]
 proofLevel: "lab"
 ---
 
-You change the configuration of your OpenTelemetry Collectors. The PR is merged, the pipeline is green, the tool says it was sent. Then someone asks you which version is running on the machines.
+You change the configuration of your OpenTelemetry Collectors, the PR is merged, the pipeline is a lovely shade of green, and then someone asks which version is actually running on the machines. A small silence falls over the room. That is today’s topic: drift detection, meaning how you know whether a Collector is still doing what you asked, or living its own life somewhere out there.
 
-On paper, you only need to compare two hashes. In December, on my personal fleet management project, that comparison put every Collector that sent back exactly what I had asked for into drift.
+In theory, a fleet management tool with a good interface answers that question in two seconds. In practice, there is a protocol to report the information, OpAMP, and then you need a method to interpret what comes back. I walked into that wall in December on my personal fleet management project: my screen was crying drift about Collectors that were sending me back exactly what I had sent them.
 
-## What the Collector sends back
+## What the Collector is willing to tell you
 
-With [OpAMP](https://github.com/open-telemetry/opamp-spec/blob/main/specification.md), an agent can report two different things. The first is a status: here is the hash of the last configuration I received, and I applied it, or I failed. The second is the effective configuration, the document the agent says it is using.
+When I am in production and I have to step in, I like things to be clear. Having to guess whether something drifted is honestly not what anyone needs at that point. And as luck would have it, the contributors to the [OpAMP](https://github.com/open-telemetry/opamp-spec/blob/main/specification.md) project thought of everything, or nearly.
 
-I need both. The status answers my request. The effective configuration tells me whether someone, or something, has changed the result since.
+Roughly speaking, an agent can report two things. First, a receipt: here is the fingerprint of the last configuration I received, and either I applied it or I choked on it. Then its effective configuration, the document it says it is using right now. The first one answers my request, and the second one lets me see whether someone has been there after me.
 
-## My first false drift
+So you think the matter is settled. You compare what you sent with what comes back, you show green if they match, and you move on. Well, I tried, and it turns out to be a bit more complicated than that.
 
-My server computed two hashes of the same content, with two slightly different recipes. One always wrote the length of the file type, even when it was empty. The other did not. So the two could never match.
+## The false alarm that wears everyone out
 
-The result: an agent that returned the configuration it had received, byte for byte, was marked as drifted. Another part of the same product, which did the right calculation, called it in sync.
+My server was computing two fingerprints of the same content, with two slightly different recipes. One always wrote the length of the file type, even when it was empty, and the other did not. You might as well ask two people to weigh the same cake, one with the plate and one without: they will never agree. The result was that an agent handing my configuration back byte for byte was flagged as drifted, while another part of the same product, which did the maths correctly, found it perfectly in sync.
 
-A silly bug, easy to fix. But picture the person on call facing a whole fleet in alert when everything is in place. After the second time, nobody looks at that column any more.
+The bug is silly and quick to fix. What bothers me is what it does to the person on call. Picture them opening the interface: the whole fleet is on alert, they check, and there is nothing. After the second time they stop looking at that column, and the day a Collector really drifts, it can wave its arms all it wants.
 
-## The second one is sneakier
+## Comparing bytes, a good idea that isn’t
 
-With the official OpenTelemetry Supervisor, comparing bytes does not work at all. The Supervisor adds its `opamp` extension, and the Collector fills in its default values. The document that comes back differs from mine, and the Collector is perfectly fine.
+Even with the maths fixed, there is one case where that comparison cannot work. When you go through the official OpenTelemetry Supervisor, it adds its own `opamp` extension to the document, and then the Collector fills in its default values. In the end, what comes back no longer looks much like what you sent, and yet the Collector is fit as a fiddle.
 
-So I changed the rule. When the Collector says it applied my configuration, I check that every component I asked for is there, and that each pipeline has its receivers, its processors in the right order and its exporters. If so, that document becomes my reference. From then on, any change is drift, except after a Collector upgrade, when I take a new reference.
+So I had to think about it differently. When you review a configuration by hand, you do not count the bytes, you look for everything you asked for. That is what I do now: once the Collector reports that it applied my version, I check that I can find every component, and that every pipeline has its receivers, its exporters and its processors, with the processors in the right order. If everything is there, I keep that document as my reference photo, and whatever moves compared with the photo is drift.
 
-Some values are rewritten at every start, such as a process ID or a local port. I ignore those, unless I set them myself.
+There are two subtleties, though. When the Collector changes version, I take a new photo, since its default values may have moved along with it. And some values are rewritten at every start, typically a process number or a local port, so I ignore them unless I was the one who set them.
 
-And when I have no proof, the state stays pending. Neither green nor red.
+And when I have no evidence, I leave the state as pending. A screen that admits it does not know, I can live with. A screen that shows green out of politeness, much less.
 
 <figure>
   <img src="/blog/configuration-appliquee-collector-opentelemetry/asked-or-applied-en.svg" alt="Diagram: the requested configuration goes to the Collector, which returns a status and its effective configuration; depending on the answer, the state is applied, drifted, failed or pending" loading="lazy" />
   <figcaption>Four possible states, depending on what the Collector answered.</figcaption>
 </figure>
 
-## A valid configuration can still break at startup
+## The day the Collector says no
 
-On 23 December, I replayed the whole path on a fresh Docker Compose installation, with two real Collectors and Supervisor 0.165.0.
+On 23 December, I replayed the whole path on a fresh installation, with two real Collectors and Supervisor 0.165.0. I sent a configuration that looks impeccable on paper but blows up at startup, just to see how they would all react. And hats off to the rollback: the new version is refused, the previous one takes its place back, and it was still running after a restart.
 
-I sent a configuration that is valid on paper but fails when it starts. The Collector refused it, the previous one came back, and it was still running after a restart. Nothing to complain about there.
+Then I wanted to know why it had failed, and that is another story. The Supervisor answers "Agent exited unexpectedly with exit code 1 while applying configuration". In other words, it did not work because it did not work. The faulty listen address is not in that message, and once the rollback was done I looked for it in the Collector’s state, in its log file and in the container logs, and never found it.
 
-Then I looked for the reason it had failed. The Supervisor answers: "Agent exited unexpectedly with exit code 1 while applying configuration". The faulty listen address is not in that message. After the rollback, I could not find it in the Collector’s state, in its log file or in the container logs.
+So the service is up, but the investigation starts again with an exit code as its only clue. If rollback is your safety net, ask yourself now where you will read the error the day you fall into it. In my case, that means trying the configuration on a test Collector before sending it to the others.
 
-The service was saved, but the cause of the failure was lost. If you rely on rollback as a safety net, plan where you will go to read the error. In my case, that means trying the configuration on a test Collector before sending it.
+## Check the clock before you panic
 
-## The time of the answer matters too
+Imagine you ask for a change at 14:05 and the inventory still shows the old version. The temptation is to launch the deployment again. But how old is that information? If the Collector last checked in at 14:02, it was describing the world before your request. It may have done the job since then, and simply not had a chance to tell you.
 
-Take an example. You request a change at 14:05. The inventory shows the old version, reported at 14:02. You still do not know what the Collector did with your request.
+That is why I want to see the time of the answer right next to the version, and why I always start with it. If the answer is more recent than my request and says it was applied, I move on to the next machine. If it is older, I wait a little, and if that drags on, I go and look at the connection.
 
-If the screen does not show that time, you may well redeploy to a machine that has already done the work. So read it next to the version:
+When the Collector failed and went back to its previous version, I resist sending the same thing again and hoping for a miracle, and I look for the cause first. And then there is the most annoying case, the one where the configuration was applied and then changed all by itself. Well, by itself... There is usually someone or something behind it, and off I go looking for them.
 
-<div class="table-scroll" role="region" aria-label="Observed state and action" tabindex="0">
+In my view, that is what a fleet management interface is for. OpAMP brings the mail, and the screen should save you from opening every envelope in the middle of the night to find the one that concerns you.
 
-| What I see | What I do |
-|---|---|
-| Applied, answer later than my request | I move on to the next machine |
-| Old version, answer earlier than my request | I wait, or I check the connection |
-| Failed, previous version restored | I look for the cause before sending again |
-| Applied, then the document changed | I find out who touched the machine |
+## Before closing the ticket
 
-</div>
+There is one check left, and it is easy to forget when everything is green: is the data arriving? A Collector can run with exactly the right configuration while the destination rejects everything it sends and its queue quietly swells. So I always finish on the backend side, to see whether the signals are really there.
 
-## What this does not prove
-
-A Collector can run the right configuration and deliver nothing at all. The destination rejects the data, the queue fills up, and my column stays green. The applied configuration answers one question only. You check that signals arrive on the backend side.
-
-My tests cover version 0.165.0, on a small lab installation. I have not measured how this behaves across hundreds of machines.
-
-If you want to test your own tool, start by sending it a valid configuration whose receiver listens on an address the machine does not have. Look at what it shows, then ask it why it failed.
+If you want to test your own tool, I have a little exercise for you. Send it a valid configuration, with a receiver listening on an address the machine does not have, and look at what it shows. Then ask it why it failed. If it comes up with the faulty address, hold on to it.
