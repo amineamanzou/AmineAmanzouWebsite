@@ -16,7 +16,6 @@ relatedOffer: "fractional_lead"
 seoTitle: "Evaluating an incident agent: what you can and cannot measure"
 seoDescription: "Six mechanical checks, three dimensions that cannot be assessed: how I evaluate an SRE investigation agent without mistaking execution for a good diagnosis."
 keywords: ["SRE agent", "evaluation", "incident response", "OpenSRE"]
-proofLevel: "lab"
 ---
 
 On 21 October, my investigation agent finished its daily report. 21 tool calls, within budget, with references to its observations, in short, a model student. I run the evaluation, and it scores six checks out of six. I could have taken a screenshot and gone to show off on LinkedIn.
@@ -63,5 +62,10 @@ For as long as we are at this stage, no diagnosis triggers a code fix on its own
 ## Next: a real exam
 
 To be able to grade the diagnosis, I need incidents whose answer I already know. I have planned 32 cases, 24 to tune the agent and 8 that I keep under lock and key, each with a cause validated without it. The trickiest part will be to leave nothing dated after the incident lying around in what it is given to read. Otherwise we are slipping it the answer sheet along with the questions, and it will get full marks without having understood a thing.
+
+<figure>
+  <img src="/blog/evaluer-agent-incident/scene.webp" alt="A small green robot grins behind a school desk and holds up an exam marked 20/20 in red. A yellow answer sheet with green checkmarks sticks out from behind the exam." width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>It didn’t even have to study.</figcaption>
+</figure>
 
 That set still has to be built, and I will talk about a success rate the day it exists. In the meantime, if a vendor proudly shows you its percentage of correct diagnoses, ask how many cases it was run on, who established the real cause, and what happens to the score when the agent answers "I do not know". Ask yourself the same questions about your own agent. For me, it is the second one that makes me sweat.

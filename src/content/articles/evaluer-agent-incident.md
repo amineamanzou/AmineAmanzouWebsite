@@ -16,7 +16,6 @@ relatedOffer: "fractional_lead"
 seoTitle: "Évaluer un agent d’incident : ce qui se mesure, ce qui manque"
 seoDescription: "Six contrôles mécaniques, trois dimensions non évaluables : comment j’évalue un agent d’investigation SRE sans confondre exécution et bon diagnostic."
 keywords: ["agent SRE", "évaluation", "réponse à incident", "OpenSRE"]
-proofLevel: "lab"
 ---
 
 Le 21 octobre, mon agent d’investigation a terminé son bilan quotidien. 21 appels d’outils, dans le budget, avec des références vers ses observations, bref, un élève modèle. Je lance l’évaluation, et il sort six contrôles sur six. J’aurais pu prendre une capture d’écran et aller me vanter sur LinkedIn.
@@ -63,5 +62,10 @@ Tant qu’on en est là, aucun diagnostic ne déclenche tout seul une correction
 ## La suite : lui faire passer un vrai examen
 
 Pour pouvoir noter le diagnostic, il me faut des incidents dont je connais déjà la réponse. J’ai prévu 32 cas, 24 pour régler l’agent et 8 que je garde sous clé, avec à chaque fois une cause validée sans lui. Le plus délicat, ce sera de ne rien laisser traîner qui date d’après l’incident dans ce qu’on lui donne à lire. Sinon, on lui glisse le corrigé avec le sujet, et il aura 20 sur 20 sans avoir rien compris.
+
+<figure>
+  <img src="/blog/evaluer-agent-incident/scene.webp" alt="Un petit robot vert sourit derrière un pupitre et brandit une copie marquée 20/20 en rouge. Le corrigé jaune, marqué de coches vertes, dépasse de la copie." width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>Il n’a même pas eu besoin de réviser.</figcaption>
+</figure>
 
 Ce corpus reste à construire, et je parlerai de taux de réussite le jour où il existera. En attendant, si un éditeur te montre fièrement son pourcentage de bons diagnostics, demande-lui combien de cas il a joués, qui a établi la vraie cause, et ce que devient la note quand l’agent répond « je ne sais pas ». Pose-toi les mêmes questions sur ton agent à toi. Moi, c’est la deuxième qui me fait transpirer.
