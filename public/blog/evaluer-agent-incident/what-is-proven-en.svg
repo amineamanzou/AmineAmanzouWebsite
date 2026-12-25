@@ -41,5 +41,5 @@
   <circle cx="1058" cy="620" r="28" fill="#ffd447"/>
   <text x="1058" y="632" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">?</text>
   <text x="1105" y="630" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start">The app’s recovery</text>
-  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">To answer them, I need incidents whose cause I know.</text>
+  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">To grade the diagnosis, I need incidents whose cause I know.</text>
 </svg>
