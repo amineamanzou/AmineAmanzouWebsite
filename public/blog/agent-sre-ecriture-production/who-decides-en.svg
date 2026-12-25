@@ -31,5 +31,5 @@
   <rect x="710" y="585" width="810" height="150" rx="20" fill="#f4efe5"/>
   <text x="1115.0" y="654.0" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="32" font-weight="800" text-anchor="middle">A person confirms</text>
   <text x="1115.0" y="694.0" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">the agent only prepares</text>
-  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">An agent never gives an approval.</text>
+  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Approval always comes from a person.</text>
 </svg>

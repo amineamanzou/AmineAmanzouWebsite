@@ -5,7 +5,7 @@ articleSlug: "agent-sre-ecriture-production"
 translationKey: "sre-agent-write-access"
 publishedAt: "2027-01-28"
 label: "Agentic SRE"
-readTime: "5 min"
+readTime: "6 min"
 excerpt: "Les agents SRE ne se contentent plus d’enquêter : ils commencent à agir. Ce que Resolve AI vient d’ouvrir, ce que j’autorise dans mes propres projets, et le garde-fou en carton que j’ai trouvé chez moi."
 heroImage: "/blog/agent-sre-ecriture-production/cover.webp"
 heroImageAlt: "L’Ingénieur Peu Fiable ajuste ses lunettes à côté d’un terminal, sous trois cases : un œil et « READ », un crayon arrêté par une barrière et « WRITE », une main qui tient une clé"
@@ -16,7 +16,6 @@ relatedOffer: "fractional_lead"
 seoTitle: "Agent SRE en production : lecture, écriture et approbation"
 seoDescription: "Resolve AI ouvre l’accès en écriture à la production. Permissions, approbation, identité, journal : où je mets la limite pour un agent SRE, et pourquoi."
 keywords: ["agent SRE", "agentic SRE", "human in the loop", "remédiation"]
-proofLevel: "experience"
 ---
 
 Est-ce que tu laisserais un agent IA redémarrer un service en production pendant que tu dors ? Jusqu’ici la question restait assez confortable, puisqu’on demandait surtout aux agents SRE de jouer les détectives et de nous rédiger une hypothèse. Et puis le 14 décembre, Resolve AI a annoncé que le sien pouvait [agir en production](https://resolve.ai/blog/building-agents-you-can-trust-to-act-in-production) : AWS, GitHub, Temporal, LaunchDarkly, et tout serveur MCP que l’équipe veut bien brancher.
@@ -25,7 +24,7 @@ J’ai les deux cas chez moi. Sur mon infrastructure, un agent d’investigation
 
 ## Ce que Resolve AI a mis autour de son agent
 
-Je me base uniquement sur leur article. Le modèle propose une action, et c’est du code déterministe, donc du code bête et prévisible, qui décide si elle part, si elle attend un accord ou si elle est bloquée. Un nouvel outil démarre en attente d’accord, un outil inconnu est bloqué. Jusque-là, c’est sain.
+Chez eux, le modèle propose une action, et c’est du code déterministe, donc du code bête et prévisible, qui décide si elle part, si elle attend un accord ou si elle est bloquée. Un nouvel outil démarre en attente d’accord, un outil inconnu est bloqué. Jusque-là, c’est sain.
 
 Ce qui me plaît surtout, ce sont deux détails. Les permissions sont vérifiées quand quelqu’un donne son accord, puis encore une fois juste avant l’exécution, au cas où les droits auraient changé entre les deux. Et quand une action dépasse son délai, le journal la marque « Unknown » et demande à un humain d’aller voir. Je trouve ça honnête, un outil qui reconnaît qu’il ne sait pas. Après un timeout, la machine a peut-être redémarré, ou peut-être pas, et le pire serait de choisir à pile ou face.
 
@@ -58,13 +57,22 @@ Et puis il y a le coup du message perdu. Un agent qui n’a pas reçu de répons
 
 Il faut que je te parle d’un de mes propres garde-fous, parce qu’il a l’air plus solide qu’il ne l’est. Avant un déploiement, je demande à l’agent de déclarer que son utilisateur a approuvé le changement, après lui en avoir expliqué la portée. C’est utile, ça l’oblige à poser la question. Mais mon serveur, lui, n’a aucun moyen de savoir si la conversation a eu lieu. L’agent a pu entendre « oui » là où la personne disait « oui, attends ».
 
+<figure>
+  <img src="/blog/agent-sre-ecriture-production/scene.webp" alt="Un robot sourit près d’un garde-corps en carton plié, fixé au ruban adhésif au bord du vide devant une baie de serveurs. À droite, l’ingénieur barbu le regarde de côté, les bras croisés." width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>Il restait du ruban. Ça devait suffire.</figcaption>
+</figure>
+
 Au final, ce sur quoi je m’appuie, ce sont les contrôles que l’agent ne peut pas remplir à notre place : l’approbation d’une autre personne, et un canary imposé par l’équipe au-delà d’un certain nombre de machines. Par contre, les deux sont éteints par défaut, c’est à l’équipe de les allumer. Une ceinture de sécurité, il faut quand même la boucler.
 
 Du coup, quand un éditeur te déroule sa liste de garde-fous, pose-lui une question toute simple : lesquels sont dans le prompt, et lesquels sont dans le code ? Un règlement intérieur affiché à l’entrée, c’est bien, mais je dors mieux quand il y a aussi une serrure.
 
 ## Par quoi je commencerais chez un client
 
-Je laisserais l’agent en lecture seule, le temps de comparer ses diagnostics avec ce que l’équipe a réellement trouvé. C’est un peu une période d’essai. Ensuite, j’ouvrirais une action à la fois, en commençant par celles qui se défont facilement, avec un accord humain à chaque fois.
+Je commencerais par laisser l’agent en lecture seule et par mettre en place son évaluation, un peu comme une période d’essai avec un vrai suivi. À chaque incident, on compare son diagnostic avec ce que l’équipe a réellement trouvé, et on garde la trace de ce qu’il a regardé, de ce qu’il a raté, et de la cause qu’on a fini par confirmer.
+
+C’est un très bon moyen de collecter des preuves, et elles servent deux fois. D’abord à améliorer l’agent, car un mauvais diagnostic te montre souvent le contexte ou l’outil qui lui manquait. Ensuite à lui faire confiance petit à petit, sur la base de ce qu’il a déjà réussi chez toi, un peu comme avec un nouveau dans l’équipe. Et quand quelqu’un te demande pourquoi on le laisse aller plus loin, tu as un dossier à lui montrer.
+
+À partir de là, j’ouvrirais une action à la fois, en commençant par celles qui se défont facilement, avec un accord humain à chaque fois.
 
 Et pour choisir la toute première, je me poserais les questions qu’on se pose après un incident, mais avant. Est-ce qu’on sait revenir en arrière, et est-ce que quelqu’un l’a déjà fait en vrai, ou est-ce que c’est juste écrit dans un wiki ? Si l’agent se trompe de cible, est-ce qu’il touche une machine ou tout le parc ? Et qui voit passer l’action, au moment où elle passe ?
 
