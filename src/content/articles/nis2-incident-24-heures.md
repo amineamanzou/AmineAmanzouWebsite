@@ -5,7 +5,7 @@ articleSlug: "nis2-incident-24-heures"
 translationKey: "nis2-incident-notification"
 publishedAt: "2027-02-04"
 label: "Observabilité / Sécurité"
-readTime: "4 min"
+readTime: "5 min"
 excerpt: "La loi qui transpose NIS 2 est parue au Journal officiel le 24 décembre 2026. Elle prévoit une première notification sous 24 heures. Voilà ce que ta télémétrie doit savoir raconter à ce moment-là."
 heroImage: "/blog/nis2-incident-24-heures/cover.webp"
 heroImageAlt: "L’Ingénieur Peu Fiable, casque sur les oreilles, pointe vers une frise marquée 24 H, 72 H et 1, avec deux points d’interrogation, à côté d’une horloge et de la mention NIS 2"
@@ -19,69 +19,51 @@ keywords: ["NIS 2", "loi Résilience", "notification incident", "observabilité"
 proofLevel: "documentation"
 ---
 
-La loi qui transpose NIS 2 a été adoptée le 15 décembre 2026, puis [publiée au Journal officiel le 24](https://www.senat.fr/dossier-legislatif/pjl24-033.html). Dedans, il y a un délai qui concerne directement les équipes de production : une première notification à l’ANSSI dans les 24 heures.
+Ça y est, la loi qui transpose NIS 2 est passée. Elle a été adoptée le 15 décembre 2026, [publiée au Journal officiel le 24](https://www.senat.fr/dossier-legislatif/pjl24-033.html), joli cadeau sous le sapin, et dedans il y a un délai qui concerne directement les équipes de production : pour un incident important, une première notification doit partir à l’ANSSI dans les 24 heures.
 
-Je ne suis pas juriste, et je ne travaille pas dans un SOC. Je regarde ce texte depuis mon métier : au bout de 24 heures, qu’est-ce que tes logs, tes métriques et tes traces te permettent d’affirmer ?
+Je laisse l’analyse juridique à ceux dont c’est le métier. Moi, ce qui m’intéresse, c’est l’équipe qui se retrouve avec ce chronomètre sur la table. Au bout de 24 heures, qu’est-ce que tes logs, tes métriques et tes traces te permettent d’affirmer, sans croiser les doigts dans le dos ? C’est ce qu’on va regarder, et à la fin je te propose un exercice d’une heure pour le savoir avant d’en avoir besoin.
 
-## Trois rendez-vous
+## Trois rendez-vous avec l’ANSSI
 
-[La directive](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) décrit une notification en trois temps, que [la loi française reprend](https://www.lexing.law/avocats/loi-de-transposition-nis-2-adoptee-les-prochaines-etapes/2026/12/15/) pour les incidents importants.
+[La directive](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) décrit une notification en trois temps, que [la loi française reprend](https://www.lexing.law/avocats/loi-de-transposition-nis-2-adoptee-les-prochaines-etapes/2026/12/15/) pour les incidents importants. Le chronomètre démarre quand tu as connaissance de l’incident, donc en général au pire moment.
 
-<div class="table-scroll" role="region" aria-label="Échéances de la notification NIS 2" tabindex="0">
+À 24 heures, on te demande une alerte précoce : est-ce que ça sent l’acte malveillant, et est-ce que ça peut déborder chez les voisins européens ? À 72 heures, c’est déjà plus sérieux, il faut une première évaluation avec la gravité, l’impact et les indicateurs de compromission si tu en as trouvé. Et un mois après cette deuxième notification, tu rends le rapport final, avec la description, la cause probable et les mesures prises. Si l’incident joue encore les prolongations à cette date, tu envoies un rapport d’avancement, et le rapport final viendra après.
 
-| Délai | Ce qu’on attend de toi |
-|---|---|
-| 24 heures | Une alerte précoce : l’incident semble-t-il dû à un acte malveillant, peut-il toucher d’autres pays |
-| 72 heures | Une première évaluation : gravité, impact, indicateurs de compromission s’il y en a |
-| Un mois après la notification des 72 heures | Un rapport final : description, cause probable, mesures prises |
+Environ 15 000 entités sont concernées, dans 18 secteurs. Après, il reste des décrets à venir pour préciser la procédure et les critères de gravité, donc regarde où ils en sont avant de graver un processus dans le marbre. J’ai aussi cherché une liste des logs à garder dans ces textes, et je n’en ai pas trouvé, mais les décrets peuvent encore en ajouter une. Et si des données personnelles se sont fait la malle, il y a une déclaration à faire à la CNIL en plus.
 
-</div>
+## La première nuit
 
-Les 24 et les 72 heures partent du moment où tu as connaissance de l’incident important. S’il dure encore à l’échéance du rapport final, tu envoies un rapport d’avancement.
+La question qui tombe en premier, c’est : panne ou attaque ? Et elle fait mal tout de suite. Je me suis déjà retrouvé dans des situations où le monitoring ne permettait pas de trancher. Tu as des courbes, tu as des alertes, tu as même de très jolies couleurs, et tu ne sais toujours pas si c’est un disque ou quelqu’un.
 
-Environ 15 000 entités sont concernées, dans 18 secteurs. Les décrets doivent encore préciser la procédure et les critères de gravité, alors vérifie où ils en sont avant de bâtir un processus dessus. Une fuite de données personnelles se déclare aussi à la CNIL, à part.
+Ensuite on te demande depuis quand ça dure. Le réflexe, c’est de donner l’heure de l’alerte. Mais l’alerte, c’est le moment où toi tu t’en rends compte, et l’incident ne t’a pas forcément attendu pour commencer. Il faut donc pouvoir remonter le fil, et pour ça il faut avoir gardé la bobine, c’est-à-dire assez d’historique.
 
-Dans ces textes, je n’ai pas vu de liste de logs à garder. Les décrets peuvent encore préciser les choses.
+Et puis arrive quelqu’un du métier qui veut savoir quels clients sont touchés. Là, un taux d’erreur global ne t’aide pas du tout. 2 % d’erreurs, ça peut être tout le monde un petit peu, ou un seul client complètement à l’arrêt. Si tu ne peux pas découper par service, par région et par client, tu vas répondre « on regarde », et tu vas le répondre souvent.
 
-## Les questions qui tombent la première nuit
+Pendant ce temps, l’équipe cherche ce qui a changé juste avant : un déploiement, une règle réseau, un compte, un droit. Sur AWS, par exemple, c’est la journalisation qui me dit qui a modifié une ressource récemment.
 
-Panne ou attaque ? C’est la première, et elle est déjà difficile. Je me suis déjà retrouvé dans des situations où le monitoring ne permettait pas de trancher.
-
-Depuis quand ? L’heure de l’alerte n’est pas l’heure du début. Il faut pouvoir remonter avant, donc avoir gardé assez d’historique.
-
-Qui est touché ? Un taux d’erreur global ne le dit pas. Il faut pouvoir découper par service, par région et par client.
-
-Qu’est-ce qui a changé ? Un déploiement, une règle réseau, un compte, un droit. Sur AWS, c’est la journalisation qui me dit qui a modifié une ressource récemment.
-
-Ces quatre réponses ne vivent pas au même endroit. Les métriques sont chez les SRE, les journaux d’accès à la sécurité, l’historique des changements dans la CI. Au milieu d’un incident, le temps part dans les demandes d’accès.
+Et bien sûr, toutes ces réponses habitent à des adresses différentes. Les métriques sont chez les SRE, les journaux d’accès à la sécurité, l’historique des changements dans la CI. Du coup, au milieu de l’incident, une bonne partie du temps part dans les demandes d’accès, et le chronomètre, lui, ne fait pas de pause administrative.
 
 <figure>
   <img src="/blog/nis2-incident-24-heures/three-deadlines-fr.svg" alt="Frise de la notification NIS 2 : alerte précoce sous 24 heures, première évaluation sous 72 heures, rapport final un mois plus tard, avec les données de télémétrie utiles à chaque étape" loading="lazy" />
   <figcaption>Les trois échéances, et ce qu’il faut savoir retrouver pour chacune.</figcaption>
 </figure>
 
-## Ce que je vérifierais dans une stack
+## Ce que j’irais vérifier dans ta stack
 
-Je commencerais par la durée de conservation. Si tes logs applicatifs vivent sept jours et que tu découvres l’intrusion au bout de trois semaines, le rapport final sera court.
+En premier, la durée de conservation. Si tes logs applicatifs vivent sept jours et que tu découvres l’intrusion au bout de trois semaines, ton rapport final va tenir sur un post-it.
 
-Ensuite, l’horloge. Des machines mal synchronisées ou des fuseaux mélangés rendent une chronologie inutilisable. C’est bête, et ça se vérifie en dix minutes.
+Je regarderais aussi les horloges. C’est bête, et ça se vérifie en dix minutes. Avec des machines mal synchronisées ou des fuseaux horaires mélangés, tu te retrouves avec une chronologie où le voleur sort de la maison avant d’y être entré. Bon courage pour expliquer ça dans un rapport.
 
-Puis les identités. Quand un compte de service partagé par quatre équipes supprime une ressource, le journal est exact et il ne t’apprend rien.
+Après, il y a la question des identités. Un compte de service partagé par quatre équipes supprime une ressource : ton journal est parfaitement exact, il te donne le nom du coupable, et le coupable s’appelle « service-prod ». Tu n’es pas beaucoup plus avancé.
 
-Et l’échantillonnage. On garde souvent 100 % des erreurs et une petite part du reste. Or un compte détourné fait des requêtes qui réussissent. À [France Travail](/blog/france-travail-traces-compte-detourne/), les attaquants avaient usurpé des comptes de conseillers, et la CNIL a jugé la journalisation insuffisante pour détecter les comportements anormaux.
+Un sujet auquel on pense moins, c’est l’échantillonnage. On garde souvent 100 % des erreurs et une petite part du reste, histoire de maîtriser la facture, et ça se défend. Par contre, un compte détourné fait surtout des requêtes qui réussissent, donc il a toutes les chances de tomber dans la part que tu n’as pas gardée. À [France Travail](/blog/france-travail-traces-compte-detourne/), les attaquants avaient usurpé des comptes de conseillers, et la CNIL a jugé la journalisation insuffisante pour détecter les comportements anormaux.
 
-Dernier point, l’accès pendant la crise. Si ta plateforme d’observabilité s’appuie sur le même annuaire que la production, que reste-t-il quand cet annuaire tombe ?
+Et je finirais par l’accès pendant la crise. Est-ce que ta plateforme d’observabilité s’appuie sur le même annuaire que la production ? Si oui, le jour où l’annuaire tombe, tes dashboards sont intacts, magnifiques, et enfermés à double tour.
 
-## Un exercice d’une heure
+## Une heure avec ton dernier incident
 
-Prends ton dernier incident sérieux. Fais comme si tu venais de le découvrir, et donne-toi une heure pour écrire cinq lignes :
+Prends ton dernier incident sérieux, fais comme si tu venais de le découvrir, et donne-toi une heure pour l’écrire. Tu commences par ce qu’on a vu en premier et à quelle heure. Ensuite tu essayes de remonter au début probable, avec la donnée qui le prouve, puis tu ajoutes les services et les clients touchés, et ce qui avait changé juste avant.
 
-1. Ce qu’on a vu en premier, et à quelle heure.
-2. L’heure probable du début, et la donnée qui le prouve.
-3. Les services et les clients touchés.
-4. Ce qui a changé juste avant.
-5. Ce qu’on ne sait pas encore.
+Et tu finis par ce que tu ne sais pas. C’est la partie que je préfère, parce que c’est la plus rentable. Le jour où tu écris « on ne sait pas si des données sont sorties, parce que ce service ne journalise pas ses exports », tu viens de trouver ton prochain chantier, et personne n’a eu à te le facturer.
 
-La cinquième ligne est la plus utile. Écrire « on ne sait pas si des données sont sorties, parce que ce service ne journalise pas ses exports », c’est un résultat. Tu viens de trouver ton prochain chantier.
-
-Si l’exercice prend une journée au lieu d’une heure, note où le temps est passé. Dans une requête trop lente, dans un droit manquant, ou à chercher qui connaît ce service. C’est cette liste-là que je traiterais avant d’acheter un outil de conformité.
+Si l’exercice te prend la journée au lieu d’une heure, c’est une information aussi. Regarde où le temps est parti : dans une requête qui rame, dans un droit que tu n’avais pas, ou à chercher la personne qui connaît encore ce service. C’est par cette liste-là que je commencerais, avant d’acheter un outil de conformité.
