@@ -16,7 +16,6 @@ relatedOffer: "otel_sprint"
 seoTitle: "Quelle configuration tourne sur tes Collectors OpenTelemetry ?"
 seoDescription: "Configuration demandée, appliquée ou en échec : comment repérer un vrai drift avec OpAMP, sans se faire avoir par les fausses alertes."
 keywords: ["OpenTelemetry Collector", "OpAMP", "configuration effective", "fleet management"]
-proofLevel: "lab"
 ---
 
 Tu modifies la configuration de tes Collectors OpenTelemetry, la PR est mergée, le pipeline est tout vert, et là quelqu’un te demande quelle version tourne vraiment sur les machines. Petit silence dans la salle. C’est le sujet du jour : la détection de drift, c’est-à-dire savoir si un Collector fait encore ce qu’on lui a demandé, ou s’il vit sa vie de son côté.
@@ -34,6 +33,11 @@ Du coup, on se dit que c’est plié. On compare ce qu’on a envoyé avec ce qu
 ## La fausse alerte qui use tout le monde
 
 Mon serveur calculait deux empreintes du même contenu, avec deux recettes légèrement différentes. L’une écrivait toujours la longueur du type de fichier, même quand il était vide, et l’autre non. Autant demander à deux personnes de peser le même gâteau, l’une avec le plat et l’autre sans : elles ne tomberont jamais d’accord. Résultat, un agent qui me rendait ma configuration à l’octet près passait en dérive, pendant qu’une autre partie du même produit, qui calculait correctement, le trouvait parfaitement synchronisé.
+
+<figure>
+  <img src="/blog/configuration-appliquee-collector-opentelemetry/scene.webp" alt="Deux balances portent le même gâteau, à gauche sur un gros plat rouge et à droite directement sur le plateau. Les aiguilles divergent et un gyrophare rouge clignote entre les deux." width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>Le plat vient de réveiller l’astreinte.</figcaption>
+</figure>
 
 Le bug est bête et il se corrige vite. Ce qui me gêne, c’est l’effet sur la personne d’astreinte. Imagine-la qui ouvre l’interface : toute la flotte est en alerte, elle vérifie, et il n’y a rien. Au bout de deux fois, elle ne regarde plus cette colonne, et le jour où un Collector dérive pour de bon, il peut toujours agiter les bras.
 

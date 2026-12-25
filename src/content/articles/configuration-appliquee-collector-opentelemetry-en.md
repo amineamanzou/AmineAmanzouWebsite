@@ -16,7 +16,6 @@ relatedOffer: "otel_sprint"
 seoTitle: "Which configuration runs on your OpenTelemetry Collectors?"
 seoDescription: "Requested, applied or failed: how to spot real drift with OpAMP, without being fooled by false alarms."
 keywords: ["OpenTelemetry Collector", "OpAMP", "effective configuration", "fleet management"]
-proofLevel: "lab"
 ---
 
 You change the configuration of your OpenTelemetry Collectors, the PR is merged, the pipeline is a lovely shade of green, and then someone asks which version is actually running on the machines. A small silence falls over the room. That is today’s topic: drift detection, meaning how you know whether a Collector is still doing what you asked, or living its own life somewhere out there.
@@ -34,6 +33,11 @@ So you think the matter is settled. You compare what you sent with what comes ba
 ## The false alarm that wears everyone out
 
 My server was computing two fingerprints of the same content, with two slightly different recipes. One always wrote the length of the file type, even when it was empty, and the other did not. You might as well ask two people to weigh the same cake, one with the plate and one without: they will never agree. The result was that an agent handing my configuration back byte for byte was flagged as drifted, while another part of the same product, which did the maths correctly, found it perfectly in sync.
+
+<figure>
+  <img src="/blog/configuration-appliquee-collector-opentelemetry/scene.webp" alt="Two scales hold identical cakes, one on a thick red plate and one directly on the scale. Their needles point in different directions and a red beacon flashes between them." width="1280" height="720" loading="lazy" decoding="async" />
+  <figcaption>The plate just woke up the on-call engineer.</figcaption>
+</figure>
 
 The bug is silly and quick to fix. What bothers me is what it does to the person on call. Picture them opening the interface: the whole fleet is on alert, they check, and there is nothing. After the second time they stop looking at that column, and the day a Collector really drifts, it can wave its arms all it wants.
 
