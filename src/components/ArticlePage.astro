@@ -25,7 +25,7 @@ const relatedArticles = getArticleCards(
 const relatedService = getService(article.data.relatedOffer);
 const relatedServiceCopy = relatedService.copy[locale];
 const blogPath = locale === "fr" ? "/blog/" : "/en/blog/";
-const proofCopy = {
+const proofCopy = article.data.proofLevel && {
   fr: {
     documentation: ["Documentation", "Les constats centraux sont reliés à des sources publiques. Les limites de ces sources restent distinguées des observations terrain."],
     lab: ["Test terrain", "Les résultats décrits ont été reproduits dans un environnement de test. Ils valent pour ce protocole et cette version, pas pour tous les contextes."],
@@ -68,7 +68,7 @@ const proofCopy = {
 
       {article.data.heroImage && <img class="article-hero-image" src={article.data.heroImage} alt={article.data.heroImageAlt} loading="eager" decoding="async" data-reveal />}
 
-      <aside class="article-proof-note" data-reveal><span>{proofCopy[0]}</span><p>{proofCopy[1]}</p></aside>
+      {proofCopy && <aside class="article-proof-note" data-reveal><span>{proofCopy[0]}</span><p>{proofCopy[1]}</p></aside>}
 
       {hasToc && <nav class="article-toc" aria-label={locale === "fr" ? "Sommaire" : "Table of contents"} data-reveal><strong>{locale === "fr" ? "Dans cet article" : "In this article"}</strong><ol>{tocHeadings.map((heading) => <li class:list={[heading.depth === 3 && "is-nested"]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav>}
 
