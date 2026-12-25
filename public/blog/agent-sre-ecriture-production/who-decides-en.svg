@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Who decides</title>
+  <desc id="desc">Read and try: the agent, if the person allowed it. Publish and deploy: with a person’s rights and approvals. Access: a person confirms.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="#111"/>
+  <rect x="20" y="20" width="1560" height="860" rx="18" fill="url(#grid)" stroke="#f4efe5" stroke-width="4"/>
+  <text x="80" y="112" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="46" font-weight="800" text-anchor="start">Who decides, depending on the action</text>
+  <text x="80" y="160" fill="#cfc8ba" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start">Three levels in my fleet management project.</text>
+  <rect x="80" y="215" width="470" height="150" rx="20" fill="#2faa67"/>
+  <text x="315.0" y="302.24" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Read and try</text>
+  <path d="M570 290H660" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M656 270L690 290L656 310Z" fill="#ffd447"/>
+  <rect x="710" y="215" width="810" height="150" rx="20" fill="#f4efe5"/>
+  <text x="1115.0" y="284.0" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="32" font-weight="800" text-anchor="middle">The agent, if the person allowed it</text>
+  <text x="1115.0" y="324.0" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">secrets masked, isolated trial</text>
+  <rect x="80" y="400" width="470" height="150" rx="20" fill="#ffd447"/>
+  <text x="315.0" y="487.24" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Publish and deploy</text>
+  <path d="M570 475H660" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M656 455L690 475L656 495Z" fill="#ffd447"/>
+  <rect x="710" y="400" width="810" height="150" rx="20" fill="#f4efe5"/>
+  <text x="1115.0" y="469.0" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="32" font-weight="800" text-anchor="middle">The agent, with a person’s rights</text>
+  <text x="1115.0" y="509.0" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">the team’s approvals still required</text>
+  <rect x="80" y="585" width="470" height="150" rx="20" fill="#e22b2b"/>
+  <text x="315.0" y="672.24" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Members, roles, keys</text>
+  <path d="M570 660H660" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+  <path d="M656 640L690 660L656 680Z" fill="#ffd447"/>
+  <rect x="710" y="585" width="810" height="150" rx="20" fill="#f4efe5"/>
+  <text x="1115.0" y="654.0" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="32" font-weight="800" text-anchor="middle">A person confirms</text>
+  <text x="1115.0" y="694.0" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">the agent only prepares</text>
+  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Approval always comes from a person.</text>
+</svg>
