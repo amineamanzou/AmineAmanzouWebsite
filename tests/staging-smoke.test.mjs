@@ -50,7 +50,9 @@ test('browser request policy only permits same-origin read-only HTTP with sessio
 test('edge identity refuses an invalid configuration digest or nonempty fixture dataset before browser checks', async () => {
   const { stagingConfig, runStagingSmoke } = await import('../scripts/qa/staging-smoke.mjs');
   const { mkdtemp, rm } = await import('node:fs/promises');
-  const output = await mkdtemp('/tmp/staging-identity-contract-');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const output = await mkdtemp(join(tmpdir(), 'staging-identity-contract-'));
   let patch = {}, requestCount = 0;
   const identity = { application: 'amineamanzou-website', session_id: 'c'.repeat(32), source_sha: 'a'.repeat(40),
     release_digest: 'b'.repeat(64), config_sha256: 'd'.repeat(64), dataset: 'empty-v1' };
