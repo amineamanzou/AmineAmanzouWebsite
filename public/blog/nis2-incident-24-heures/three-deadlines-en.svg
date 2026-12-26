@@ -14,14 +14,14 @@
   <circle cx="310" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
   <text x="310" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">≤ 24 h</text>
   <rect x="95" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>
-  <text x="310" y="420" fill="#e22b2b" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Early warning</text>
+  <text x="310" y="420" fill="#b01f1f" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Early warning</text>
   <text x="310" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Time of detection</text>
   <text x="310" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Outage or attack?</text>
   <text x="310" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Services affected</text>
   <circle cx="800" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
   <text x="800" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">≤ 72 h</text>
   <rect x="585" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>
-  <text x="800" y="420" fill="#e22b2b" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Initial assessment</text>
+  <text x="800" y="420" fill="#b01f1f" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Initial assessment</text>
   <text x="800" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Likely start</text>
   <text x="800" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Scale and severity</text>
   <text x="800" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Accesses and changes</text>
@@ -29,7 +29,7 @@
   <circle cx="1290" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
   <text x="1290" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">≤ 1 month</text>
   <rect x="1075" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>
-  <text x="1290" y="420" fill="#e22b2b" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Final report</text>
+  <text x="1290" y="420" fill="#b01f1f" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Final report</text>
   <text x="1290" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Likely cause</text>
   <text x="1290" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Proven timeline</text>
   <text x="1290" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Measures taken</text>
