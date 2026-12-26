@@ -46,7 +46,7 @@ Pendant ce temps, l’équipe cherche ce qui a changé juste avant : un déploie
 Et bien sûr, toutes ces réponses habitent à des adresses différentes. Les métriques sont chez les SRE, les journaux d’accès à la sécurité, l’historique des changements dans la CI. Du coup, au milieu de l’incident, une bonne partie du temps part dans les demandes d’accès, et le chronomètre, lui, ne fait pas de pause administrative.
 
 <figure>
-  <img src="/blog/nis2-incident-24-heures/three-deadlines-fr.svg" alt="Frise de la notification NIS 2 : alerte précoce sous 24 heures, première évaluation sous 72 heures, rapport final au plus tard un mois après, avec les données de télémétrie utiles à chaque étape" width="1600" height="900" loading="lazy" />
+  <img src="/blog/nis2-incident-24-heures/three-deadlines-fr.svg" alt="Frise de la notification NIS 2 : alerte précoce sous 24 heures, première évaluation sous 72 heures (24 si des services de confiance sont touchés), rapport final au plus tard un mois après, avec les données de télémétrie utiles à chaque étape" width="1600" height="900" loading="lazy" />
   <figcaption>Les trois échéances, et ce qu’il faut savoir retrouver pour chacune.</figcaption>
 </figure>
 

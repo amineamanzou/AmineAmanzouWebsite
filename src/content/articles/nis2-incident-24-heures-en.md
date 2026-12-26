@@ -46,7 +46,7 @@ Meanwhile, the team is looking for what changed just before: a deployment, a net
 And of course, all these answers live at different addresses. Metrics are with the SREs, access logs with security, the change history in the CI. So in the middle of the incident, a good part of the time goes into access requests, and the stopwatch does not take administrative breaks.
 
 <figure>
-  <img src="/blog/nis2-incident-24-heures/three-deadlines-en.svg" alt="Timeline of NIS 2 notification: early warning within 24 hours, initial assessment within 72 hours, final report within one month of that, with the telemetry that helps at each stage" width="1600" height="900" loading="lazy" />
+  <img src="/blog/nis2-incident-24-heures/three-deadlines-en.svg" alt="Timeline of NIS 2 notification: early warning within 24 hours, initial assessment within 72 hours (24 if trust services are affected), final report within one month of that, with the telemetry that helps at each stage" width="1600" height="900" loading="lazy" />
   <figcaption>The three deadlines, and what you must be able to retrieve for each.</figcaption>
 </figure>
 
