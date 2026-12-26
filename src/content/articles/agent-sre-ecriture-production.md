@@ -18,7 +18,7 @@ seoDescription: "Resolve AI ouvre l’accès en écriture à la production. Perm
 keywords: ["agent SRE", "agentic SRE", "human in the loop", "remédiation"]
 ---
 
-Est-ce que tu laisserais un agent IA redémarrer un service en production pendant que tu dors ? Jusqu’ici la question restait assez confortable, puisqu’on demandait surtout aux agents SRE de jouer les détectives et de nous rédiger une hypothèse. Et puis le 14 décembre, Resolve AI a annoncé que le sien pouvait [agir en production](https://resolve.ai/blog/building-agents-you-can-trust-to-act-in-production) : AWS, GitHub, Temporal, LaunchDarkly, et tout serveur MCP que l’équipe veut bien brancher.
+Est-ce que tu laisserais un agent IA redémarrer un service en production pendant que tu dors ? Jusqu’ici la question restait assez confortable, puisqu’on demandait surtout aux agents SRE de jouer les détectives et de nous rédiger une hypothèse. Et puis le 14 décembre 2026, Resolve AI a annoncé que le sien pouvait [agir en production](https://resolve.ai/blog/building-agents-you-can-trust-to-act-in-production) : AWS, GitHub, Temporal, LaunchDarkly, et tout serveur MCP que l’équipe veut bien brancher.
 
 J’ai les deux cas chez moi. Sur mon infrastructure, un agent d’investigation qui touche avec les yeux. Et dans mon projet personnel de gestion de flotte, des agents qui peuvent modifier une configuration, la publier et la déployer. Pourquoi l’un et pas l’autre ? C’est ce que je vais essayer d’expliquer ici, avec la question qui compte pour moi à la fin : qu’est-ce que j’ouvrirais en premier chez un client ?
 
@@ -40,7 +40,7 @@ Donc quand il doute, la suite prévue, c’est qu’il aille chercher une preuve
 
 ## Dans mon projet, il emprunte le badge de quelqu’un
 
-Pour la gestion de flotte, j’ai ouvert beaucoup plus. Un agent peut modifier un brouillon, l’essayer, le publier et l’envoyer à un vrai Collector, et j’ai fait valider ce parcours sur une installation neuve le 24 décembre.
+Pour la gestion de flotte, j’ai ouvert beaucoup plus. Un agent peut modifier un brouillon, l’essayer, le publier et l’envoyer à un vrai Collector, et j’ai fait valider ce parcours sur une installation neuve le 24 décembre 2026.
 
 Ce qui rend ça acceptable à mes yeux, c’est que l’agent n’a pas de super-pouvoirs à lui. Il travaille avec le badge de la personne qui l’a connecté, et si ce badge n’ouvre pas une porte, l’agent reste devant comme tout le monde. Essayer, publier et déployer sont trois autorisations séparées, donc tu peux très bien garder un agent qui prépare tout et qui s’arrête juste avant d’appuyer sur le bouton. Et si l’équipe exige une approbation, elle reste due, et un agent n’en donne jamais. Sinon, autant lui confier aussi le tampon.
 
@@ -49,13 +49,13 @@ Il y a aussi des choses que je ne veux pas voir partir toutes seules. Typiquemen
 Et puis il y a le coup du message perdu. Un agent qui n’a pas reçu de réponse va réessayer, c’est dans sa nature, il est têtu. J’ai donc fait en sorte que répéter une demande dont la réponse s’est perdue n’envoie rien de plus. Au fond, c’est le même souci que le « Unknown » de Resolve AI, vu depuis l’autre bout du tuyau.
 
 <figure>
-  <img src="/blog/agent-sre-ecriture-production/who-decides-fr.svg" alt="Schéma en trois niveaux : l’agent lit et essaie si la personne l’a autorisé, il publie et déploie avec les droits d’une personne et les approbations que l’équipe a activées, il prépare seulement les changements d’accès qu’une personne confirme" width="1600" height="900" loading="lazy" />
+  <img src="/blog/agent-sre-ecriture-production/who-decides-fr.svg" alt="Schéma en trois niveaux : l’agent lit et essaie si la personne l’a autorisé, il publie et déploie avec les droits d’une personne et les approbations que l’équipe a activées, il prépare seulement les changements de membres, de rôles et de clés et les commandes à distance, qu’une personne confirme" width="1600" height="900" loading="lazy" />
   <figcaption>Plus l’action engage l’équipe, plus une personne intervient.</figcaption>
 </figure>
 
 ## Le garde-fou en carton
 
-Il faut que je te parle d’un de mes propres garde-fous, parce qu’il a l’air plus solide qu’il ne l’est. Avant un déploiement, je demande à l’agent de déclarer que son utilisateur a approuvé le changement, après lui en avoir expliqué la portée. C’est utile, ça l’oblige à poser la question. Mais mon serveur, lui, n’a aucun moyen de savoir si la conversation a eu lieu. L’agent a pu entendre « oui » là où la personne disait « oui, attends ».
+Il faut que je te parle d’un de mes propres garde-fous, parce qu’il a l’air plus solide qu’il ne l’est. Avant un déploiement, je demande à l’agent de déclarer que son utilisateur a approuvé le changement, après lui en avoir expliqué la portée. C’est utile, ça lui rappelle de poser la question. Mais mon serveur, lui, n’a aucun moyen de savoir si la conversation a eu lieu. L’agent a pu entendre « oui » là où la personne disait « oui, attends ».
 
 <figure>
   <img src="/blog/agent-sre-ecriture-production/scene.webp" alt="Un robot sourit près d’un garde-corps en carton plié, fixé au ruban adhésif au bord du vide devant une baie de serveurs. À droite, l’ingénieur barbu le regarde de côté, les bras croisés." width="1280" height="720" loading="lazy" decoding="async" />
@@ -76,4 +76,4 @@ C’est un très bon moyen de collecter des preuves, et elles servent deux fois.
 
 Et pour choisir la toute première, je me poserais les questions qu’on se pose après un incident, mais avant. Est-ce qu’on sait revenir en arrière, et est-ce que quelqu’un l’a déjà fait en vrai, ou est-ce que c’est juste écrit dans un wiki ? Si l’agent se trompe de cible, est-ce qu’il touche une machine ou tout le parc ? Et qui voit passer l’action, au moment où elle passe ?
 
-S’il manque une réponse, l’agent rédige la commande et quelqu’un la lance. En démo, ça fait moins rêver, je te l’accorde. Mais à trois heures du matin, je préfère une commande prête à relire à un redémarrage que je découvre dans le journal.
+S’il manque une réponse, l’agent rédige la commande, et quelqu’un la relit et trouve la réponse avant de la lancer. En démo, ça fait moins rêver, je te l’accorde. Mais à trois heures du matin, je préfère une commande prête à relire à un redémarrage que je découvre dans le journal.

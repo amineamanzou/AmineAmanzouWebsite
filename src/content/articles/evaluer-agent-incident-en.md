@@ -18,7 +18,7 @@ seoDescription: "Six mechanical checks, three dimensions that cannot be assessed
 keywords: ["SRE agent", "evaluation", "incident response", "OpenSRE"]
 ---
 
-On 21 October, my investigation agent finished its daily report. 21 tool calls, within budget, with references to its observations, in short, a model student. I run the evaluation, and it scores six checks out of six. I could have taken a screenshot and gone to show off on LinkedIn.
+On 21 October 2026, my investigation agent finished its daily report. 21 tool calls, within budget, with references to its observations, in short, a model student. I run the evaluation, and it scores six checks out of six. I could have taken a screenshot and gone to show off on LinkedIn.
 
 But just below, there are three lines marked "not evaluable": whether it looked in the right place, whether its diagnosis is right, and whether the application went back to normal. In other words, everything I care about. So today we are going to talk about evaluating SRE agents: what you can measure with a simple script, and how to get closer to the awkward question, whether the agent is right.
 
@@ -61,7 +61,7 @@ For as long as we are at this stage, no diagnosis triggers a code fix on its own
 
 ## Next: a real exam
 
-To be able to grade the diagnosis, I need incidents whose answer I already know. I have planned 32 cases, 24 to tune the agent and 8 that I keep under lock and key, each with a cause validated without it. The trickiest part will be to leave nothing dated after the incident lying around in what it is given to read. Otherwise we are slipping it the answer sheet along with the questions, and it will get full marks without having understood a thing.
+To be able to grade the diagnosis, I need incidents whose answer I already know. I have planned 32 cases, 24 to tune the agent and 8 that I keep under lock and key, each with a cause validated without it. The trickiest part will be to leave nothing dated after the incident lying around in what it is given to read, including a ticket completed afterwards. Otherwise we are slipping it the answer sheet along with the questions, and it will get full marks without having understood a thing.
 
 <figure>
   <img src="/blog/evaluer-agent-incident/scene.webp" alt="A small green robot grins behind a school desk and holds up an exam marked 20/20 in red. A yellow answer sheet with green checkmarks sticks out from behind the exam." width="1280" height="720" loading="lazy" decoding="async" />

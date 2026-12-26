@@ -18,7 +18,7 @@ seoDescription: "Resolve AI opens write access to production. Permissions, appro
 keywords: ["SRE agent", "agentic SRE", "human in the loop", "remediation"]
 ---
 
-Would you let an AI agent restart a production service while you sleep? Until now the question was fairly comfortable, since we mostly asked SRE agents to play detective and write up a hypothesis. Then on 14 December, Resolve AI announced that theirs could [act in production](https://resolve.ai/blog/building-agents-you-can-trust-to-act-in-production): AWS, GitHub, Temporal, LaunchDarkly, and any MCP server the team cares to plug in.
+Would you let an AI agent restart a production service while you sleep? Until now the question was fairly comfortable, since we mostly asked SRE agents to play detective and write up a hypothesis. Then on 14 December 2026, Resolve AI announced that theirs could [act in production](https://resolve.ai/blog/building-agents-you-can-trust-to-act-in-production): AWS, GitHub, Temporal, LaunchDarkly, and any MCP server the team cares to plug in.
 
 I have one of each myself. On my infrastructure, an investigation agent that may look but not touch. And in my personal fleet management project, agents that can change a configuration, publish it and deploy it. Why one and not the other? That is what I will try to explain here, along with the question that matters to me at the end: what would I open up first at a client’s?
 
@@ -40,7 +40,7 @@ So when it has doubts, the planned next step is for it to go and fetch one more 
 
 ## In my project, it borrows someone’s badge
 
-For fleet management, I opened up a lot more. An agent can edit a draft, try it, publish it and send it to a real Collector, and I had that path validated on a fresh installation on 24 December.
+For fleet management, I opened up a lot more. An agent can edit a draft, try it, publish it and send it to a real Collector, and I had that path validated on a fresh installation on 24 December 2026.
 
 What makes it acceptable to me is that the agent has no superpowers of its own. It works with the badge of the person who connected it, and if that badge does not open a door, the agent waits outside like everyone else. Trying, publishing and deploying are three separate permissions, so you can very well keep an agent that prepares everything and stops right before the button. And if the team requires an approval, it is still required, and an agent never gives one. Otherwise we might as well hand it the rubber stamp too.
 
@@ -49,13 +49,13 @@ There are also things I do not want to see go off on their own. Typically, as so
 And then there is the case of the lost message. An agent that got no answer will try again, it is in its nature, it is stubborn. So I made sure that repeating a request whose answer got lost sends nothing more. Deep down it is the same problem as Resolve AI’s "Unknown", seen from the other end of the pipe.
 
 <figure>
-  <img src="/blog/agent-sre-ecriture-production/who-decides-en.svg" alt="Three-level diagram: the agent reads and tries if the person allowed it, it publishes and deploys with a person’s rights and any approvals the team has enabled, and it only prepares access changes that a person confirms" width="1600" height="900" loading="lazy" />
+  <img src="/blog/agent-sre-ecriture-production/who-decides-en.svg" alt="Three-level diagram: the agent reads and tries if the person allowed it, it publishes and deploys with a person’s rights and any approvals the team has enabled, and it only prepares changes to members, roles and keys and remote commands, which a person confirms" width="1600" height="900" loading="lazy" />
   <figcaption>The more an action commits the team, the more a person steps in.</figcaption>
 </figure>
 
 ## The cardboard guardrail
 
-I have to tell you about one of my own guardrails, because it looks sturdier than it is. Before a deployment, I ask the agent to declare that its user approved the change, after explaining its scope to them. It is useful, it forces the agent to ask. But my server has no way of knowing whether that conversation took place. The agent may have heard "yes" where the person was saying "yes, hang on".
+I have to tell you about one of my own guardrails, because it looks sturdier than it is. Before a deployment, I ask the agent to declare that its user approved the change, after explaining its scope to them. It is useful, it reminds the agent to ask. But my server has no way of knowing whether that conversation took place. The agent may have heard "yes" where the person was saying "yes, hang on".
 
 <figure>
   <img src="/blog/agent-sre-ecriture-production/scene.webp" alt="A robot grins beside a bent cardboard guardrail taped to the edge of a drop in front of a server rack. At right, the bearded engineer looks sideways with his arms crossed." width="1280" height="720" loading="lazy" decoding="async" />
@@ -76,4 +76,4 @@ From there, I would open one action at a time, starting with those that are easy
 
 And to choose the very first one, I would ask the questions we usually ask after an incident, only before it. Do we know how to roll back, and has anyone done it for real, or is it just written down in a wiki? If the agent picks the wrong target, does it hit one machine or the whole fleet? And who sees the action, at the moment it happens?
 
-If one answer is missing, the agent writes the command and someone runs it. It makes for a less dazzling demo, I grant you. But at three in the morning, I prefer a command ready to review to a restart I discover in the log.
+If one answer is missing, the agent writes the command, and someone reviews it and finds the answer before running it. It makes for a less dazzling demo, I grant you. But at three in the morning, I prefer a command ready to review to a restart I discover in the log.
