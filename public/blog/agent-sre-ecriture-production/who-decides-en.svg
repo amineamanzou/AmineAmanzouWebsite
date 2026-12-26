@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
   <title id="title">Who decides</title>
-  <desc id="desc">Read and try: the agent, if the person allowed it. Publish and deploy: with a person’s rights, and the team’s approvals when enabled. Access: a person confirms.</desc>
+  <desc id="desc">Read and try: the agent, if the person allowed it. Publish and deploy: with a person’s rights, and the team’s approvals when enabled. Members, roles, keys and remote commands: the agent only prepares, a person confirms.</desc>
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
@@ -25,7 +25,8 @@
   <text x="1115.0" y="469.0" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="32" font-weight="800" text-anchor="middle">The agent, with a person’s rights</text>
   <text x="1115.0" y="509.0" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="600" text-anchor="middle">the team’s approvals, when enabled</text>
   <rect x="80" y="585" width="470" height="150" rx="20" fill="#e22b2b"/>
-  <text x="315.0" y="672.24" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Members, roles, keys</text>
+  <text x="315.0" y="652" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Members, roles, keys,</text>
+  <text x="315.0" y="696" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">remote commands</text>
   <path d="M570 660H660" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
   <path d="M656 640L690 660L656 680Z" fill="#ffd447"/>
   <rect x="710" y="585" width="810" height="150" rx="20" fill="#f4efe5"/>

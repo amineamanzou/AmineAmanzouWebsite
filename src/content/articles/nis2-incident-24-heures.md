@@ -25,13 +25,21 @@ Je laisse l’analyse juridique à ceux dont c’est le métier. Moi, ce qui m�
 
 ## Trois rendez-vous avec l’ANSSI
 
-[La directive](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) décrit une notification en trois temps, que [la loi française reprend dans son article 19](https://www.senat.fr/leg/tas26-045.html) pour les incidents importants. Le chronomètre démarre quand tu as connaissance de l’incident, donc en général au pire moment.
+[La directive](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) décrit une notification en trois temps, que [la loi française reprend dans son article 19](https://www.senat.fr/leg/tas26-045.html) pour les incidents importants. Les deux premiers chronomètres démarrent quand tu as connaissance de l’incident important, donc en général au pire moment.
 
-Sous 24 heures, on te demande une alerte précoce : est-ce que ça sent l’acte malveillant, et est-ce que ça peut déborder chez les voisins européens ? Sous 72 heures, c’est déjà plus sérieux, il faut une première évaluation avec la gravité, l’impact et les indicateurs de compromission si tu en as trouvé. Et au plus tard un mois après cette deuxième notification, tu rends le rapport final, avec la description, la cause probable et les mesures prises. Si l’incident joue encore les prolongations à cette date, tu envoies un rapport d’avancement, et le rapport final est attendu dans le mois qui suit le traitement de l’incident.
+Sous 24 heures, on te demande une alerte précoce : est-ce que ça sent l’acte illicite ou malveillant, et est-ce que ça peut déborder hors de France ? Sous 72 heures, c’est déjà plus sérieux : tu mets à jour ce que tu as dit dans l’alerte, et tu donnes une première évaluation avec la gravité, l’impact et les indicateurs de compromission si tu en as trouvé. Et au plus tard un mois après cette deuxième notification, tu rends le rapport final : la description détaillée avec la gravité et l’impact, le type de menace ou la cause probable, les mesures prises et celles encore en cours, et les effets hors de France s’il y en a. Si l’incident joue encore les prolongations au bout de ce mois, tu envoies un rapport d’avancement, et le rapport final est attendu dans le mois qui suit le traitement de l’incident. Et à tout moment, l’ANSSI peut te demander un point d’étape.
 
 Et 24 et 72 heures, ce sont des limites, pas des rendez-vous. La loi demande les deux « sans retard injustifié », donc si tu sais au bout de trois heures, tu n’attends pas la vingt-troisième. Et si tu es prestataire de services de confiance (signature électronique, certificats, horodatage) et que l’incident touche ces services, la deuxième notification est due sous 24 heures elle aussi, pas sous 72.
 
-Environ 15 000 entités sont concernées, dans 18 secteurs. Après, il reste des décrets à venir pour préciser la procédure et les critères de gravité, donc regarde où ils en sont avant de graver un processus dans le marbre. J’ai aussi cherché une liste des logs à garder dans ces textes, et je n’en ai pas trouvé, mais les décrets peuvent encore en ajouter une. Et si des données personnelles sont touchées, le RGPD s’ajoute. Pas besoin qu’elles se soient fait la malle : une suppression accidentelle, une modification ou une simple consultation par quelqu’un qui n’avait rien à faire là, ça compte aussi. Tu documentes la violation dans tous les cas, et tu la notifies à la CNIL, sauf si elle a peu de chances de présenter un risque pour les personnes concernées.
+L’ANSSI n’est pas forcément la seule à prévenir. Quand un incident important touche directement les destinataires de tes services, le même article te demande de les avertir eux aussi, sans retard injustifié.
+
+Tout ça vaut si ton organisation fait partie des entités visées par la loi, surtout celles qu’elle appelle « essentielles » ou « importantes ». On en attend environ 15 000 en France, dans 18 secteurs. Si tu n’en es pas, un client qui en est peut quand même te demander de le prévenir vite, donc relis ton contrat. Et les banques et autres entités financières soumises à DORA déclarent leurs incidents selon ce règlement-là.
+
+À l’heure où j’écris, fin décembre 2026, il reste des décrets à venir pour préciser la procédure et les critères de gravité. Regarde où ils en sont, et à partir de quand l’obligation s’applique à toi, avant de graver un processus dans le marbre. Pour le cloud, les centres de données, les CDN, le DNS, les services managés ou les services de confiance, entre autres, les cas où un incident est important sont déjà fixés au niveau européen, par le [règlement d’exécution 2024/2690](https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj).
+
+J’ai aussi cherché une liste des logs à garder. Dans la loi et la directive, je n’en ai pas trouvé, et les décrets peuvent encore en ajouter une. Mais pour ces mêmes prestataires, le règlement d’exécution en a déjà une, au point 3.2 de son annexe. Quand c’est pertinent, les logs doivent couvrir entre autres le trafic réseau, les comptes et les droits qui changent, les accès et l’authentification, l’activité des comptes d’administration, et ce qui touche aux configurations critiques et aux sauvegardes. Il demande aussi une durée de conservation fixée à l’avance, des logs sauvegardés et protégés, et des horloges synchronisées autant que possible.
+
+Et si des données personnelles sont touchées, le RGPD s’ajoute. Pas besoin qu’elles se soient fait la malle : une suppression accidentelle, une modification ou une simple consultation par quelqu’un qui n’avait rien à faire là, ça compte aussi. Ensuite, tout dépend de ton rôle. Si c’est toi qui décides pourquoi et comment ces données sont utilisées, tu documentes la violation dans tous les cas, et tu la notifies à ton autorité, la CNIL en France, dès que possible et au plus tard 72 heures après en avoir pris connaissance (au-delà, il faut expliquer le retard), sauf si elle a peu de chances de présenter un risque pour les personnes concernées. Si le risque est élevé, tu dois en principe les prévenir elles aussi, dans les meilleurs délais. Et si tu traites ces données pour le compte d’un client, c’est lui que tu préviens, sans retard injustifié, et c’est lui qui décide de la suite avec son autorité.
 
 ## La première nuit
 
@@ -41,20 +49,20 @@ Ensuite on te demande depuis quand ça dure. Le réflexe, c’est de donner l’
 
 Et puis arrive quelqu’un du métier qui veut savoir quels clients sont touchés. Là, un taux d’erreur global ne t’aide pas du tout. 2 % d’erreurs, ça peut être tout le monde un petit peu, ou un seul client complètement à l’arrêt. Si tu ne peux pas découper par service, par région et par client, tu vas répondre « on regarde », et tu vas le répondre souvent.
 
-Pendant ce temps, l’équipe cherche ce qui a changé juste avant : un déploiement, une règle réseau, un compte, un droit. Sur AWS, par exemple, c’est la journalisation qui me dit qui a modifié une ressource récemment.
+Pendant ce temps, l’équipe cherche ce qui a changé juste avant : un déploiement, une règle réseau, un compte, un droit. Sur AWS, par exemple, c’est le journal d’audit, CloudTrail, qui me dit qui a modifié une ressource récemment.
 
 Et bien sûr, toutes ces réponses habitent à des adresses différentes. Les métriques sont chez les SRE, les journaux d’accès à la sécurité, l’historique des changements dans la CI. Du coup, au milieu de l’incident, une bonne partie du temps part dans les demandes d’accès, et le chronomètre, lui, ne fait pas de pause administrative.
 
 <figure>
-  <img src="/blog/nis2-incident-24-heures/three-deadlines-fr.svg" alt="Frise de la notification NIS 2 : alerte précoce sous 24 heures, première évaluation sous 72 heures (24 si des services de confiance sont touchés), rapport final au plus tard un mois après, avec les données de télémétrie utiles à chaque étape" width="1600" height="900" loading="lazy" />
+  <img src="/blog/nis2-incident-24-heures/three-deadlines-fr.svg" alt="Frise de la notification NIS 2 : alerte précoce sous 24 heures, première évaluation sous 72 heures (24 pour un prestataire de services de confiance dont les services sont touchés), rapport final au plus tard un mois après cette deuxième notification, ou rapport d’avancement si l’incident dure, avec les données de télémétrie utiles à chaque étape" width="1600" height="900" loading="lazy" />
   <figcaption>Les trois échéances, et ce qu’il faut savoir retrouver pour chacune.</figcaption>
 </figure>
 
 En clair, voilà ce qu’il te faut sous la main à chaque étape :
 
-- **Pour l’alerte précoce** : l’heure de détection, de quoi trancher entre la panne et l’attaque, et les services touchés.
-- **Pour la première évaluation** : le début probable, l’ampleur et la gravité, et les accès et les changements de la période.
-- **Pour le rapport final** : la cause probable, une chronologie avec ses preuves, et les mesures prises.
+- **Pour l’alerte précoce** : l’heure de détection, de quoi dire si tu soupçonnes un acte illicite ou malveillant, les services touchés, et de quoi dire si ça peut déborder hors de France.
+- **Pour la première évaluation** : ce qui a changé depuis l’alerte, le début probable, l’ampleur, la gravité et l’impact, les accès et les changements de la période, et les indicateurs de compromission si tu en as.
+- **Pour le rapport final** : la description détaillée, la gravité et l’impact, le type de menace ou la cause probable, une chronologie avec ses preuves, les mesures prises et en cours, et les effets hors de France s’il y en a.
 
 ## Ce que j’irais vérifier dans ta stack
 
@@ -69,7 +77,7 @@ Je regarderais aussi les horloges. C’est bête, et ça se vérifie en dix minu
 
 Après, il y a la question des identités. Un compte de service partagé par quatre équipes supprime une ressource : ton journal est parfaitement exact, il te donne le nom du coupable, et le coupable s’appelle « service-prod ». Tu n’es pas beaucoup plus avancé.
 
-Un sujet auquel on pense moins, c’est l’échantillonnage. On garde souvent 100 % des erreurs et une petite part du reste, histoire de maîtriser la facture, et ça se défend. Par contre, un compte détourné fait surtout des requêtes qui réussissent, donc il a toutes les chances de tomber dans la part que tu n’as pas gardée. À [France Travail](/blog/france-travail-traces-compte-detourne/), les attaquants avaient usurpé des comptes de conseillers, et la CNIL a jugé la journalisation insuffisante pour détecter les comportements anormaux.
+Un sujet auquel on pense moins, c’est l’échantillonnage. On garde souvent 100 % des erreurs et une petite part du reste, histoire de maîtriser la facture, et ça se défend. Par contre, un compte détourné fait surtout des requêtes qui réussissent, donc ce sont justement ses requêtes que tu risques de ne pas avoir gardées. À [France Travail](/blog/france-travail-traces-compte-detourne/), les attaquants avaient usurpé des comptes de conseillers Cap emploi, un réseau partenaire, et la CNIL a jugé la journalisation insuffisante pour détecter les comportements anormaux.
 
 Et je finirais par l’accès pendant la crise. Est-ce que ta plateforme d’observabilité s’appuie sur le même annuaire que la production ? Si oui, le jour où l’annuaire tombe, tes dashboards sont intacts, magnifiques, et enfermés à double tour.
 

@@ -18,7 +18,7 @@ seoDescription: "Six contrôles mécaniques, trois dimensions non évaluables : 
 keywords: ["agent SRE", "évaluation", "réponse à incident", "OpenSRE"]
 ---
 
-Le 21 octobre, mon agent d’investigation a terminé son bilan quotidien. 21 appels d’outils, dans le budget, avec des références vers ses observations, bref, un élève modèle. Je lance l’évaluation, et il sort six contrôles sur six. J’aurais pu prendre une capture d’écran et aller me vanter sur LinkedIn.
+Le 21 octobre 2026, mon agent d’investigation a terminé son bilan quotidien. 21 appels d’outils, dans le budget, avec des références vers ses observations, bref, un élève modèle. Je lance l’évaluation, et il sort six contrôles sur six. J’aurais pu prendre une capture d’écran et aller me vanter sur LinkedIn.
 
 Mais juste en dessous, il y a trois lignes marquées « not evaluable » : est-ce qu’il a regardé au bon endroit, est-ce que son diagnostic est bon, et est-ce que l’application est revenue à la normale. En gros, tout ce qui m’intéresse. Donc aujourd’hui on va parler d’évaluation d’agents SRE : ce qu’on arrive à mesurer avec un simple script, et comment on s’approche de la question qui fâche, à savoir si l’agent a raison.
 
@@ -61,7 +61,7 @@ Tant qu’on en est là, aucun diagnostic ne déclenche tout seul une correction
 
 ## La suite : lui faire passer un vrai examen
 
-Pour pouvoir noter le diagnostic, il me faut des incidents dont je connais déjà la réponse. J’ai prévu 32 cas, 24 pour régler l’agent et 8 que je garde sous clé, avec à chaque fois une cause validée sans lui. Le plus délicat, ce sera de ne rien laisser traîner qui date d’après l’incident dans ce qu’on lui donne à lire. Sinon, on lui glisse le corrigé avec le sujet, et il aura 20 sur 20 sans avoir rien compris.
+Pour pouvoir noter le diagnostic, il me faut des incidents dont je connais déjà la réponse. J’ai prévu 32 cas, 24 pour régler l’agent et 8 que je garde sous clé, avec à chaque fois une cause validée sans lui. Le plus délicat, ce sera de ne rien laisser traîner qui date d’après l’incident dans ce qu’on lui donne à lire, y compris un ticket complété après coup. Sinon, on lui glisse le corrigé avec le sujet, et il aura 20 sur 20 sans avoir rien compris.
 
 <figure>
   <img src="/blog/evaluer-agent-incident/scene.webp" alt="Un petit robot vert sourit derrière un pupitre et brandit une copie marquée 20/20 en rouge. Le corrigé jaune, marqué de coches vertes, dépasse de la copie." width="1280" height="720" loading="lazy" decoding="async" />
