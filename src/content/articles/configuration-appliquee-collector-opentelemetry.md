@@ -60,7 +60,7 @@ Et quand je n’ai pas de preuve, je laisse l’état en attente. Un écran qui 
 
 ## Le jour où le Collector te dit non
 
-Le 23 décembre, j’ai rejoué tout le parcours sur une installation neuve, avec deux vrais Collectors et le Supervisor 0.165.0. J’ai envoyé une configuration impeccable sur le papier, mais qui explose au démarrage, histoire de voir comment tout ce petit monde réagit. Et là, chapeau au retour arrière : la nouvelle version est refusée, la précédente reprend sa place, et elle tournait encore après un redémarrage.
+Le 23 décembre, j’ai rejoué tout le parcours sur une installation neuve, avec deux vrais Collectors et le Supervisor 0.165.0. J’ai envoyé une configuration impeccable sur le papier, mais qui explose au démarrage, histoire de voir comment tout ce petit monde réagit. Et là, chapeau au retour arrière : la nouvelle version est refusée, la précédente reprend sa place, et elle tournait encore après un redémarrage. C’est mon essai, pas une garantie : le statut « échec » dit que ta version n’est pas passée, pas que l’ancienne tourne. Regarde la configuration effective et l’état de santé avant de souffler.
 
 Ensuite j’ai voulu savoir pourquoi ça avait échoué, et c’est une autre histoire. Le Supervisor répond « Agent exited unexpectedly with exit code 1 while applying configuration ». En gros, ça n’a pas marché parce que ça n’a pas marché. L’adresse d’écoute fautive n’est pas dans ce message, et une fois le retour arrière passé, je l’ai cherchée dans l’état du Collector, dans son fichier de log et dans les journaux du conteneur, sans jamais la retrouver.
 
@@ -72,7 +72,7 @@ Imagine que tu demandes un changement à 14 h 05 et que l’inventaire affiche e
 
 C’est pour ça que je veux voir l’heure de la réponse juste à côté de la version, et que je commence toujours par elle. Si la réponse est plus récente que ma demande et qu’elle dit que c’est appliqué, je passe à la machine suivante. Si elle est plus ancienne, j’attends un peu, et si ça dure, je vais regarder du côté de la connexion.
 
-Quand le Collector a échoué et qu’il est revenu à sa version précédente, je me retiens de renvoyer la même chose en espérant un miracle, et je cherche d’abord la cause. Et il y a le cas le plus agaçant, celui où la configuration a bien été appliquée, puis a changé toute seule. Enfin, toute seule... En général, il y a quelqu’un ou quelque chose derrière, et là je pars à sa recherche.
+Quand le Collector a échoué, je vérifie d’abord qu’il est bien revenu à sa version précédente. Ensuite je me retiens de renvoyer la même chose en espérant un miracle, et je cherche la cause. Et il y a le cas le plus agaçant, celui où la configuration a bien été appliquée, puis a changé toute seule. Enfin, toute seule... En général, il y a quelqu’un ou quelque chose derrière, et là je pars à sa recherche.
 
 À mon avis, c’est à ça que sert une interface de fleet management. OpAMP apporte le courrier, et l’écran doit t’éviter d’ouvrir toutes les enveloppes en pleine nuit pour trouver celle qui te concerne.
 

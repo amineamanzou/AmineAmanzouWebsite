@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
   <title id="title">Trois échéances</title>
-  <desc id="desc">24 heures : alerte précoce. 72 heures : première évaluation. Ce sont des maximums. Au plus un mois après la deuxième notification : rapport final, ou rapport d’avancement si l’incident est toujours en cours, puis rapport final dans le mois qui suit son traitement.</desc>
+  <desc id="desc">24 heures : alerte précoce. 72 heures : première évaluation. Ce sont des maximums. Si des services de confiance sont touchés, la première évaluation est due sous 24 heures. Au plus un mois après la deuxième notification : rapport final, ou rapport d’avancement si l’incident est toujours en cours, puis rapport final dans le mois qui suit son traitement.</desc>
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
@@ -25,6 +25,7 @@
   <text x="800" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Début probable</text>
   <text x="800" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Ampleur et gravité</text>
   <text x="800" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Accès et changements</text>
+  <text x="800" y="692" fill="#b01f1f" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">24 h si services de confiance</text>
   <circle cx="1290" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
   <text x="1290" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">+ 1 mois</text>
   <rect x="1075" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>

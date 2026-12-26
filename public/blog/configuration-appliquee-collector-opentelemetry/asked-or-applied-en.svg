@@ -34,8 +34,8 @@
   <text x="617" y="662" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">has changed since</text>
   <rect x="814.0" y="520" width="340" height="56" rx="28" fill="#e22b2b"/>
   <text x="984" y="557" fill="#fff" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Failed</text>
-  <text x="984" y="625" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">refused, the previous</text>
-  <text x="984" y="662" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">version is back</text>
+  <text x="984" y="625" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">refused: check</text>
+  <text x="984" y="662" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">what is running</text>
   <rect x="1181.0" y="520" width="340" height="56" rx="28" fill="#8a8377"/>
   <text x="1351" y="557" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Pending</text>
   <text x="1351" y="625" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">still waiting</text>
