@@ -50,6 +50,12 @@ Et bien sûr, toutes ces réponses habitent à des adresses différentes. Les m�
   <figcaption>Les trois échéances, et ce qu’il faut savoir retrouver pour chacune.</figcaption>
 </figure>
 
+En clair, voilà ce qu’il te faut sous la main à chaque étape :
+
+- **Pour l’alerte précoce** : l’heure de détection, de quoi trancher entre la panne et l’attaque, et les services touchés.
+- **Pour la première évaluation** : le début probable, l’ampleur et la gravité, et les accès et les changements de la période.
+- **Pour le rapport final** : la cause probable, une chronologie avec ses preuves, et les mesures prises.
+
 ## Ce que j’irais vérifier dans ta stack
 
 En premier, la durée de conservation. Si tes logs applicatifs vivent sept jours et que tu découvres l’intrusion au bout de trois semaines, ton rapport final va tenir sur un post-it.
