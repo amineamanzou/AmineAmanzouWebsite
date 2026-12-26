@@ -49,7 +49,7 @@ Il y a aussi des choses que je ne veux pas voir partir toutes seules. Typiquemen
 Et puis il y a le coup du message perdu. Un agent qui n’a pas reçu de réponse va réessayer, c’est dans sa nature, il est têtu. J’ai donc fait en sorte que répéter une demande dont la réponse s’est perdue n’envoie rien de plus. Au fond, c’est le même souci que le « Unknown » de Resolve AI, vu depuis l’autre bout du tuyau.
 
 <figure>
-  <img src="/blog/agent-sre-ecriture-production/who-decides-fr.svg" alt="Schéma en trois niveaux : l’agent lit et essaie si la personne l’a autorisé, il publie et déploie avec les droits d’une personne et les approbations de l’équipe, il prépare seulement les changements d’accès qu’une personne confirme" loading="lazy" />
+  <img src="/blog/agent-sre-ecriture-production/who-decides-fr.svg" alt="Schéma en trois niveaux : l’agent lit et essaie si la personne l’a autorisé, il publie et déploie avec les droits d’une personne et les approbations de l’équipe, il prépare seulement les changements d’accès qu’une personne confirme" width="1600" height="900" loading="lazy" />
   <figcaption>Plus l’action engage l’équipe, plus une personne intervient.</figcaption>
 </figure>
 

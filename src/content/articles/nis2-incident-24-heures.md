@@ -27,9 +27,11 @@ Je laisse l’analyse juridique à ceux dont c’est le métier. Moi, ce qui m�
 
 [La directive](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) décrit une notification en trois temps, que [la loi française reprend](https://www.lexing.law/avocats/loi-de-transposition-nis-2-adoptee-les-prochaines-etapes/2026/12/15/) pour les incidents importants. Le chronomètre démarre quand tu as connaissance de l’incident, donc en général au pire moment.
 
-À 24 heures, on te demande une alerte précoce : est-ce que ça sent l’acte malveillant, et est-ce que ça peut déborder chez les voisins européens ? À 72 heures, c’est déjà plus sérieux, il faut une première évaluation avec la gravité, l’impact et les indicateurs de compromission si tu en as trouvé. Et un mois après cette deuxième notification, tu rends le rapport final, avec la description, la cause probable et les mesures prises. Si l’incident joue encore les prolongations à cette date, tu envoies un rapport d’avancement, et le rapport final viendra après.
+Sous 24 heures, on te demande une alerte précoce : est-ce que ça sent l’acte malveillant, et est-ce que ça peut déborder chez les voisins européens ? Sous 72 heures, c’est déjà plus sérieux, il faut une première évaluation avec la gravité, l’impact et les indicateurs de compromission si tu en as trouvé. Et au plus tard un mois après cette deuxième notification, tu rends le rapport final, avec la description, la cause probable et les mesures prises. Si l’incident joue encore les prolongations à cette date, tu envoies un rapport d’avancement, et le rapport final est attendu dans le mois qui suit le traitement de l’incident.
 
-Environ 15 000 entités sont concernées, dans 18 secteurs. Après, il reste des décrets à venir pour préciser la procédure et les critères de gravité, donc regarde où ils en sont avant de graver un processus dans le marbre. J’ai aussi cherché une liste des logs à garder dans ces textes, et je n’en ai pas trouvé, mais les décrets peuvent encore en ajouter une. Et si des données personnelles se sont fait la malle, il y a une déclaration à faire à la CNIL en plus.
+Et 24 et 72 heures, ce sont des limites, pas des rendez-vous. La directive demande les deux « sans retard injustifié », donc si tu sais au bout de trois heures, tu n’attends pas la vingt-troisième.
+
+Environ 15 000 entités sont concernées, dans 18 secteurs. Après, il reste des décrets à venir pour préciser la procédure et les critères de gravité, donc regarde où ils en sont avant de graver un processus dans le marbre. J’ai aussi cherché une liste des logs à garder dans ces textes, et je n’en ai pas trouvé, mais les décrets peuvent encore en ajouter une. Et si des données personnelles se sont fait la malle, le RGPD s’ajoute : tu documentes la violation dans tous les cas, et tu la notifies à la CNIL, sauf si elle a peu de chances de présenter un risque pour les personnes concernées.
 
 ## La première nuit
 
@@ -44,7 +46,7 @@ Pendant ce temps, l’équipe cherche ce qui a changé juste avant : un déploie
 Et bien sûr, toutes ces réponses habitent à des adresses différentes. Les métriques sont chez les SRE, les journaux d’accès à la sécurité, l’historique des changements dans la CI. Du coup, au milieu de l’incident, une bonne partie du temps part dans les demandes d’accès, et le chronomètre, lui, ne fait pas de pause administrative.
 
 <figure>
-  <img src="/blog/nis2-incident-24-heures/three-deadlines-fr.svg" alt="Frise de la notification NIS 2 : alerte précoce sous 24 heures, première évaluation sous 72 heures, rapport final un mois plus tard, avec les données de télémétrie utiles à chaque étape" loading="lazy" />
+  <img src="/blog/nis2-incident-24-heures/three-deadlines-fr.svg" alt="Frise de la notification NIS 2 : alerte précoce sous 24 heures, première évaluation sous 72 heures, rapport final un mois plus tard, avec les données de télémétrie utiles à chaque étape" width="1600" height="900" loading="lazy" />
   <figcaption>Les trois échéances, et ce qu’il faut savoir retrouver pour chacune.</figcaption>
 </figure>
 

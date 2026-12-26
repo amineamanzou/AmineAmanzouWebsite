@@ -47,7 +47,7 @@ Mais pour savoir si un diagnostic est juste, il faut connaître la vraie cause, 
 Même chose pour la note globale, j’ai préféré m’en passer. Si tu fais la moyenne de six verts et de trois points d’interrogation, tu obtiens un très joli score, et les trois points d’interrogation passent sous le tapis. Or c’est justement là que je veux qu’on regarde.
 
 <figure>
-  <img src="/blog/evaluer-agent-incident/what-is-proven-fr.svg" alt="Schéma en deux colonnes : à gauche six contrôles mécaniques validés, à droite trois dimensions non évaluables, le périmètre, la qualité du diagnostic et la reprise de l’application" loading="lazy" />
+  <img src="/blog/evaluer-agent-incident/what-is-proven-fr.svg" alt="Schéma en deux colonnes : à gauche six contrôles mécaniques validés, à droite trois dimensions non évaluables, le périmètre, la qualité du diagnostic et la reprise de l’application" width="1600" height="900" loading="lazy" />
   <figcaption>Six contrôles validés par le code, et trois questions qui attendent leur réponse.</figcaption>
 </figure>
 
