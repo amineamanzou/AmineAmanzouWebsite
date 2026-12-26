@@ -50,6 +50,12 @@ And of course, all these answers live at different addresses. Metrics are with t
   <figcaption>The three deadlines, and what you must be able to retrieve for each.</figcaption>
 </figure>
 
+In plain terms, here is what you need at hand at each stage:
+
+- **For the early warning**: the time of detection, something to tell an outage from an attack, and the services affected.
+- **For the first assessment**: the probable start, the extent and severity, and the access and changes over that period.
+- **For the final report**: the probable cause, a timeline with its evidence, and the measures taken.
+
 ## What I would go and check in your stack
 
 First, retention. If your application logs live for seven days and you discover the intrusion after three weeks, your final report will fit on a sticky note.
