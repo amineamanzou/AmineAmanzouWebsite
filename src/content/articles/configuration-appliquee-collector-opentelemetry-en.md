@@ -47,12 +47,14 @@ Even with the maths fixed, there is one case where that comparison cannot work. 
 
 So I had to think about it differently. When you review a configuration by hand, you do not count the bytes, you look for everything you asked for. That is what I do now: once the Collector reports that it applied my version, I check that I can find every component, and that every pipeline has its receivers, its exporters and its processors, with the processors in the right order. If everything is there, I keep that document as my reference photo, and whatever moves compared with the photo is drift.
 
+That check has a limit, and I would rather say it: it looks at presence and order, not at every value. If an exporter comes back with a different address in the very first document, it goes into the photo with the rest. My server counts it as a rewritten value, but it does not call it drift. So for an address or a limit that really matters, open the effective configuration and read it before you trust the green.
+
 There are two subtleties, though. When the Collector changes version, I take a new photo, since its default values may have moved along with it. And some values are rewritten at every start, typically a process number or a local port, so I ignore them unless I was the one who set them.
 
 And when I have no evidence, I leave the state as pending. A screen that admits it does not know, I can live with. A screen that shows green out of politeness, much less.
 
 <figure>
-  <img src="/blog/configuration-appliquee-collector-opentelemetry/asked-or-applied-en.svg" alt="Diagram: the requested configuration goes to the Collector, which returns a status and its effective configuration; depending on the answer, the state is applied, drifted, failed or pending" loading="lazy" />
+  <img src="/blog/configuration-appliquee-collector-opentelemetry/asked-or-applied-en.svg" alt="Diagram: the requested configuration goes to the Collector, which returns a status and its effective configuration; depending on the answer, the state is applied, drifted, failed or pending" width="1600" height="900" loading="lazy" />
   <figcaption>Four possible states, depending on what the Collector answered.</figcaption>
 </figure>
 

@@ -11,7 +11,7 @@
   <text x="80" y="112" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="46" font-weight="800" text-anchor="start">Qui décide, selon l’action</text>
   <text x="80" y="160" fill="#cfc8ba" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start">Trois niveaux dans mon projet de gestion de flotte.</text>
   <rect x="80" y="215" width="470" height="150" rx="20" fill="#2faa67"/>
-  <text x="315.0" y="302.24" fill="#fff" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Lire et essayer</text>
+  <text x="315.0" y="302.24" fill="#111" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Lire et essayer</text>
   <path d="M570 290H660" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
   <path d="M656 270L690 290L656 310Z" fill="#ffd447"/>
   <rect x="710" y="215" width="810" height="150" rx="20" fill="#f4efe5"/>
