@@ -34,7 +34,7 @@ const articleSchema = z
     seoTitle: z.string().optional(),
     seoDescription: z.string().optional(),
     keywords: z.array(z.string()).min(1),
-    proofLevel: z.enum(["documentation", "lab", "experience", "hypothesis"]),
+    proofLevel: z.enum(["documentation", "lab", "experience", "hypothesis"]).optional(),
   })
   .superRefine((article, context) => {
     if (article.modifiedAt && article.modifiedAt < article.publishedAt) {
