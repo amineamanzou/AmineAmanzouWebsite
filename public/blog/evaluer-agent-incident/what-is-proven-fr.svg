@@ -20,7 +20,7 @@
   <text x="602" y="370" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Budget respecté</text>
   <circle cx="148" cy="490" r="28" fill="#2faa67"/>
   <path d="M135 491l9 10 18-20" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="192" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Contexte et preuves</text>
+  <text x="192" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Contexte, observation</text>
   <circle cx="558" cy="490" r="28" fill="#2faa67"/>
   <path d="M545 491l9 10 18-20" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="602" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Citations existantes</text>
