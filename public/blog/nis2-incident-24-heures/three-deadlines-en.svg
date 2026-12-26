@@ -27,12 +27,12 @@
   <text x="800" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Accesses and changes</text>
   <text x="800" y="692" fill="#b01f1f" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">24 h if trust services</text>
   <circle cx="1290" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
-  <text x="1290" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">+ 1 month</text>
+  <text x="1290" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">≤ 1 month</text>
   <rect x="1075" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>
   <text x="1290" y="420" fill="#e22b2b" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Final report</text>
   <text x="1290" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Likely cause</text>
   <text x="1290" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Proven timeline</text>
   <text x="1290" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Measures taken</text>
-  <text x="800" y="782" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">24 h and 72 h are upper limits. The month runs from the second notification.</text>
+  <text x="800" y="782" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">These are upper limits. The month runs from the second notification.</text>
   <text x="800" y="828" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Still ongoing by then? Progress report, then the final one within a month of handling.</text>
 </svg>

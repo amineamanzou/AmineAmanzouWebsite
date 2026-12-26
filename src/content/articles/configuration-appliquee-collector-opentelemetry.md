@@ -80,4 +80,4 @@ Quand le Collector a échoué, je vérifie d’abord qu’il est bien revenu à 
 
 Il reste une vérification, et on l’oublie facilement quand tout est vert : est-ce que les données arrivent ? Un Collector peut tourner avec exactement la bonne configuration, pendant que la destination refuse tout ce qu’il envoie et que sa file d’attente gonfle tranquillement. Donc je termine toujours côté backend, pour voir si les signaux sont bien là.
 
-Si tu veux tester ton propre outil, j’ai un petit exercice pour toi. Envoie-lui une configuration valide, avec un receiver qui écoute sur une adresse que la machine n’a pas, et regarde ce qu’il affiche. Ensuite, demande-lui pourquoi ça a échoué. S’il te sort l’adresse en cause, garde-le précieusement.
+Si tu veux tester ton propre outil, j’ai un petit exercice pour toi. Sur un seul Collector de test, jamais sur la production, parce que rien ne garantit que ton outil revienne en arrière, envoie-lui une configuration valide sur le papier, avec un receiver qui écoute sur une adresse que la machine n’a pas, et regarde ce qu’il affiche. Ensuite, demande-lui pourquoi ça a échoué. S’il te sort l’adresse en cause, garde-le précieusement.

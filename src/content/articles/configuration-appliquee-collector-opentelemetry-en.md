@@ -80,4 +80,4 @@ In my view, that is what a fleet management interface is for. OpAMP brings the m
 
 There is one check left, and it is easy to forget when everything is green: is the data arriving? A Collector can run with exactly the right configuration while the destination rejects everything it sends and its queue quietly swells. So I always finish on the backend side, to see whether the signals are really there.
 
-If you want to test your own tool, I have a little exercise for you. Send it a valid configuration, with a receiver listening on an address the machine does not have, and look at what it shows. Then ask it why it failed. If it comes up with the faulty address, hold on to it.
+If you want to test your own tool, I have a little exercise for you. On a single test Collector, never on production, since nothing guarantees that your tool rolls back, send it a configuration that is valid on paper, with a receiver listening on an address the machine does not have, and look at what it shows. Then ask it why it failed. If it comes up with the faulty address, hold on to it.
