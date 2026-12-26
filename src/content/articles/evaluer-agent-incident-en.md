@@ -47,7 +47,7 @@ But to know whether a diagnosis is right, you need to know the real cause, and i
 Same thing for the overall score, I chose to do without. If you average six greens and three question marks, you get a very pretty score, and the three question marks get swept under the carpet. And that is exactly where I want people to look.
 
 <figure>
-  <img src="/blog/evaluer-agent-incident/what-is-proven-en.svg" alt="Two-column diagram: on the left six mechanical checks that passed, on the right three dimensions that cannot be evaluated, the scope, the quality of the diagnosis and the application’s recovery" loading="lazy" />
+  <img src="/blog/evaluer-agent-incident/what-is-proven-en.svg" alt="Two-column diagram: on the left six mechanical checks that passed, on the right three dimensions that cannot be evaluated, the scope, the quality of the diagnosis and the application’s recovery" width="1600" height="900" loading="lazy" />
   <figcaption>Six checks validated by code, and three questions still waiting for their answer.</figcaption>
 </figure>
 

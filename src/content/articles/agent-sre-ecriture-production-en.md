@@ -49,7 +49,7 @@ There are also things I do not want to see go off on their own. Typically, as so
 And then there is the case of the lost message. An agent that got no answer will try again, it is in its nature, it is stubborn. So I made sure that repeating a request whose answer got lost sends nothing more. Deep down it is the same problem as Resolve AI’s "Unknown", seen from the other end of the pipe.
 
 <figure>
-  <img src="/blog/agent-sre-ecriture-production/who-decides-en.svg" alt="Three-level diagram: the agent reads and tries if the person allowed it, it publishes and deploys with a person’s rights and the team’s approvals, and it only prepares access changes that a person confirms" loading="lazy" />
+  <img src="/blog/agent-sre-ecriture-production/who-decides-en.svg" alt="Three-level diagram: the agent reads and tries if the person allowed it, it publishes and deploys with a person’s rights and the team’s approvals, and it only prepares access changes that a person confirms" width="1600" height="900" loading="lazy" />
   <figcaption>The more an action commits the team, the more a person steps in.</figcaption>
 </figure>
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
   <title id="title">Three deadlines</title>
-  <desc id="desc">24 hours: early warning. 72 hours: initial assessment. One month later: final report.</desc>
+  <desc id="desc">24 hours: early warning. 72 hours: initial assessment. Both are upper limits. At most one month after the second notification: final report, or a progress report if the incident is still ongoing, then the final report within one month of handling it.</desc>
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
@@ -12,14 +12,14 @@
   <text x="80" y="160" fill="#cfc8ba" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start">Notification of a significant incident, under the NIS 2 directive.</text>
   <path d="M120 290H1480" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
   <circle cx="310" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
-  <text x="310" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">24 h</text>
+  <text x="310" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">≤ 24 h</text>
   <rect x="95" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>
   <text x="310" y="420" fill="#e22b2b" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Early warning</text>
   <text x="310" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Time of detection</text>
   <text x="310" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Outage or attack?</text>
   <text x="310" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Services affected</text>
   <circle cx="800" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
-  <text x="800" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">72 h</text>
+  <text x="800" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">≤ 72 h</text>
   <rect x="585" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>
   <text x="800" y="420" fill="#e22b2b" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Initial assessment</text>
   <text x="800" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Likely start</text>
@@ -32,5 +32,6 @@
   <text x="1290" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Likely cause</text>
   <text x="1290" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Proven timeline</text>
   <text x="1290" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Measures taken</text>
-  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">The final month runs from the 72-hour notification.</text>
+  <text x="800" y="782" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">24 h and 72 h are upper limits. The month runs from the second notification.</text>
+  <text x="800" y="828" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Still ongoing by then? Progress report, then the final one within a month of handling.</text>
 </svg>

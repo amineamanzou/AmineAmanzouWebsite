@@ -47,12 +47,14 @@ Après, même avec le bon calcul, il reste un cas où cette comparaison ne peut 
 
 Il a donc fallu raisonner autrement. Quand on relit une configuration à la main, on ne compte pas les octets, on regarde si tout ce qu’on a demandé est bien là. C’est ce que je fais maintenant : une fois que le Collector annonce avoir appliqué ma version, je vérifie que je retrouve chaque composant, et que chaque pipeline a ses receivers, ses exporters et ses processors, dans le bon ordre pour ces derniers. Si le compte est bon, je prends ce document comme photo de référence, et tout ce qui bouge ensuite par rapport à la photo, c’est du drift.
 
+Ce contrôle a une limite, autant la dire : il regarde la présence et l’ordre, pas chaque valeur. Si un exporter revient avec une autre adresse dès le premier document, elle part dans la photo avec le reste. Mon serveur la compte comme une valeur réécrite, mais il ne parle pas de drift. Donc pour une adresse ou une limite qui compte vraiment, ouvre la configuration effective et lis-la avant de faire confiance au vert.
+
 Il y a quand même deux subtilités. Quand le Collector change de version, je refais la photo, puisque ses valeurs par défaut ont pu bouger avec. Et certaines valeurs sont réécrites à chaque démarrage, typiquement un numéro de processus ou un port local, donc je les ignore, sauf si c’est moi qui les ai fixées.
 
 Et quand je n’ai pas de preuve, je laisse l’état en attente. Un écran qui avoue qu’il ne sait pas, à la rigueur, ça me va. Un écran qui affiche du vert pour être poli, beaucoup moins.
 
 <figure>
-  <img src="/blog/configuration-appliquee-collector-opentelemetry/asked-or-applied-fr.svg" alt="Schéma : la configuration demandée part vers le Collector, qui renvoie un statut et sa configuration effective ; selon la réponse, l’état est appliqué, en dérive, en échec ou en attente" loading="lazy" />
+  <img src="/blog/configuration-appliquee-collector-opentelemetry/asked-or-applied-fr.svg" alt="Schéma : la configuration demandée part vers le Collector, qui renvoie un statut et sa configuration effective ; selon la réponse, l’état est appliqué, en dérive, en échec ou en attente" width="1600" height="900" loading="lazy" />
   <figcaption>Quatre états possibles, selon ce que le Collector a répondu.</figcaption>
 </figure>
 
