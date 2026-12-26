@@ -40,5 +40,6 @@
   <text x="1351" y="557" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Pending</text>
   <text x="1351" y="625" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">still waiting</text>
   <text x="1351" y="662" fill="#f4efe5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle">for its answer</text>
-  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Read it with the time and fingerprint of the answer, against those of the request.</text>
+  <text x="800" y="784" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Read it with the time and fingerprint of the answer, against those of the request.</text>
+  <text x="800" y="832" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle">If the fingerprint depends on content alone, an old success can arrive late.</text>
 </svg>
