@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
   <title id="title">Trois échéances</title>
-  <desc id="desc">24 heures : alerte précoce. 72 heures : première évaluation. Un mois plus tard : rapport final.</desc>
+  <desc id="desc">24 heures : alerte précoce. 72 heures : première évaluation. Ce sont des maximums. Au plus un mois après la deuxième notification : rapport final, ou rapport d’avancement si l’incident est toujours en cours, puis rapport final dans le mois qui suit son traitement.</desc>
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
@@ -12,14 +12,14 @@
   <text x="80" y="160" fill="#cfc8ba" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="600" text-anchor="start">Notification d’un incident important, selon la directive NIS 2.</text>
   <path d="M120 290H1480" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
   <circle cx="310" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
-  <text x="310" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">24 h</text>
+  <text x="310" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">≤ 24 h</text>
   <rect x="95" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>
   <text x="310" y="420" fill="#e22b2b" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Alerte précoce</text>
   <text x="310" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Heure de détection</text>
   <text x="310" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Panne ou attaque ?</text>
   <text x="310" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Services touchés</text>
   <circle cx="800" cy="290" r="22" fill="#e22b2b" stroke="#f4efe5" stroke-width="6"/>
-  <text x="800" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">72 h</text>
+  <text x="800" y="250" fill="#f4efe5" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="800" text-anchor="middle">≤ 72 h</text>
   <rect x="585" y="350" width="430" height="370" rx="22" fill="#f4efe5"/>
   <text x="800" y="420" fill="#e22b2b" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="800" text-anchor="middle">Première évaluation</text>
   <text x="800" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Début probable</text>
@@ -32,5 +32,6 @@
   <text x="1290" y="500" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Cause probable</text>
   <text x="1290" y="568" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Chronologie prouvée</text>
   <text x="1290" y="636" fill="#111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Mesures prises</text>
-  <text x="800" y="832" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="28" font-weight="800" text-anchor="middle">Le dernier mois se compte à partir de la notification des 72 heures.</text>
+  <text x="800" y="782" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">24 h et 72 h sont des maximums. Le mois part de la deuxième notification.</text>
+  <text x="800" y="828" fill="#ffd447" font-family="Space Grotesk, Arial, sans-serif" font-size="25" font-weight="800" text-anchor="middle">Toujours en cours ? Rapport d’avancement, puis rapport final dans le mois suivant le traitement.</text>
 </svg>
