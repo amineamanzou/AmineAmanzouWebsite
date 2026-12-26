@@ -60,7 +60,7 @@ And when I have no evidence, I leave the state as pending. A screen that admits 
 
 ## The day the Collector says no
 
-On 23 December, I replayed the whole path on a fresh installation, with two real Collectors and Supervisor 0.165.0. I sent a configuration that looks impeccable on paper but blows up at startup, just to see how they would all react. And hats off to the rollback: the new version is refused, the previous one takes its place back, and it was still running after a restart.
+On 23 December, I replayed the whole path on a fresh installation, with two real Collectors and Supervisor 0.165.0. I sent a configuration that looks impeccable on paper but blows up at startup, just to see how they would all react. And hats off to the rollback: the new version is refused, the previous one takes its place back, and it was still running after a restart. That is my test, not a guarantee: a "failed" status says your version did not go through, not that the old one is running. Look at the effective configuration and the health status before you breathe out.
 
 Then I wanted to know why it had failed, and that is another story. The Supervisor answers "Agent exited unexpectedly with exit code 1 while applying configuration". In other words, it did not work because it did not work. The faulty listen address is not in that message, and once the rollback was done I looked for it in the Collector’s state, in its log file and in the container logs, and never found it.
 
@@ -72,7 +72,7 @@ Imagine you ask for a change at 14:05 and the inventory still shows the old vers
 
 That is why I want to see the time of the answer right next to the version, and why I always start with it. If the answer is more recent than my request and says it was applied, I move on to the next machine. If it is older, I wait a little, and if that drags on, I go and look at the connection.
 
-When the Collector failed and went back to its previous version, I resist sending the same thing again and hoping for a miracle, and I look for the cause first. And then there is the most annoying case, the one where the configuration was applied and then changed all by itself. Well, by itself... There is usually someone or something behind it, and off I go looking for them.
+When the Collector failed, I first check that it really went back to its previous version. Then I resist sending the same thing again and hoping for a miracle, and I look for the cause. And then there is the most annoying case, the one where the configuration was applied and then changed all by itself. Well, by itself... There is usually someone or something behind it, and off I go looking for them.
 
 In my view, that is what a fleet management interface is for. OpAMP brings the mail, and the screen should save you from opening every envelope in the middle of the night to find the one that concerns you.
 
@@ -80,4 +80,4 @@ In my view, that is what a fleet management interface is for. OpAMP brings the m
 
 There is one check left, and it is easy to forget when everything is green: is the data arriving? A Collector can run with exactly the right configuration while the destination rejects everything it sends and its queue quietly swells. So I always finish on the backend side, to see whether the signals are really there.
 
-If you want to test your own tool, I have a little exercise for you. Send it a valid configuration, with a receiver listening on an address the machine does not have, and look at what it shows. Then ask it why it failed. If it comes up with the faulty address, hold on to it.
+If you want to test your own tool, I have a little exercise for you. On a single test Collector, never on production, since nothing guarantees that your tool rolls back, send it a configuration that is valid on paper, with a receiver listening on an address the machine does not have, and look at what it shows. Then ask it why it failed. If it comes up with the faulty address, hold on to it.
