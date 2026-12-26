@@ -25,13 +25,13 @@ I leave the legal analysis to the people who do that for a living. What interest
 
 ## Three appointments with ANSSI
 
-[The directive](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) describes a notification in three stages, which [the French law takes up](https://www.lexing.law/avocats/loi-de-transposition-nis-2-adoptee-les-prochaines-etapes/2026/12/15/) for significant incidents. The stopwatch starts when you become aware of the incident, so usually at the worst possible time.
+[The directive](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) describes a notification in three stages, which [article 19 of the French law takes up](https://www.senat.fr/leg/tas26-045.html) for significant incidents. The stopwatch starts when you become aware of the incident, so usually at the worst possible time.
 
 Within 24 hours, you are asked for an early warning: does it smell malicious, and could it spill over to our European neighbours? Within 72 hours it gets more serious, with a first assessment covering severity, impact and indicators of compromise if you found any. And no later than one month after that second notification, you hand in the final report, with the description, the probable cause and the measures taken. If the incident is still in extra time by then, you send a progress report, and the final one is due within one month of the incident being handled.
 
-And 24 and 72 hours are limits, not appointments. The directive asks for both "without undue delay", so if you know after three hours, you do not wait for the twenty-third.
+And 24 and 72 hours are limits, not appointments. The law asks for both "without undue delay", so if you know after three hours, you do not wait for the twenty-third. And if you are a trust service provider (electronic signatures, certificates, timestamps) and the incident affects those services, the second notification is due within 24 hours too, not 72.
 
-Around 15,000 entities are concerned, across 18 sectors. Decrees are still to come to spell out the procedure and the severity criteria, so check where they stand before you carve a process in stone. I also looked for a list of logs to keep in these texts and did not find one, but the decrees may still add one. And if personal data has gone walkabout, the GDPR comes on top of that: you document the breach in every case, and you notify the CNIL, the data protection authority, unless the breach is unlikely to put the people concerned at risk.
+Around 15,000 entities are concerned, across 18 sectors. Decrees are still to come to spell out the procedure and the severity criteria, so check where they stand before you carve a process in stone. I also looked for a list of logs to keep in these texts and did not find one, but the decrees may still add one. And if personal data is affected, the GDPR comes on top of that. It does not have to have gone walkabout: an accidental deletion, an alteration, or someone reading what they had no business reading counts too. You document the breach in every case, and you notify the CNIL, the data protection authority, unless the breach is unlikely to put the people concerned at risk.
 
 ## The first night
 
@@ -46,7 +46,7 @@ Meanwhile, the team is looking for what changed just before: a deployment, a net
 And of course, all these answers live at different addresses. Metrics are with the SREs, access logs with security, the change history in the CI. So in the middle of the incident, a good part of the time goes into access requests, and the stopwatch does not take administrative breaks.
 
 <figure>
-  <img src="/blog/nis2-incident-24-heures/three-deadlines-en.svg" alt="Timeline of NIS 2 notification: early warning within 24 hours, initial assessment within 72 hours, final report one month later, with the telemetry that helps at each stage" width="1600" height="900" loading="lazy" />
+  <img src="/blog/nis2-incident-24-heures/three-deadlines-en.svg" alt="Timeline of NIS 2 notification: early warning within 24 hours, initial assessment within 72 hours (24 if trust services are affected), final report within one month of that, with the telemetry that helps at each stage" width="1600" height="900" loading="lazy" />
   <figcaption>The three deadlines, and what you must be able to retrieve for each.</figcaption>
 </figure>
 
