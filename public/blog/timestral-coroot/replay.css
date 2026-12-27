@@ -1,0 +1,63 @@
+[data-timestral] {
+  --teal: #006f73;
+  --night: #162b40;
+  --gold: #ffda59;
+  padding: clamp(14px, 4vw, 28px);
+  background: #fff8e6;
+  color: var(--night);
+  border: 2px solid;
+  border-radius: 12px;
+  box-shadow: 4px 5px 0 var(--night);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  color-scheme: light;
+
+  & label, & output { display: block; font-weight: 750; }
+  & output { margin-top: 16px; }
+  & button, & select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 2px solid var(--night);
+    background: white;
+    color: var(--night);
+    font: inherit;
+    cursor: pointer;
+  }
+  & button { background: var(--night); color: white; font-weight: 700; }
+  & button:hover { background: var(--teal); }
+  & select { margin: 8px 0 16px; width: 100%; }
+  & :focus-visible { outline: 3px solid #b22316; outline-offset: 3px; }
+  & input { width: calc(100% - 22px); height: 36px; margin: 0 0 0 22px; cursor: pointer; accent-color: var(--teal); }
+  & .ts-plot { position: relative; margin: 16px 0 26px 30px; }
+  & svg { display: block; width: 100%; height: clamp(155px, 32vw, 250px); border-bottom: 1px solid; }
+  & .ts-y { position: absolute; right: 102%; transform: translateY(-50%); font-size: .8rem; white-space: nowrap; }
+  & .ts-y:nth-of-type(1) { top: 16.67%; }
+  & .ts-y:nth-of-type(2) { top: 44.44%; }
+  & .ts-y:nth-of-type(3) { top: 72.22%; }
+  & .ts-axis, & .ts-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  & .ts-axis { font-size: .84rem; margin-bottom: 20px; }
+  & .ts-plot .ts-axis { position: absolute; width: 100%; }
+  & .ts-plot .ts-axis span:nth-child(2) { position: absolute; left: 33.33%; transform: translateX(-50%); }
+  & .ts-plot .ts-axis span:nth-child(3) { position: absolute; left: 66.67%; transform: translateX(-50%); }
+  & .ts-row { flex-wrap: wrap; }
+  & .ts-row strong { font-size: 1.15rem; color: var(--teal); }
+  & .ts-bar { background: var(--gold); height: 16px; }
+  & .ts-bar div { background: var(--teal); height: 100%; }
+  & .ts-score { display: flex; gap: 2px; margin-top: 10px; }
+  & .ts-score i { flex: 1; background: var(--teal); height: 24px; }
+  & .ts-score .miss, & output .miss::before { background: repeating-linear-gradient(45deg, #b22316 0 3px, transparent 3px 5px); }
+  & .ts-score .false, & output .false::before { background: var(--gold); border: 1px solid var(--night); }
+}
+
+[data-timestral="split"] output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 4px;
+
+  & span { display: flex; align-items: center; gap: 6px; }
+  & span::before { content: ""; width: 12px; height: 12px; background: var(--teal); }
+}
